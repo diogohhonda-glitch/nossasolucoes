@@ -411,16 +411,22 @@ function initDB() {
     users: [
       { id: 1, nome: 'Administrador', email: 'admin@nossasolucoes.com.br', senha: 'admin123', role: 'admin', empresaId: null, perfil: 'superadmin', status: 'ativo' },
       { id: 2, nome: 'João Representações', email: 'rep@demo.com', senha: 'demo123', role: 'user', empresaId: 1, perfil: 'admin', status: 'ativo' },
-      { id: 3, nome: 'Pedro Manutenções', email: 'prest@demo.com', senha: 'demo123', role: 'user', empresaId: 2, perfil: 'admin', status: 'ativo' }
+      { id: 3, nome: 'Pedro Manutenções', email: 'prest@demo.com', senha: 'demo123', role: 'user', empresaId: 2, perfil: 'admin', status: 'ativo' },
+      { id: 4, nome: 'Ana Salão', email: 'salao@demo.com', senha: 'demo123', role: 'user', empresaId: 3, perfil: 'admin', status: 'ativo' },
+      { id: 5, nome: 'Carlos Barbeiro', email: 'barb@demo.com', senha: 'demo123', role: 'user', empresaId: 4, perfil: 'admin', status: 'ativo' }
     ],
     empresas: [
       { id: 1, nome: 'João Representações Ltda', segmento: 'representante', plano: 'profissional', status: 'ativo', email: 'rep@demo.com', criado: '2026-04-01' },
-      { id: 2, nome: 'Pedro Manutenções', segmento: 'prestador', plano: 'basico', status: 'ativo', email: 'prest@demo.com', criado: '2026-04-10' }
+      { id: 2, nome: 'Pedro Manutenções', segmento: 'prestador', plano: 'basico', status: 'ativo', email: 'prest@demo.com', criado: '2026-04-10' },
+      { id: 3, nome: 'Salão Beleza Total', segmento: 'salao', plano: 'profissional', status: 'ativo', email: 'salao@demo.com', criado: '2026-04-20' },
+      { id: 4, nome: 'Barbearia do Carlos', segmento: 'barbearia', plano: 'basico', status: 'ativo', email: 'barb@demo.com', criado: '2026-04-25' }
     ],
     // Dados por empresa
     empresaData: {
       1: initRepData(),
-      2: initPrestData()
+      2: initPrestData(),
+      3: initSalaoData(),
+      4: initBarbData()
     }
   };
   saveDB(db);
@@ -482,6 +488,67 @@ function initPrestData() {
       { id: 1, nome: 'Disjuntor 20A', quantidade: 8, unidade: 'un', precoUnitario: 25, minimo: 3 },
       { id: 2, nome: 'Fio elétrico 2,5mm (m)', quantidade: 45, unidade: 'm', precoUnitario: 4.5, minimo: 20 },
       { id: 3, nome: 'Cano PVC 25mm (m)', quantidade: 12, unidade: 'm', precoUnitario: 8, minimo: 5 }
+    ]
+  };
+}
+
+function initSalaoData() {
+  return {
+    config: { nomeEmpresa: 'Salão Demo', profissionais: ['Ana','Beatriz','Carol'], comissaoPadrao: 40 },
+    clientes: [
+      { id: 1, nome: 'Juliana Alves', telefone: '(11) 99111-2233', email: 'ju@email.com', pontos: 120, visitas: 8, ultimaVisita: '2026-04-20' },
+      { id: 2, nome: 'Fernanda Lima', telefone: '(11) 98222-3344', email: 'fer@email.com', pontos: 45, visitas: 3, ultimaVisita: '2026-04-10' },
+      { id: 3, nome: 'Patrícia Souza', telefone: '(11) 97333-4455', email: '', pontos: 200, visitas: 14, ultimaVisita: '2026-05-01' }
+    ],
+    servicos: [
+      { id: 1, nome: 'Corte feminino', duracao: 45, preco: 80, comissaoPct: 40, ativo: true },
+      { id: 2, nome: 'Coloração', duracao: 120, preco: 180, comissaoPct: 35, ativo: true },
+      { id: 3, nome: 'Escova', duracao: 60, preco: 60, comissaoPct: 40, ativo: true },
+      { id: 4, nome: 'Hidratação', duracao: 60, preco: 90, comissaoPct: 38, ativo: true },
+      { id: 5, nome: 'Manicure', duracao: 40, preco: 40, comissaoPct: 50, ativo: true }
+    ],
+    agenda: [
+      { id: 1, clienteId: 1, servicoId: 1, profissional: 'Ana', data: '2026-05-05', hora: '09:00', status: 'confirmado', valor: 80 },
+      { id: 2, clienteId: 3, servicoId: 2, profissional: 'Beatriz', data: '2026-05-05', hora: '10:00', status: 'confirmado', valor: 180 },
+      { id: 3, clienteId: 2, servicoId: 3, profissional: 'Carol', data: '2026-05-06', hora: '14:00', status: 'pendente', valor: 60 }
+    ],
+    financeiro: [
+      { id: 1, tipo: 'receita', descricao: 'Corte + Escova — Juliana', valor: 140, data: '2026-04-20', status: 'recebido' },
+      { id: 2, tipo: 'receita', descricao: 'Coloração — Patrícia', valor: 180, data: '2026-05-01', status: 'recebido' },
+      { id: 3, tipo: 'despesa', descricao: 'Produtos químicos', valor: 320, data: '2026-04-15', status: 'pago' }
+    ],
+    estoque: [
+      { id: 1, nome: 'Tinta loiro nº8', quantidade: 5, unidade: 'un', precoUnitario: 35, minimo: 2 },
+      { id: 2, nome: 'Shampoo profissional (L)', quantidade: 3, unidade: 'L', precoUnitario: 45, minimo: 1 },
+      { id: 3, nome: 'Máscara hidratação (kg)', quantidade: 2, unidade: 'kg', precoUnitario: 60, minimo: 1 }
+    ]
+  };
+}
+
+function initBarbData() {
+  return {
+    config: { nomeEmpresa: 'Barbearia Demo', barbeiros: ['Carlos','Diego','Fábio'], comissaoPadrao: 45 },
+    clientes: [
+      { id: 1, nome: 'Rafael Costa', telefone: '(11) 99444-5566', email: '', pontos: 80, visitas: 6, ultimaVisita: '2026-04-28' },
+      { id: 2, nome: 'Bruno Martins', telefone: '(11) 98555-6677', email: 'bruno@email.com', pontos: 30, visitas: 2, ultimaVisita: '2026-04-15' },
+      { id: 3, nome: 'Lucas Ferreira', telefone: '(11) 97666-7788', email: '', pontos: 150, visitas: 11, ultimaVisita: '2026-05-02' }
+    ],
+    servicos: [
+      { id: 1, nome: 'Corte masculino', duracao: 30, preco: 45, comissaoPct: 45, ativo: true },
+      { id: 2, nome: 'Barba', duracao: 20, preco: 30, comissaoPct: 45, ativo: true },
+      { id: 3, nome: 'Corte + Barba', duracao: 50, preco: 70, comissaoPct: 45, ativo: true },
+      { id: 4, nome: 'Pigmentação', duracao: 40, preco: 60, comissaoPct: 40, ativo: true }
+    ],
+    agenda: [
+      { id: 1, clienteId: 1, servicoId: 1, profissional: 'Carlos', data: '2026-05-05', hora: '09:00', status: 'confirmado', valor: 45 },
+      { id: 2, clienteId: 3, servicoId: 3, profissional: 'Diego', data: '2026-05-05', hora: '09:30', status: 'confirmado', valor: 70 },
+      { id: 3, clienteId: 2, servicoId: 2, profissional: 'Fábio', data: '2026-05-05', hora: '10:00', status: 'pendente', valor: 30 }
+    ],
+    fila: [],
+    financeiro: [
+      { id: 1, tipo: 'receita', descricao: 'Corte — Rafael', valor: 45, data: '2026-04-28', status: 'recebido' },
+      { id: 2, tipo: 'receita', descricao: 'Corte+Barba — Lucas', valor: 70, data: '2026-05-02', status: 'recebido' },
+      { id: 3, tipo: 'despesa', descricao: 'Produtos para barba', valor: 150, data: '2026-04-10', status: 'pago' }
     ]
   };
 }
@@ -784,24 +851,49 @@ const MENUS = {
     { id: 'pestoque', icon: '📦', label: 'Estoque' },
     { id: 'prelatorios', icon: '📈', label: 'Relatórios' },
     { id: 'pconfig', icon: '⚙️', label: 'Configurações' }
+  ],
+  salao: [
+    { id: 'saldash', icon: '📊', label: 'Dashboard' },
+    { id: 'salagenda', icon: '📅', label: 'Agenda' },
+    { id: 'salclientes', icon: '👥', label: 'Clientes' },
+    { id: 'salservicos', icon: '✂️', label: 'Serviços' },
+    { id: 'salcomissoes', icon: '💰', label: 'Comissões' },
+    { id: 'salfidelidade', icon: '⭐', label: 'Fidelidade' },
+    { id: 'salestoque', icon: '📦', label: 'Estoque' },
+    { id: 'salfinanceiro', icon: '💳', label: 'Financeiro' },
+    { id: 'salrelatorios', icon: '📈', label: 'Relatórios' },
+    { id: 'salconfig', icon: '⚙️', label: 'Configurações' }
+  ],
+  barbearia: [
+    { id: 'barbdash', icon: '📊', label: 'Dashboard' },
+    { id: 'barbfila', icon: '🪑', label: 'Fila Digital' },
+    { id: 'barbagenda', icon: '📅', label: 'Agenda' },
+    { id: 'barbclientes', icon: '👥', label: 'Clientes' },
+    { id: 'barbservicos', icon: '💈', label: 'Serviços' },
+    { id: 'barbcomissoes', icon: '💰', label: 'Comissões' },
+    { id: 'barbfidelidade', icon: '⭐', label: 'Fidelidade' },
+    { id: 'barbfinanceiro', icon: '💳', label: 'Financeiro' },
+    { id: 'barbrelatorios', icon: '📈', label: 'Relatórios' },
+    { id: 'barbconfig', icon: '⚙️', label: 'Configurações' }
   ]
 };
 
 function initApp() {
   const seg = currentEmpresa.segmento;
   document.getElementById('topbarEmpresa').textContent = currentEmpresa.nome;
-  document.getElementById('topbarSegmento').textContent = seg === 'representante' ? 'Representante Comercial' : seg === 'prestador' ? 'Prestador de Serviços' : seg;
+  const segLabels = { representante: 'Representante Comercial', prestador: 'Prestador de Serviços', salao: 'Salão de Beleza', barbearia: 'Barbearia' };
+  document.getElementById('topbarSegmento').textContent = segLabels[seg] || seg;
   document.getElementById('topbarSegmento').classList.remove('hidden');
   document.getElementById('userAvatar').textContent = currentUser.nome.charAt(0).toUpperCase();
-  document.getElementById('sidebarModule').textContent = seg === 'representante' ? 'Representante Comercial' : 'Prestador de Serviços';
+  document.getElementById('sidebarModule').textContent = segLabels[seg] || seg;
   const menu = MENUS[seg] || [];
   document.getElementById('sidebarNav').innerHTML = menu.map(m => `
     <button onclick="showAppTab('${m.id}')" id="nav_${m.id}" class="sidebar-link w-full flex items-center space-x-3 px-3 py-2.5 rounded-xl text-sm text-gray-700">
       <span>${m.icon}</span><span>${m.label}</span>
     </button>
   `).join('');
-  if (seg === 'representante') showAppTab('rdash');
-  else showAppTab('pdash');
+  const firstTab = { representante: 'rdash', prestador: 'pdash', salao: 'saldash', barbearia: 'barbdash' };
+  showAppTab(firstTab[seg] || 'rdash');
 }
 
 function showAppTab(id) {
@@ -812,7 +904,9 @@ function showAppTab(id) {
   const main = document.getElementById('appMain');
   const seg = currentEmpresa.segmento;
   if (seg === 'representante') renderRepTab(id, main);
-  else renderPrestTab(id, main);
+  else if (seg === 'prestador') renderPrestTab(id, main);
+  else if (seg === 'salao') renderSalaoTab(id, main);
+  else if (seg === 'barbearia') renderBarbTab(id, main);
 }
 
 // ============================================================
@@ -1351,6 +1445,592 @@ function renderPrestEstoque(d) {
 }
 
 // ============================================================
+// SALÃO DE BELEZA TABS
+// ============================================================
+function renderSalaoTab(id, main) {
+  const d = currentEmpresaData;
+  if (id === 'saldash') { main.innerHTML = renderSalaoDash(d); initSalaoCharts(d); }
+  else if (id === 'salagenda') main.innerHTML = renderSalaoAgenda(d);
+  else if (id === 'salclientes') main.innerHTML = renderSalaoClientes(d);
+  else if (id === 'salservicos') main.innerHTML = renderSalaoServicos(d);
+  else if (id === 'salcomissoes') main.innerHTML = renderSalaoComissoes(d);
+  else if (id === 'salfidelidade') main.innerHTML = renderFidelidade(d, 'sal');
+  else if (id === 'salestoque') main.innerHTML = renderPrestEstoque(d);
+  else if (id === 'salfinanceiro') main.innerHTML = renderFinanceiro(d, 'sal');
+  else if (id === 'salrelatorios') main.innerHTML = renderRelatorios(d, 'sal');
+  else if (id === 'salconfig') main.innerHTML = renderSalaoConfig(d);
+}
+
+function renderSalaoDash(d) {
+  const hoje = new Date().toISOString().slice(0,10);
+  const agendHoje = d.agenda.filter(a => a.data === hoje);
+  const receitaMes = d.financeiro.filter(f => f.tipo === 'receita' && f.status === 'recebido').reduce((s,f) => s+f.valor, 0);
+  const totalClientes = d.clientes.length;
+  const agendMes = d.agenda.length;
+  const ticketMedio = agendMes ? (d.agenda.reduce((s,a) => s+a.valor, 0) / agendMes).toFixed(0) : 0;
+  return `<div class="p-6">
+    <div class="flex items-center justify-between mb-6">
+      <div><h2 class="text-2xl font-black text-gray-900">Dashboard</h2>
+        <p class="text-sm text-gray-500">Bem-vinda, ${currentUser.nome.split(' ')[0]}! ✂️</p></div>
+      <div class="text-sm text-gray-400">${new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'})}</div>
+    </div>
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+      <div class="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm">
+        <div class="text-xs font-bold text-pink-500 mb-1">AGENDAMENTOS HOJE</div>
+        <div class="text-3xl font-black text-pink-700">${agendHoje.length}</div>
+        <div class="text-xs text-gray-400 mt-1">${agendHoje.filter(a=>a.status==='confirmado').length} confirmados</div>
+      </div>
+      <div class="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm">
+        <div class="text-xs font-bold text-green-500 mb-1">RECEITA RECEBIDA</div>
+        <div class="text-2xl font-black text-green-700">${fmtMoney(receitaMes)}</div>
+        <div class="text-xs text-gray-400 mt-1">este mês</div>
+      </div>
+      <div class="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm">
+        <div class="text-xs font-bold text-blue-500 mb-1">CLIENTES</div>
+        <div class="text-3xl font-black text-blue-700">${totalClientes}</div>
+        <div class="text-xs text-gray-400 mt-1">na carteira</div>
+      </div>
+      <div class="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm">
+        <div class="text-xs font-bold text-purple-500 mb-1">TICKET MÉDIO</div>
+        <div class="text-2xl font-black text-purple-700">${fmtMoney(ticketMedio)}</div>
+        <div class="text-xs text-gray-400 mt-1">por atendimento</div>
+      </div>
+    </div>
+    <div class="grid md:grid-cols-2 gap-6">
+      <div class="bg-white rounded-2xl border border-gray-100 shadow-sm">
+        <div class="p-5 border-b border-gray-100 flex justify-between items-center">
+          <span class="font-bold text-gray-900">📅 Agenda de hoje</span>
+          <button onclick="showAppTab('salagenda')" class="text-xs text-blue-600 font-bold">Ver tudo →</button>
+        </div>
+        <div class="divide-y divide-gray-50">
+          ${agendHoje.length ? agendHoje.map(a => {
+            const cl = d.clientes.find(c=>c.id===a.clienteId);
+            const sv = d.servicos.find(s=>s.id===a.servicoId);
+            return `<div class="px-5 py-3 flex items-center justify-between">
+              <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 bg-pink-100 rounded-xl flex items-center justify-center text-xs font-bold text-pink-600">${a.hora}</div>
+                <div>
+                  <div class="text-sm font-semibold text-gray-900">${cl?.nome||'–'}</div>
+                  <div class="text-xs text-gray-400">${sv?.nome||'–'} · ${a.profissional}</div>
+                </div>
+              </div>
+              <div class="text-right">
+                <div class="font-bold text-sm text-gray-900">${fmtMoney(a.valor)}</div>
+                <span class="badge ${badgeStatus(a.status)}">${labelStatus(a.status)}</span>
+              </div>
+            </div>`;
+          }).join('') : '<div class="p-5 text-sm text-gray-400 text-center">Nenhum agendamento hoje.</div>'}
+        </div>
+      </div>
+      <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-5">
+        <div class="font-bold text-gray-900 mb-4">Serviços mais realizados</div>
+        <canvas id="chartSalao" height="180"></canvas>
+      </div>
+    </div>
+  </div>`;
+}
+
+function initSalaoCharts(d) {
+  const ctx = document.getElementById('chartSalao');
+  if (!ctx) return;
+  const counts = {};
+  d.agenda.forEach(a => {
+    const sv = d.servicos.find(s=>s.id===a.servicoId);
+    if (sv) counts[sv.nome] = (counts[sv.nome]||0) + 1;
+  });
+  new Chart(ctx, {
+    type: 'doughnut',
+    data: {
+      labels: Object.keys(counts),
+      datasets: [{ data: Object.values(counts), backgroundColor: ['#ec4899','#8b5cf6','#3b82f6','#10b981','#f97316'], borderWidth: 0 }]
+    },
+    options: { plugins: { legend: { position: 'bottom', labels: { font: { size: 11 } } } } }
+  });
+}
+
+function renderSalaoAgenda(d) {
+  return `<div class="p-6">
+    <div class="flex items-center justify-between mb-6">
+      <h2 class="text-2xl font-black text-gray-900">Agenda</h2>
+      <button onclick="openNovoAgendSalao()" class="px-4 py-2 bg-pink-600 text-white rounded-xl text-sm font-bold hover:bg-pink-700">+ Novo Agendamento</button>
+    </div>
+    <div class="space-y-3">
+      ${d.agenda.sort((a,b)=>a.data.localeCompare(b.data)||a.hora.localeCompare(b.hora)).map(a => {
+        const cl = d.clientes.find(c=>c.id===a.clienteId);
+        const sv = d.servicos.find(s=>s.id===a.servicoId);
+        const isHoje = a.data === new Date().toISOString().slice(0,10);
+        return `<div class="bg-white rounded-2xl border ${isHoje?'border-pink-200':'border-gray-100'} shadow-sm p-5 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+          <div class="flex items-center space-x-4">
+            <div class="w-14 h-14 ${isHoje?'bg-pink-600':'bg-gray-100'} rounded-xl flex flex-col items-center justify-center flex-shrink-0">
+              <div class="text-xs font-bold ${isHoje?'text-pink-200':'text-gray-500'}">${fmtDate(a.data).slice(0,5)}</div>
+              <div class="text-sm font-black ${isHoje?'text-white':'text-gray-900'}">${a.hora}</div>
+            </div>
+            <div>
+              <div class="font-bold text-gray-900">${cl?.nome||'–'}</div>
+              <div class="text-sm text-gray-500">${sv?.nome||'–'} · ${a.profissional}</div>
+              <div class="text-xs text-gray-400">Duração: ${sv?.duracao||0}min</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="font-black text-gray-900 text-lg">${fmtMoney(a.valor)}</div>
+            <select onchange="mudarStatusAgendSalao(${a.id}, this.value)" class="text-xs border border-gray-200 rounded-xl px-2 py-1.5 font-semibold">
+              ${['pendente','confirmado','concluido','cancelado'].map(s=>`<option value="${s}" ${a.status===s?'selected':''}>${labelStatus(s)||s}</option>`).join('')}
+            </select>
+            <button onclick="excluirAgendSalao(${a.id})" class="text-red-400 hover:text-red-600 text-xl leading-none">×</button>
+          </div>
+        </div>`;
+      }).join('') || '<div class="text-center text-gray-400 py-10">Nenhum agendamento.</div>'}
+    </div>
+  </div>`;
+}
+
+function renderSalaoClientes(d) {
+  return `<div class="p-6">
+    <div class="flex items-center justify-between mb-6">
+      <h2 class="text-2xl font-black text-gray-900">Clientes</h2>
+      <button onclick="openNovoClienteSalao()" class="px-4 py-2 bg-pink-600 text-white rounded-xl text-sm font-bold hover:bg-pink-700">+ Nova Cliente</button>
+    </div>
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+      ${d.clientes.map(c => `
+        <div class="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm">
+          <div class="flex items-start justify-between mb-3">
+            <div class="w-11 h-11 bg-pink-100 rounded-xl flex items-center justify-center text-lg font-black text-pink-600">${c.nome.charAt(0)}</div>
+            <button onclick="excluirClienteSalao(${c.id})" class="text-gray-300 hover:text-red-500 text-xl">×</button>
+          </div>
+          <div class="font-bold text-gray-900">${c.nome}</div>
+          <div class="text-xs text-gray-500 mt-0.5">${c.telefone||'–'}</div>
+          <div class="flex items-center justify-between mt-3 pt-3 border-t border-gray-50">
+            <div class="text-center">
+              <div class="text-sm font-black text-pink-600">${c.pontos||0}</div>
+              <div class="text-xs text-gray-400">pontos</div>
+            </div>
+            <div class="text-center">
+              <div class="text-sm font-black text-gray-900">${c.visitas||0}</div>
+              <div class="text-xs text-gray-400">visitas</div>
+            </div>
+            <div class="text-center">
+              <div class="text-xs font-bold text-gray-600">${c.ultimaVisita ? fmtDate(c.ultimaVisita).slice(0,5) : '–'}</div>
+              <div class="text-xs text-gray-400">última visita</div>
+            </div>
+          </div>
+        </div>
+      `).join('') || '<div class="col-span-3 text-center text-gray-400 py-10">Nenhuma cliente cadastrada.</div>'}
+    </div>
+  </div>`;
+}
+
+function renderSalaoServicos(d) {
+  return `<div class="p-6">
+    <div class="flex items-center justify-between mb-6">
+      <h2 class="text-2xl font-black text-gray-900">Serviços</h2>
+      <button onclick="openNovoServico('sal')" class="px-4 py-2 bg-pink-600 text-white rounded-xl text-sm font-bold hover:bg-pink-700">+ Novo Serviço</button>
+    </div>
+    <div class="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
+      <table class="w-full text-sm">
+        <thead class="bg-gray-50 border-b border-gray-100">
+          <tr>
+            <th class="text-left px-5 py-3 font-bold text-gray-600">Serviço</th>
+            <th class="text-left px-5 py-3 font-bold text-gray-600">Duração</th>
+            <th class="text-left px-5 py-3 font-bold text-gray-600">Preço</th>
+            <th class="text-left px-5 py-3 font-bold text-gray-600">Comissão</th>
+            <th class="text-left px-5 py-3 font-bold text-gray-600">Status</th>
+            <th class="text-left px-5 py-3 font-bold text-gray-600">Ações</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-50">
+          ${d.servicos.map(s => `
+            <tr class="hover:bg-gray-50">
+              <td class="px-5 py-3 font-semibold text-gray-900">${s.nome}</td>
+              <td class="px-5 py-3 text-gray-600">${s.duracao}min</td>
+              <td class="px-5 py-3 font-bold text-gray-900">${fmtMoney(s.preco)}</td>
+              <td class="px-5 py-3 text-green-600 font-semibold">${s.comissaoPct}% = ${fmtMoney(s.preco * s.comissaoPct / 100)}</td>
+              <td class="px-5 py-3"><span class="badge ${s.ativo?'bg-green-100 text-green-700':'bg-gray-100 text-gray-500'}">${s.ativo?'Ativo':'Inativo'}</span></td>
+              <td class="px-5 py-3"><button onclick="excluirServico('sal',${s.id})" class="text-xs text-red-500 hover:underline">Excluir</button></td>
+            </tr>
+          `).join('') || '<tr><td colspan="6" class="px-5 py-5 text-center text-gray-400">Nenhum serviço.</td></tr>'}
+        </tbody>
+      </table>
+    </div>
+  </div>`;
+}
+
+function renderSalaoComissoes(d) {
+  const profissionais = d.config.profissionais || [];
+  return `<div class="p-6">
+    <h2 class="text-2xl font-black text-gray-900 mb-6">Comissões por Profissional</h2>
+    <div class="grid md:grid-cols-${profissionais.length||1} gap-4 mb-6">
+      ${profissionais.map(prof => {
+        const atendProf = d.agenda.filter(a => a.profissional === prof && a.status === 'concluido');
+        const comissao = atendProf.reduce((s,a) => {
+          const sv = d.servicos.find(sv=>sv.id===a.servicoId);
+          return s + (a.valor * (sv?.comissaoPct||d.config.comissaoPadrao) / 100);
+        }, 0);
+        const faturamento = atendProf.reduce((s,a) => s+a.valor, 0);
+        return `<div class="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm">
+          <div class="w-12 h-12 bg-pink-100 rounded-2xl flex items-center justify-center text-xl font-black text-pink-600 mb-3">${prof.charAt(0)}</div>
+          <div class="font-black text-gray-900 text-lg mb-3">${prof}</div>
+          <div class="space-y-2 text-sm">
+            <div class="flex justify-between"><span class="text-gray-500">Atendimentos</span><span class="font-bold">${atendProf.length}</span></div>
+            <div class="flex justify-between"><span class="text-gray-500">Faturamento</span><span class="font-bold text-gray-900">${fmtMoney(faturamento)}</span></div>
+            <div class="flex justify-between pt-2 border-t border-gray-100"><span class="font-bold text-gray-700">Comissão</span><span class="font-black text-green-600 text-lg">${fmtMoney(comissao)}</span></div>
+          </div>
+        </div>`;
+      }).join('') || '<div class="text-gray-400">Configure as profissionais nas configurações.</div>'}
+    </div>
+    <div class="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
+      <div class="p-4 border-b border-gray-100 font-bold text-gray-900 text-sm">Detalhamento por serviço</div>
+      <table class="w-full text-sm">
+        <thead class="bg-gray-50"><tr>
+          <th class="text-left px-5 py-3 font-bold text-gray-600">Data</th>
+          <th class="text-left px-5 py-3 font-bold text-gray-600">Cliente</th>
+          <th class="text-left px-5 py-3 font-bold text-gray-600">Serviço</th>
+          <th class="text-left px-5 py-3 font-bold text-gray-600">Profissional</th>
+          <th class="text-left px-5 py-3 font-bold text-gray-600">Valor</th>
+          <th class="text-left px-5 py-3 font-bold text-gray-600">Comissão</th>
+        </tr></thead>
+        <tbody class="divide-y divide-gray-50">
+          ${d.agenda.map(a => {
+            const cl = d.clientes.find(c=>c.id===a.clienteId);
+            const sv = d.servicos.find(s=>s.id===a.servicoId);
+            const com = a.valor * (sv?.comissaoPct||d.config.comissaoPadrao) / 100;
+            return `<tr class="hover:bg-gray-50">
+              <td class="px-5 py-3 text-gray-500">${fmtDate(a.data)}</td>
+              <td class="px-5 py-3 font-semibold text-gray-900">${cl?.nome||'–'}</td>
+              <td class="px-5 py-3 text-gray-700">${sv?.nome||'–'}</td>
+              <td class="px-5 py-3 text-gray-700">${a.profissional}</td>
+              <td class="px-5 py-3 font-bold text-gray-900">${fmtMoney(a.valor)}</td>
+              <td class="px-5 py-3 font-bold text-green-600">${fmtMoney(com)}</td>
+            </tr>`;
+          }).join('')}
+        </tbody>
+      </table>
+    </div>
+  </div>`;
+}
+
+function renderFidelidade(d, tipo) {
+  const prefix = tipo === 'sal' ? 'salclientes' : 'barbclientes';
+  const sorted = [...d.clientes].sort((a,b) => (b.pontos||0) - (a.pontos||0));
+  return `<div class="p-6">
+    <h2 class="text-2xl font-black text-gray-900 mb-6">Programa de Fidelidade ⭐</h2>
+    <div class="grid md:grid-cols-3 gap-4 mb-6">
+      <div class="bg-gradient-to-br from-yellow-50 to-yellow-100 rounded-2xl p-5 border border-yellow-200">
+        <div class="text-xs font-bold text-yellow-600 mb-1">TOTAL DE PONTOS ATIVOS</div>
+        <div class="text-3xl font-black text-yellow-700">${d.clientes.reduce((s,c)=>s+(c.pontos||0),0)}</div>
+      </div>
+      <div class="bg-gradient-to-br from-pink-50 to-pink-100 rounded-2xl p-5 border border-pink-200">
+        <div class="text-xs font-bold text-pink-600 mb-1">CLIENTES NO PROGRAMA</div>
+        <div class="text-3xl font-black text-pink-700">${d.clientes.filter(c=>(c.pontos||0)>0).length}</div>
+      </div>
+      <div class="bg-gradient-to-br from-purple-50 to-purple-100 rounded-2xl p-5 border border-purple-200">
+        <div class="text-xs font-bold text-purple-600 mb-1">PRONTO PARA RESGATE</div>
+        <div class="text-3xl font-black text-purple-700">${d.clientes.filter(c=>(c.pontos||0)>=100).length}</div>
+        <div class="text-xs text-purple-500 mt-1">acima de 100 pontos</div>
+      </div>
+    </div>
+    <div class="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
+      <div class="p-4 border-b border-gray-100 font-bold text-gray-900 text-sm">Ranking de clientes</div>
+      <table class="w-full text-sm">
+        <thead class="bg-gray-50"><tr>
+          <th class="text-left px-5 py-3 font-bold text-gray-600">#</th>
+          <th class="text-left px-5 py-3 font-bold text-gray-600">Cliente</th>
+          <th class="text-left px-5 py-3 font-bold text-gray-600">Visitas</th>
+          <th class="text-left px-5 py-3 font-bold text-gray-600">Pontos</th>
+          <th class="text-left px-5 py-3 font-bold text-gray-600">Status</th>
+          <th class="text-left px-5 py-3 font-bold text-gray-600">Ações</th>
+        </tr></thead>
+        <tbody class="divide-y divide-gray-50">
+          ${sorted.map((c, i) => {
+            const nivel = c.pontos >= 200 ? '🥇 VIP' : c.pontos >= 100 ? '🥈 Gold' : '🥉 Prata';
+            const nivelClass = c.pontos >= 200 ? 'bg-yellow-100 text-yellow-700' : c.pontos >= 100 ? 'bg-gray-100 text-gray-700' : 'bg-orange-100 text-orange-600';
+            return `<tr class="hover:bg-gray-50">
+              <td class="px-5 py-3 font-black text-gray-400">${i+1}º</td>
+              <td class="px-5 py-3 font-semibold text-gray-900">${c.nome}</td>
+              <td class="px-5 py-3 text-gray-600">${c.visitas||0}x</td>
+              <td class="px-5 py-3"><span class="font-black text-xl text-yellow-600">${c.pontos||0}</span></td>
+              <td class="px-5 py-3"><span class="badge ${nivelClass}">${nivel}</span></td>
+              <td class="px-5 py-3 flex gap-2">
+                <button onclick="adicionarPontos(${c.id},'${tipo}')" class="text-xs text-green-600 font-bold hover:underline">+10pts</button>
+                <button onclick="resgatarPontos(${c.id},'${tipo}')" class="text-xs text-purple-600 font-bold hover:underline ${(c.pontos||0)<100?'opacity-40 cursor-not-allowed':''}">Resgatar</button>
+              </td>
+            </tr>`;
+          }).join('')}
+        </tbody>
+      </table>
+    </div>
+  </div>`;
+}
+
+function renderSalaoConfig(d) {
+  return `<div class="p-6 max-w-2xl">
+    <h2 class="text-2xl font-black text-gray-900 mb-6">Configurações</h2>
+    <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-6 space-y-4 mb-6">
+      <div><label class="block text-sm font-semibold text-gray-700 mb-1.5">Nome do salão</label>
+        <input id="cfg-nome" type="text" value="${d.config.nomeEmpresa||''}" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm"></div>
+      <div><label class="block text-sm font-semibold text-gray-700 mb-1.5">Comissão padrão (%)</label>
+        <input id="cfg-com" type="number" value="${d.config.comissaoPadrao||40}" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm"></div>
+      <div><label class="block text-sm font-semibold text-gray-700 mb-1.5">Profissionais (separadas por vírgula)</label>
+        <input id="cfg-profs" type="text" value="${(d.config.profissionais||[]).join(', ')}" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm" placeholder="Ana, Beatriz, Carol"></div>
+      <button onclick="salvarSalaoConfig()" class="w-full py-3 bg-pink-600 text-white rounded-xl font-bold hover:bg-pink-700">Salvar configurações</button>
+    </div>
+  </div>`;
+}
+
+// ============================================================
+// BARBEARIA TABS
+// ============================================================
+function renderBarbTab(id, main) {
+  const d = currentEmpresaData;
+  if (id === 'barbdash') { main.innerHTML = renderBarbDash(d); initBarbCharts(d); }
+  else if (id === 'barbfila') main.innerHTML = renderBarbFila(d);
+  else if (id === 'barbagenda') main.innerHTML = renderBarbAgenda(d);
+  else if (id === 'barbclientes') main.innerHTML = renderBarbClientes(d);
+  else if (id === 'barbservicos') main.innerHTML = renderSalaoServicos(d);
+  else if (id === 'barbcomissoes') main.innerHTML = renderBarbComissoes(d);
+  else if (id === 'barbfidelidade') main.innerHTML = renderFidelidade(d, 'barb');
+  else if (id === 'barbfinanceiro') main.innerHTML = renderFinanceiro(d, 'barb');
+  else if (id === 'barbrelatorios') main.innerHTML = renderRelatorios(d, 'barb');
+  else if (id === 'barbconfig') main.innerHTML = renderBarbConfig(d);
+}
+
+function renderBarbDash(d) {
+  const hoje = new Date().toISOString().slice(0,10);
+  const agendHoje = d.agenda.filter(a => a.data === hoje);
+  const naFila = (d.fila||[]).filter(f => f.status === 'aguardando').length;
+  const receitaMes = d.financeiro.filter(f => f.tipo === 'receita' && f.status === 'recebido').reduce((s,f) => s+f.valor, 0);
+  const ticketMedio = d.agenda.length ? (d.agenda.reduce((s,a)=>s+a.valor,0)/d.agenda.length).toFixed(0) : 0;
+  return `<div class="p-6">
+    <div class="flex items-center justify-between mb-6">
+      <div><h2 class="text-2xl font-black text-gray-900">Dashboard</h2>
+        <p class="text-sm text-gray-500">Bom dia, ${currentUser.nome.split(' ')[0]}! 💈</p></div>
+      <div class="text-sm text-gray-400">${new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'})}</div>
+    </div>
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+      <div class="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm">
+        <div class="text-xs font-bold text-purple-500 mb-1">AGENDA HOJE</div>
+        <div class="text-3xl font-black text-purple-700">${agendHoje.length}</div>
+        <div class="text-xs text-gray-400 mt-1">agendados</div>
+      </div>
+      <div class="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm">
+        <div class="text-xs font-bold text-orange-500 mb-1">NA FILA AGORA</div>
+        <div class="text-3xl font-black text-orange-700">${naFila}</div>
+        <button onclick="showAppTab('barbfila')" class="text-xs text-orange-600 font-bold hover:underline mt-1 block">Ver fila →</button>
+      </div>
+      <div class="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm">
+        <div class="text-xs font-bold text-green-500 mb-1">RECEITA RECEBIDA</div>
+        <div class="text-2xl font-black text-green-700">${fmtMoney(receitaMes)}</div>
+        <div class="text-xs text-gray-400 mt-1">este mês</div>
+      </div>
+      <div class="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm">
+        <div class="text-xs font-bold text-blue-500 mb-1">TICKET MÉDIO</div>
+        <div class="text-2xl font-black text-blue-700">${fmtMoney(ticketMedio)}</div>
+        <div class="text-xs text-gray-400 mt-1">por atendimento</div>
+      </div>
+    </div>
+    <div class="grid md:grid-cols-2 gap-6">
+      <div class="bg-white rounded-2xl border border-gray-100 shadow-sm">
+        <div class="p-5 border-b border-gray-100 flex justify-between items-center">
+          <span class="font-bold text-gray-900">📅 Agenda de hoje</span>
+          <button onclick="showAppTab('barbagenda')" class="text-xs text-blue-600 font-bold">Ver tudo →</button>
+        </div>
+        <div class="divide-y divide-gray-50">
+          ${agendHoje.length ? agendHoje.map(a => {
+            const cl = d.clientes.find(c=>c.id===a.clienteId);
+            const sv = d.servicos.find(s=>s.id===a.servicoId);
+            return `<div class="px-5 py-3 flex items-center justify-between">
+              <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 bg-purple-100 rounded-xl flex items-center justify-center text-xs font-bold text-purple-600">${a.hora}</div>
+                <div>
+                  <div class="text-sm font-semibold text-gray-900">${cl?.nome||'–'}</div>
+                  <div class="text-xs text-gray-400">${sv?.nome||'–'} · ${a.profissional}</div>
+                </div>
+              </div>
+              <span class="badge ${badgeStatus(a.status)}">${a.status}</span>
+            </div>`;
+          }).join('') : '<div class="p-5 text-sm text-gray-400 text-center">Nenhum agendamento hoje.</div>'}
+        </div>
+      </div>
+      <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-5">
+        <div class="font-bold text-gray-900 mb-4">Atendimentos por barbeiro</div>
+        <canvas id="chartBarb" height="180"></canvas>
+      </div>
+    </div>
+  </div>`;
+}
+
+function initBarbCharts(d) {
+  const ctx = document.getElementById('chartBarb');
+  if (!ctx) return;
+  const barbeiros = d.config.barbeiros || [];
+  const counts = barbeiros.map(b => d.agenda.filter(a=>a.profissional===b).length);
+  new Chart(ctx, {
+    type: 'bar',
+    data: { labels: barbeiros, datasets: [{ data: counts, backgroundColor: ['#7c3aed','#2563eb','#059669'], borderRadius: 8 }] },
+    options: { plugins: { legend: { display: false } }, scales: { y: { ticks: { stepSize: 1 } } } }
+  });
+}
+
+function renderBarbFila(d) {
+  if (!d.fila) d.fila = [];
+  const aguardando = d.fila.filter(f => f.status === 'aguardando');
+  const atendidos = d.fila.filter(f => f.status === 'atendido').slice(-5);
+  return `<div class="p-6">
+    <div class="flex items-center justify-between mb-6">
+      <div><h2 class="text-2xl font-black text-gray-900">Fila Digital 🪑</h2>
+        <p class="text-sm text-gray-500">${aguardando.length} pessoa${aguardando.length!==1?'s':''} aguardando</p></div>
+      <button onclick="openEntrarFila()" class="px-4 py-2 bg-purple-600 text-white rounded-xl text-sm font-bold hover:bg-purple-700">+ Entrar na Fila</button>
+    </div>
+    <div class="grid md:grid-cols-2 gap-6">
+      <div>
+        <h3 class="font-bold text-gray-900 mb-3">⏳ Aguardando (${aguardando.length})</h3>
+        <div class="space-y-2">
+          ${aguardando.length ? aguardando.map((f, i) => `
+            <div class="bg-white rounded-2xl border ${i===0?'border-purple-300 bg-purple-50/30':'border-gray-100'} shadow-sm p-4 flex items-center justify-between">
+              <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 ${i===0?'bg-purple-600':'bg-gray-200'} rounded-xl flex items-center justify-center font-black text-lg ${i===0?'text-white':'text-gray-600'}">${i+1}</div>
+                <div>
+                  <div class="font-bold text-gray-900">${f.nome}</div>
+                  <div class="text-xs text-gray-400">${f.servico} · ${f.barbeiro||'Qualquer'} · ${f.hora}</div>
+                </div>
+              </div>
+              <div class="flex gap-2">
+                ${i===0 ? `<button onclick="atenderProximo()" class="px-3 py-1.5 bg-green-600 text-white text-xs font-bold rounded-lg hover:bg-green-700">✓ Atender</button>` : ''}
+                <button onclick="removerDaFila(${f.id})" class="text-red-400 hover:text-red-600 text-xl">×</button>
+              </div>
+            </div>
+          `).join('') : '<div class="bg-white rounded-2xl border border-dashed border-gray-200 p-8 text-center text-gray-400">Fila vazia!</div>'}
+        </div>
+      </div>
+      <div>
+        <h3 class="font-bold text-gray-900 mb-3">✅ Últimos atendidos</h3>
+        <div class="space-y-2">
+          ${atendidos.reverse().map(f => `
+            <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-4 flex items-center justify-between opacity-70">
+              <div>
+                <div class="font-semibold text-sm text-gray-700">${f.nome}</div>
+                <div class="text-xs text-gray-400">${f.servico} · ${f.hora}</div>
+              </div>
+              <span class="badge bg-green-100 text-green-700">✓ Atendido</span>
+            </div>
+          `).join('') || '<div class="text-sm text-gray-400 py-4 text-center">Nenhum atendimento ainda.</div>'}
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderBarbAgenda(d) {
+  return `<div class="p-6">
+    <div class="flex items-center justify-between mb-6">
+      <h2 class="text-2xl font-black text-gray-900">Agenda</h2>
+      <button onclick="openNovoAgendBarb()" class="px-4 py-2 bg-purple-600 text-white rounded-xl text-sm font-bold hover:bg-purple-700">+ Novo Agendamento</button>
+    </div>
+    <div class="space-y-3">
+      ${d.agenda.sort((a,b)=>a.data.localeCompare(b.data)||a.hora.localeCompare(b.hora)).map(a => {
+        const cl = d.clientes.find(c=>c.id===a.clienteId);
+        const sv = d.servicos.find(s=>s.id===a.servicoId);
+        const isHoje = a.data === new Date().toISOString().slice(0,10);
+        return `<div class="bg-white rounded-2xl border ${isHoje?'border-purple-200':'border-gray-100'} shadow-sm p-5 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+          <div class="flex items-center space-x-4">
+            <div class="w-14 h-14 ${isHoje?'bg-purple-600':'bg-gray-100'} rounded-xl flex flex-col items-center justify-center flex-shrink-0">
+              <div class="text-xs font-bold ${isHoje?'text-purple-200':'text-gray-500'}">${fmtDate(a.data).slice(0,5)}</div>
+              <div class="text-sm font-black ${isHoje?'text-white':'text-gray-900'}">${a.hora}</div>
+            </div>
+            <div>
+              <div class="font-bold text-gray-900">${cl?.nome||'–'}</div>
+              <div class="text-sm text-gray-500">${sv?.nome||'–'} · ${a.profissional}</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="font-black text-gray-900 text-lg">${fmtMoney(a.valor)}</div>
+            <select onchange="mudarStatusAgendBarb(${a.id}, this.value)" class="text-xs border border-gray-200 rounded-xl px-2 py-1.5 font-semibold">
+              ${['pendente','confirmado','concluido','cancelado'].map(s=>`<option value="${s}" ${a.status===s?'selected':''}>${s}</option>`).join('')}
+            </select>
+            <button onclick="excluirAgendBarb(${a.id})" class="text-red-400 hover:text-red-600 text-xl">×</button>
+          </div>
+        </div>`;
+      }).join('') || '<div class="text-center text-gray-400 py-10">Nenhum agendamento.</div>'}
+    </div>
+  </div>`;
+}
+
+function renderBarbClientes(d) {
+  return `<div class="p-6">
+    <div class="flex items-center justify-between mb-6">
+      <h2 class="text-2xl font-black text-gray-900">Clientes</h2>
+      <button onclick="openNovoClienteBarb()" class="px-4 py-2 bg-purple-600 text-white rounded-xl text-sm font-bold hover:bg-purple-700">+ Novo Cliente</button>
+    </div>
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+      ${d.clientes.map(c => `
+        <div class="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm">
+          <div class="flex items-start justify-between mb-3">
+            <div class="w-11 h-11 bg-purple-100 rounded-xl flex items-center justify-center text-lg font-black text-purple-600">${c.nome.charAt(0)}</div>
+            <button onclick="excluirClienteBarb(${c.id})" class="text-gray-300 hover:text-red-500 text-xl">×</button>
+          </div>
+          <div class="font-bold text-gray-900">${c.nome}</div>
+          <div class="text-xs text-gray-500 mt-0.5">${c.telefone||'–'}</div>
+          <div class="flex items-center justify-between mt-3 pt-3 border-t border-gray-50">
+            <div class="text-center">
+              <div class="text-sm font-black text-purple-600">${c.pontos||0}</div>
+              <div class="text-xs text-gray-400">pontos</div>
+            </div>
+            <div class="text-center">
+              <div class="text-sm font-black text-gray-900">${c.visitas||0}</div>
+              <div class="text-xs text-gray-400">visitas</div>
+            </div>
+            <div class="text-center">
+              <div class="text-xs font-bold text-gray-600">${c.ultimaVisita ? fmtDate(c.ultimaVisita).slice(0,5) : '–'}</div>
+              <div class="text-xs text-gray-400">última vez</div>
+            </div>
+          </div>
+        </div>
+      `).join('') || '<div class="col-span-3 text-center text-gray-400 py-10">Nenhum cliente.</div>'}
+    </div>
+  </div>`;
+}
+
+function renderBarbComissoes(d) {
+  const barbeiros = d.config.barbeiros || [];
+  return `<div class="p-6">
+    <h2 class="text-2xl font-black text-gray-900 mb-6">Comissões por Barbeiro</h2>
+    <div class="grid md:grid-cols-${barbeiros.length||1} gap-4 mb-6">
+      ${barbeiros.map(barb => {
+        const atend = d.agenda.filter(a => a.profissional === barb && a.status === 'concluido');
+        const comissao = atend.reduce((s,a) => {
+          const sv = d.servicos.find(sv=>sv.id===a.servicoId);
+          return s + (a.valor * (sv?.comissaoPct||d.config.comissaoPadrao) / 100);
+        }, 0);
+        const faturamento = atend.reduce((s,a) => s+a.valor, 0);
+        return `<div class="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm">
+          <div class="w-12 h-12 bg-purple-100 rounded-2xl flex items-center justify-center text-xl font-black text-purple-600 mb-3">${barb.charAt(0)}</div>
+          <div class="font-black text-gray-900 text-lg mb-3">${barb}</div>
+          <div class="space-y-2 text-sm">
+            <div class="flex justify-between"><span class="text-gray-500">Atendimentos</span><span class="font-bold">${atend.length}</span></div>
+            <div class="flex justify-between"><span class="text-gray-500">Faturamento</span><span class="font-bold">${fmtMoney(faturamento)}</span></div>
+            <div class="flex justify-between pt-2 border-t border-gray-100"><span class="font-bold">Comissão</span><span class="font-black text-green-600 text-lg">${fmtMoney(comissao)}</span></div>
+          </div>
+        </div>`;
+      }).join('') || '<div class="text-gray-400">Configure os barbeiros nas configurações.</div>'}
+    </div>
+  </div>`;
+}
+
+function renderBarbConfig(d) {
+  return `<div class="p-6 max-w-2xl">
+    <h2 class="text-2xl font-black text-gray-900 mb-6">Configurações</h2>
+    <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-6 space-y-4">
+      <div><label class="block text-sm font-semibold text-gray-700 mb-1.5">Nome da barbearia</label>
+        <input id="cfg-nome" type="text" value="${d.config.nomeEmpresa||''}" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm"></div>
+      <div><label class="block text-sm font-semibold text-gray-700 mb-1.5">Comissão padrão (%)</label>
+        <input id="cfg-com" type="number" value="${d.config.comissaoPadrao||45}" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm"></div>
+      <div><label class="block text-sm font-semibold text-gray-700 mb-1.5">Barbeiros (separados por vírgula)</label>
+        <input id="cfg-barbs" type="text" value="${(d.config.barbeiros||[]).join(', ')}" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm" placeholder="Carlos, Diego, Fábio"></div>
+      <button onclick="salvarBarbConfig()" class="w-full py-3 bg-purple-600 text-white rounded-xl font-bold hover:bg-purple-700">Salvar configurações</button>
+    </div>
+  </div>`;
+}
+
+// ============================================================
 // FINANCEIRO (compartilhado)
 // ============================================================
 function renderFinanceiro(d, tipo) {
@@ -1874,6 +2554,234 @@ function exportCSV(tipo) {
   document.getElementById(id).addEventListener('click', function(e) {
     if (e.target === this) closeModal(id);
   });
+});
+
+// ============================================================
+// SALÃO E BARBEARIA — HANDLERS
+// ============================================================
+function openNovoAgendSalao() { _openAgend('sal'); }
+function openNovoAgendBarb()  { _openAgend('barb'); }
+
+function _openAgend(tipo) {
+  const d = currentEmpresaData;
+  const isSal = tipo === 'sal';
+  const profKey = isSal ? 'profissionais' : 'barbeiros';
+  document.getElementById('modalGenTitle').textContent = 'Novo Agendamento';
+  document.getElementById('modalGenBody').innerHTML = `
+    <div class="space-y-3">
+      <div><label class="block text-sm font-semibold text-gray-700 mb-1">Cliente</label>
+        <select id="g-cliente" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm">
+          ${d.clientes.map(c=>`<option value="${c.id}">${c.nome}</option>`).join('')}
+        </select></div>
+      <div><label class="block text-sm font-semibold text-gray-700 mb-1">Serviço</label>
+        <select id="g-servico" onchange="atualizarValorServ(this)" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm">
+          ${d.servicos.filter(s=>s.ativo).map(s=>`<option value="${s.id}" data-preco="${s.preco}">${s.nome} — ${fmtMoney(s.preco)}</option>`).join('')}
+        </select></div>
+      <div><label class="block text-sm font-semibold text-gray-700 mb-1">Profissional</label>
+        <select id="g-prof" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm">
+          ${(d.config[profKey]||[]).map(p=>`<option>${p}</option>`).join('')}
+        </select></div>
+      <div class="grid grid-cols-2 gap-3">
+        <div><label class="block text-sm font-semibold text-gray-700 mb-1">Data</label>
+          <input id="g-data" type="date" value="${new Date().toISOString().slice(0,10)}" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm"></div>
+        <div><label class="block text-sm font-semibold text-gray-700 mb-1">Hora</label>
+          <input id="g-hora" type="time" value="09:00" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm"></div>
+      </div>
+      <div><label class="block text-sm font-semibold text-gray-700 mb-1">Valor (R$)</label>
+        <input id="g-valor" type="number" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm" placeholder="0,00"></div>
+    </div>`;
+  // Pre-fill valor with first service
+  setTimeout(() => {
+    const sel = document.getElementById('g-servico');
+    if (sel && sel.options.length) { const opt = sel.options[0]; document.getElementById('g-valor').value = opt.dataset.preco||0; }
+  }, 50);
+  document.getElementById('modalGenSave').onclick = () => {
+    const newId = Math.max(0,...d.agenda.map(a=>a.id))+1;
+    const sel = document.getElementById('g-servico');
+    d.agenda.push({ id: newId, clienteId: parseInt(document.getElementById('g-cliente').value), servicoId: parseInt(sel.value), profissional: document.getElementById('g-prof').value, data: document.getElementById('g-data').value, hora: document.getElementById('g-hora').value, status: 'pendente', valor: parseFloat(document.getElementById('g-valor').value)||0 });
+    // Adiciona visita e pontos ao cliente
+    const cl = d.clientes.find(c=>c.id===parseInt(document.getElementById('g-cliente').value));
+    if (cl) { cl.visitas=(cl.visitas||0)+1; cl.pontos=(cl.pontos||0)+10; cl.ultimaVisita=document.getElementById('g-data').value; }
+    saveEmpresaData();
+    closeModal('modalGenerico');
+    showAppTab(isSal ? 'salagenda' : 'barbagenda');
+  };
+  openModal('modalGenerico');
+}
+
+function atualizarValorServ(sel) {
+  const opt = sel.options[sel.selectedIndex];
+  const valInput = document.getElementById('g-valor');
+  if (valInput && opt.dataset.preco) valInput.value = opt.dataset.preco;
+}
+
+function mudarStatusAgendSalao(id, status) {
+  const a = currentEmpresaData.agenda.find(a=>a.id===id);
+  if (a) { a.status = status; saveEmpresaData(); }
+}
+function mudarStatusAgendBarb(id, status) { mudarStatusAgendSalao(id, status); }
+
+function excluirAgendSalao(id) {
+  if (!confirm('Excluir agendamento?')) return;
+  currentEmpresaData.agenda = currentEmpresaData.agenda.filter(a=>a.id!==id);
+  saveEmpresaData(); showAppTab('salagenda');
+}
+function excluirAgendBarb(id) {
+  if (!confirm('Excluir agendamento?')) return;
+  currentEmpresaData.agenda = currentEmpresaData.agenda.filter(a=>a.id!==id);
+  saveEmpresaData(); showAppTab('barbagenda');
+}
+
+function openNovoClienteSalao() { _openClienteEstilo('sal'); }
+function openNovoClienteBarb()  { _openClienteEstilo('barb'); }
+
+function _openClienteEstilo(tipo) {
+  const d = currentEmpresaData;
+  document.getElementById('modalGenTitle').textContent = 'Novo Cliente';
+  document.getElementById('modalGenBody').innerHTML = `
+    <div class="space-y-3">
+      <div><label class="block text-sm font-semibold text-gray-700 mb-1">Nome</label>
+        <input id="g-nome" type="text" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm" placeholder="Nome completo"></div>
+      <div><label class="block text-sm font-semibold text-gray-700 mb-1">Telefone</label>
+        <input id="g-tel" type="text" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm" placeholder="(00) 9 0000-0000"></div>
+      <div><label class="block text-sm font-semibold text-gray-700 mb-1">E-mail</label>
+        <input id="g-email" type="email" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm" placeholder="email@email.com"></div>
+    </div>`;
+  document.getElementById('modalGenSave').onclick = () => {
+    const nome = document.getElementById('g-nome').value.trim();
+    if (!nome) { alert('Informe o nome.'); return; }
+    const newId = Math.max(0,...d.clientes.map(c=>c.id))+1;
+    d.clientes.push({ id: newId, nome, telefone: document.getElementById('g-tel').value, email: document.getElementById('g-email').value, pontos: 0, visitas: 0, ultimaVisita: null });
+    saveEmpresaData(); closeModal('modalGenerico');
+    showAppTab(tipo==='sal' ? 'salclientes' : 'barbclientes');
+  };
+  openModal('modalGenerico');
+}
+
+function excluirClienteSalao(id) {
+  if (!confirm('Excluir cliente?')) return;
+  currentEmpresaData.clientes = currentEmpresaData.clientes.filter(c=>c.id!==id);
+  saveEmpresaData(); showAppTab('salclientes');
+}
+function excluirClienteBarb(id) {
+  if (!confirm('Excluir cliente?')) return;
+  currentEmpresaData.clientes = currentEmpresaData.clientes.filter(c=>c.id!==id);
+  saveEmpresaData(); showAppTab('barbclientes');
+}
+
+function openNovoServico(tipo) {
+  const d = currentEmpresaData;
+  document.getElementById('modalGenTitle').textContent = 'Novo Serviço';
+  document.getElementById('modalGenBody').innerHTML = `
+    <div class="space-y-3">
+      <div><label class="block text-sm font-semibold text-gray-700 mb-1">Nome do serviço</label>
+        <input id="g-nome" type="text" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm" placeholder="Ex: Corte + Barba"></div>
+      <div class="grid grid-cols-2 gap-3">
+        <div><label class="block text-sm font-semibold text-gray-700 mb-1">Preço (R$)</label>
+          <input id="g-preco" type="number" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm" placeholder="0"></div>
+        <div><label class="block text-sm font-semibold text-gray-700 mb-1">Duração (min)</label>
+          <input id="g-dur" type="number" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm" placeholder="30"></div>
+      </div>
+      <div><label class="block text-sm font-semibold text-gray-700 mb-1">Comissão (%)</label>
+        <input id="g-com" type="number" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm" placeholder="40"></div>
+    </div>`;
+  document.getElementById('modalGenSave').onclick = () => {
+    const nome = document.getElementById('g-nome').value.trim();
+    if (!nome) { alert('Informe o nome.'); return; }
+    const newId = Math.max(0,...d.servicos.map(s=>s.id))+1;
+    d.servicos.push({ id: newId, nome, preco: parseFloat(document.getElementById('g-preco').value)||0, duracao: parseInt(document.getElementById('g-dur').value)||30, comissaoPct: parseFloat(document.getElementById('g-com').value)||40, ativo: true });
+    saveEmpresaData(); closeModal('modalGenerico');
+    showAppTab(tipo==='sal' ? 'salservicos' : 'barbservicos');
+  };
+  openModal('modalGenerico');
+}
+
+function excluirServico(tipo, id) {
+  if (!confirm('Excluir serviço?')) return;
+  currentEmpresaData.servicos = currentEmpresaData.servicos.filter(s=>s.id!==id);
+  saveEmpresaData(); showAppTab(tipo==='sal' ? 'salservicos' : 'barbservicos');
+}
+
+function adicionarPontos(clienteId, tipo) {
+  const cl = currentEmpresaData.clientes.find(c=>c.id===clienteId);
+  if (cl) { cl.pontos = (cl.pontos||0) + 10; saveEmpresaData(); showAppTab(tipo==='sal' ? 'salfidelidade' : 'barbfidelidade'); }
+}
+
+function resgatarPontos(clienteId, tipo) {
+  const cl = currentEmpresaData.clientes.find(c=>c.id===clienteId);
+  if (!cl || (cl.pontos||0) < 100) { alert('Cliente precisa de pelo menos 100 pontos para resgatar.'); return; }
+  if (!confirm(`Resgatar 100 pontos de ${cl.nome}?`)) return;
+  cl.pontos -= 100;
+  saveEmpresaData(); showAppTab(tipo==='sal' ? 'salfidelidade' : 'barbfidelidade');
+}
+
+function salvarSalaoConfig() {
+  const d = currentEmpresaData;
+  d.config.nomeEmpresa = document.getElementById('cfg-nome').value;
+  d.config.comissaoPadrao = parseFloat(document.getElementById('cfg-com').value)||40;
+  d.config.profissionais = document.getElementById('cfg-profs').value.split(',').map(p=>p.trim()).filter(Boolean);
+  saveEmpresaData(); document.getElementById('topbarEmpresa').textContent = d.config.nomeEmpresa; alert('Salvo!');
+}
+
+function salvarBarbConfig() {
+  const d = currentEmpresaData;
+  d.config.nomeEmpresa = document.getElementById('cfg-nome').value;
+  d.config.comissaoPadrao = parseFloat(document.getElementById('cfg-com').value)||45;
+  d.config.barbeiros = document.getElementById('cfg-barbs').value.split(',').map(b=>b.trim()).filter(Boolean);
+  saveEmpresaData(); document.getElementById('topbarEmpresa').textContent = d.config.nomeEmpresa; alert('Salvo!');
+}
+
+// Fila digital
+function openEntrarFila() {
+  const d = currentEmpresaData;
+  document.getElementById('modalGenTitle').textContent = 'Entrar na Fila';
+  document.getElementById('modalGenBody').innerHTML = `
+    <div class="space-y-3">
+      <div><label class="block text-sm font-semibold text-gray-700 mb-1">Nome do cliente</label>
+        <input id="g-nome" type="text" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm" placeholder="Nome"></div>
+      <div><label class="block text-sm font-semibold text-gray-700 mb-1">Serviço desejado</label>
+        <select id="g-servico" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm">
+          ${d.servicos.filter(s=>s.ativo).map(s=>`<option value="${s.nome}">${s.nome}</option>`).join('')}
+        </select></div>
+      <div><label class="block text-sm font-semibold text-gray-700 mb-1">Barbeiro (opcional)</label>
+        <select id="g-barb" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm">
+          <option value="">Qualquer disponível</option>
+          ${(d.config.barbeiros||[]).map(b=>`<option value="${b}">${b}</option>`).join('')}
+        </select></div>
+    </div>`;
+  document.getElementById('modalGenSave').onclick = () => {
+    const nome = document.getElementById('g-nome').value.trim();
+    if (!nome) { alert('Informe o nome.'); return; }
+    if (!d.fila) d.fila = [];
+    const newId = Math.max(0,...(d.fila.map(f=>f.id)||[0]))+1;
+    d.fila.push({ id: newId, nome, servico: document.getElementById('g-servico').value, barbeiro: document.getElementById('g-barb').value, hora: new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}), status: 'aguardando' });
+    saveEmpresaData(); closeModal('modalGenerico'); showAppTab('barbfila');
+  };
+  openModal('modalGenerico');
+}
+
+function atenderProximo() {
+  const d = currentEmpresaData;
+  if (!d.fila) return;
+  const proximo = d.fila.find(f=>f.status==='aguardando');
+  if (proximo) { proximo.status = 'atendido'; saveEmpresaData(); showAppTab('barbfila'); }
+}
+
+function removerDaFila(id) {
+  if (!confirm('Remover da fila?')) return;
+  currentEmpresaData.fila = currentEmpresaData.fila.filter(f=>f.id!==id);
+  saveEmpresaData(); showAppTab('barbfila');
+}
+
+// Update login demo hints
+document.addEventListener('DOMContentLoaded', () => {
+  const hint = document.querySelector('#loginScreen .bg-blue-50');
+  if (hint) hint.innerHTML = `<div class="font-bold text-gray-700 mb-2">Contas de demonstração:</div>
+    <div><span class="font-semibold">Admin:</span> admin@nossasolucoes.com.br / admin123</div>
+    <div><span class="font-semibold">Representante:</span> rep@demo.com / demo123</div>
+    <div><span class="font-semibold">Prestador:</span> prest@demo.com / demo123</div>
+    <div><span class="font-semibold">Salão:</span> salao@demo.com / demo123</div>
+    <div><span class="font-semibold">Barbearia:</span> barb@demo.com / demo123</div>`;
 });
 
 // PWA Service Worker
