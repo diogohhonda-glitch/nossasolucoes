@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NossaSoluções — Minha Gestão | Plataforma de Gestão para Pequenos Negócios</title>
+  <meta name="description" content="Plataforma de gestão completa para prestadores de serviços, salões de beleza, padarias, distribuidoras e representantes comerciais. Dashboard, financeiro, CRM, estoque e muito mais.">
+  <meta property="og:title" content="NossaSoluções — Minha Gestão">
+  <meta property="og:description" content="Gestão completa para quem trabalha de verdade. Dashboard, financeiro, clientes e agente IA no WhatsApp.">
+  <meta name="theme-color" content="#2563eb">
+  <link rel="manifest" href="manifest.json">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { primary: '#2563eb', secondary: '#059669', accent: '#f97316' }
+        }
+      }
+    }
+  </script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+    * { font-family: 'Inter', sans-serif; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    .gradient-text { background: linear-gradient(135deg, #2563eb 0%, #059669 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .hero-bg { background: linear-gradient(135deg, #eff6ff 0%, #ecfdf5 50%, #fff7ed 100%); }
+    .card-hover { transition: all 0.3s ease; }
+    .card-hover:hover { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(37,99,235,0.15); }
+    .nav-blur { backdrop-filter: blur(12px); background: rgba(255,255,255,0.95); }
+    @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+    .float-anim { animation: float 4s ease-in-out infinite; }
+    @keyframes pulse-ring { 0% { transform: scale(0.95); opacity:1; } 100% { transform: scale(1.5); opacity:0; } }
+    .faq-content { max-height: 0; overflow: hidden; transition: max-height 0.35s ease; }
+    .faq-content.open { max-height: 250px; }
+    .gradient-border { position:relative; }
+    .gradient-border::before { content:''; position:absolute; inset:0; border-radius:inherit; padding:2px; background:linear-gradient(135deg,#2563eb,#059669); -webkit-mask:linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); mask:linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); -webkit-mask-composite:xor; mask-composite:exclude; pointer-events:none; }
+  </style>
+</head>
+<body class="bg-white text-gray-800 overflow-x-hidden">
+
+<!-- ===================== NAV ===================== -->
+<nav id="navbar" class="fixed top-0 w-full z-50 nav-blur border-b border-gray-100 transition-shadow duration-300">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between items-center h-16">
+      <!-- Logo -->
+      <a href="#" class="flex items-center space-x-2">
+        <div class="w-9 h-9 rounded-xl flex items-center justify-center shadow-md" style="background:linear-gradient(135deg,#2563eb,#059669)">
+          <span class="text-white font-black text-sm">NS</span>
+        </div>
+        <div>
+          <div class="font-black text-gray-900 text-sm leading-tight">Nossas<span class="text-blue-600">Soluções</span></div>
+          <div class="text-xs text-gray-400 leading-tight font-medium">Minha Gestão</div>
+        </div>
+      </a>
+      <!-- Desktop links -->
+      <div class="hidden md:flex items-center space-x-7">
+        <a href="#segmentos" class="text-sm text-gray-600 hover:text-blue-600 font-medium transition-colors">Segmentos</a>
+        <a href="#funcionalidades" class="text-sm text-gray-600 hover:text-blue-600 font-medium transition-colors">Funcionalidades</a>
+        <a href="#planos" class="text-sm text-gray-600 hover:text-blue-600 font-medium transition-colors">Planos</a>
+        <a href="#sobre" class="text-sm text-gray-600 hover:text-blue-600 font-medium transition-colors">Sobre</a>
+        <a href="#contato" class="text-sm text-gray-600 hover:text-blue-600 font-medium transition-colors">Contato</a>
+        <a href="app.html" class="px-5 py-2 bg-blue-600 text-white text-sm rounded-xl hover:bg-blue-700 transition-colors font-semibold shadow-lg shadow-blue-200">Acessar Sistema →</a>
+      </div>
+      <!-- Mobile menu button -->
+      <button id="menuBtn" class="md:hidden p-2 text-gray-600 hover:text-blue-600 transition-colors">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+  <!-- Mobile menu -->
+  <div id="mobileMenu" class="hidden md:hidden bg-white border-t border-gray-100 px-4 pb-5">
+    <div class="flex flex-col space-y-3 pt-4">
+      <a href="#segmentos" class="text-gray-700 font-medium hover:text-blue-600">Segmentos</a>
+      <a href="#funcionalidades" class="text-gray-700 font-medium hover:text-blue-600">Funcionalidades</a>
+      <a href="#planos" class="text-gray-700 font-medium hover:text-blue-600">Planos</a>
+      <a href="#sobre" class="text-gray-700 font-medium hover:text-blue-600">Sobre</a>
+      <a href="#contato" class="text-gray-700 font-medium hover:text-blue-600">Contato</a>
+      <a href="app.html" class="px-4 py-3 bg-blue-600 text-white rounded-xl text-center font-semibold">Acessar Sistema →</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ===================== HERO ===================== -->
+<section class="hero-bg pt-28 pb-20 overflow-hidden">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid lg:grid-cols-2 gap-16 items-center">
+      <div>
+        <div class="inline-flex items-center space-x-2 bg-blue-50 border border-blue-100 text-blue-700 px-4 py-1.5 rounded-full text-sm font-semibold mb-8">
+          <span class="w-2 h-2 bg-blue-600 rounded-full animate-pulse"></span>
+          <span>Plataforma 100% brasileira — PWA sem app store</span>
+        </div>
+        <h1 class="text-4xl md:text-5xl lg:text-6xl font-black text-gray-900 leading-tight mb-6">
+          Gestão completa<br>para quem trabalha<br><span class="gradient-text">de verdade</span>
+        </h1>
+        <p class="text-lg text-gray-600 mb-10 leading-relaxed max-w-xl">
+          Dashboard, financeiro, clientes, estoque, funil de vendas e agente IA no WhatsApp — uma plataforma feita para o <strong>seu segmento</strong>.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 mb-12">
+          <a href="#planos" class="px-7 py-3.5 bg-blue-600 text-white rounded-xl font-bold hover:bg-blue-700 transition-all text-center shadow-xl shadow-blue-200 hover:shadow-blue-300 hover:-translate-y-0.5">
+            Começar grátis por 14 dias
+          </a>
+          <a href="app.html" class="px-7 py-3.5 border-2 border-gray-200 text-gray-700 rounded-xl font-bold hover:border-blue-400 hover:text-blue-600 transition-all text-center">
+            Ver demonstração →
+          </a>
+        </div>
+        <!-- Stats row -->
+        <div class="flex flex-wrap gap-8">
+          <div>
+            <div class="text-2xl font-black text-gray-900">6+</div>
+            <div class="text-sm text-gray-500 font-medium">Segmentos</div>
+          </div>
+          <div class="w-px bg-gray-200"></div>
+          <div>
+            <div class="text-2xl font-black text-gray-900">PWA</div>
+            <div class="text-sm text-gray-500 font-medium">Funciona como app</div>
+          </div>
+          <div class="w-px bg-gray-200"></div>
+          <div>
+            <div class="text-2xl font-black text-gray-900">IA</div>
+            <div class="text-sm text-gray-500 font-medium">Agente no WhatsApp</div>
+          </div>
+          <div class="w-px bg-gray-200"></div>
+          <div>
+            <div class="text-2xl font-black text-gray-900">NF-e</div>
+            <div class="text-sm text-gray-500 font-medium">Emissão integrada</div>
+          </div>
+        </div>
+      </div>
+      <!-- Dashboard mockup -->
+      <div class="relative float-anim">
+        <div class="bg-white rounded-3xl shadow-2xl p-6 border border-gray-100 max-w-md mx-auto">
+          <div class="flex items-center justify-between mb-5">
+            <div class="flex items-center space-x-2">
+              <div class="w-7 h-7 rounded-lg flex items-center justify-center" style="background:linear-gradient(135deg,#2563eb,#059669)">
+                <span class="text-white font-black text-xs">NS</span>
+              </div>
+              <span class="text-sm font-bold text-gray-700">Minha Gestão</span>
+            </div>
+            <div class="flex space-x-1.5">
+              <div class="w-3 h-3 rounded-full bg-red-400"></div>
+              <div class="w-3 h-3 rounded-full bg-yellow-400"></div>
+              <div class="w-3 h-3 rounded-full bg-green-400"></div>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-3 mb-4">
+            <div class="bg-gradient-to-br from-blue-50 to-blue-100 rounded-2xl p-4">
+              <div class="text-xs text-blue-500 font-semibold mb-1">FATURAMENTO</div>
+              <div class="text-xl font-black text-blue-700">R$18.400</div>
+              <div class="text-xs text-green-600 font-medium mt-1">↑ 12% este mês</div>
+            </div>
+            <div class="bg-gradient-to-br from-green-50 to-green-100 rounded-2xl p-4">
+              <div class="text-xs text-green-500 font-semibold mb-1">CLIENTES</div>
+              <div class="text-xl font-black text-green-700">47</div>
+              <div class="text-xs text-green-600 font-medium mt-1">↑ 5 novos</div>
+            </div>
+            <div class="bg-gradient-to-br from-orange-50 to-orange-100 rounded-2xl p-4">
+              <div class="text-xs text-orange-500 font-semibold mb-1">ORÇAMENTOS</div>
+              <div class="text-xl font-black text-orange-700">12</div>
+              <div class="text-xs text-gray-500 font-medium mt-1">3 aguardando</div>
+            </div>
+            <div class="bg-gradient-to-br from-purple-50 to-purple-100 rounded-2xl p-4">
+              <div class="text-xs text-purple-500 font-semibold mb-1">PIPELINE</div>
+              <div class="text-xl font-black text-purple-700">R$52k</div>
+              <div class="text-xs text-orange-500 font-medium mt-1">8 oportunidades</div>
+            </div>
+          </div>
+          <div class="bg-gray-50 rounded-2xl p-4">
+            <div class="flex justify-between items-center mb-3">
+              <span class="text-xs text-gray-500 font-semibold">Receita × Despesa</span>
+              <span class="text-xs text-blue-600 font-medium">Últimos 6 meses</span>
+            </div>
+            <div class="flex items-end space-x-2 h-14">
+              <div class="flex-1 flex flex-col items-center space-y-0.5">
+                <div class="w-full bg-orange-200 rounded-t" style="height:45%"></div>
+                <div class="w-full bg-blue-400 rounded-t" style="height:55%"></div>
+              </div>
+              <div class="flex-1 flex flex-col items-center space-y-0.5">
+                <div class="w-full bg-orange-200 rounded-t" style="height:35%"></div>
+                <div class="w-full bg-blue-400 rounded-t" style="height:70%"></div>
+              </div>
+              <div class="flex-1 flex flex-col items-center space-y-0.5">
+                <div class="w-full bg-orange-200 rounded-t" style="height:50%"></div>
+                <div class="w-full bg-blue-500 rounded-t" style="height:60%"></div>
+              </div>
+              <div class="flex-1 flex flex-col items-center space-y-0.5">
+                <div class="w-full bg-orange-200 rounded-t" style="height:30%"></div>
+                <div class="w-full bg-blue-500 rounded-t" style="height:80%"></div>
+              </div>
+              <div class="flex-1 flex flex-col items-center space-y-0.5">
+                <div class="w-full bg-orange-200 rounded-t" style="height:40%"></div>
+                <div class="w-full bg-blue-500 rounded-t" style="height:75%"></div>
+              </div>
+              <div class="flex-1 flex flex-col items-center space-y-0.5">
+                <div class="w-full bg-orange-300 rounded-t" style="height:38%"></div>
+                <div class="w-full bg-blue-600 rounded-t" style="height:100%"></div>
+              </div>
+            </div>
+            <div class="flex items-center space-x-4 mt-2">
+              <div class="flex items-center space-x-1"><div class="w-2 h-2 rounded bg-blue-500"></div><span class="text-xs text-gray-500">Receita</span></div>
+              <div class="flex items-center space-x-1"><div class="w-2 h-2 rounded bg-orange-300"></div><span class="text-xs text-gray-500">Despesa</span></div>
+            </div>
+          </div>
+        </div>
+        <!-- Floating notifications -->
+        <div class="absolute -top-5 -right-5 bg-white rounded-2xl shadow-xl p-3 border border-gray-100 text-xs max-w-[180px]">
+          <div class="flex items-center space-x-2">
+            <div class="w-8 h-8 bg-green-100 rounded-xl flex items-center justify-center text-base flex-shrink-0">✅</div>
+            <div>
+              <div class="font-bold text-gray-800">Pagamento recebido</div>
+              <div class="text-gray-400">R$2.400 via PIX</div>
+            </div>
+          </div>
+        </div>
+        <div class="absolute -bottom-5 -left-5 bg-white rounded-2xl shadow-xl p-3 border border-gray-100 text-xs max-w-[180px]">
+          <div class="flex items-center space-x-2">
+            <div class="w-8 h-8 bg-purple-100 rounded-xl flex items-center justify-center text-base flex-shrink-0">🤖</div>
+            <div>
+              <div class="font-bold text-gray-800">Agente IA</div>
+              <div class="text-gray-400">3 leads respondidos</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== LOGOS BAR ===================== -->
+<div class="bg-white border-y border-gray-100 py-6">
+  <div class="max-w-7xl mx-auto px-4">
+    <p class="text-center text-xs text-gray-400 font-semibold uppercase tracking-widest mb-4">Integrações e tecnologias</p>
+    <div class="flex flex-wrap justify-center gap-8 items-center opacity-50">
+      <span class="text-sm font-bold text-gray-500">PIX</span>
+      <span class="text-sm font-bold text-gray-500">NF-e / NFS-e</span>
+      <span class="text-sm font-bold text-gray-500">WhatsApp IA</span>
+      <span class="text-sm font-bold text-gray-500">SEFAZ</span>
+      <span class="text-sm font-bold text-gray-500">Google Agenda</span>
+      <span class="text-sm font-bold text-gray-500">Relatórios PDF</span>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== SEGMENTOS ===================== -->
+<section id="segmentos" class="py-24 bg-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-16">
+      <span class="text-blue-600 font-bold text-sm uppercase tracking-wider">Segmentos</span>
+      <h2 class="text-3xl md:text-4xl font-black text-gray-900 mt-2 mb-4">Feito para o seu negócio</h2>
+      <p class="text-gray-600 max-w-2xl mx-auto text-lg">Cada segmento tem seus próprios módulos, fluxos e relatórios. A plataforma se adapta — você não precisa se adaptar a ela.</p>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Prestador -->
+      <div class="card-hover bg-gradient-to-br from-blue-50 to-blue-100 rounded-3xl p-7 border border-blue-100 cursor-pointer">
+        <div class="text-5xl mb-5">🔧</div>
+        <h3 class="text-xl font-black text-gray-900 mb-2">Prestadores de Serviços</h3>
+        <p class="text-sm text-gray-600 mb-5 leading-relaxed">Manutenção, instalação e serviços por hora ou por projeto. Controle total das ordens de serviço.</p>
+        <div class="flex flex-wrap gap-2">
+          <span class="text-xs bg-white/80 text-blue-700 font-semibold px-3 py-1 rounded-full">Ordens de Serviço</span>
+          <span class="text-xs bg-white/80 text-blue-700 font-semibold px-3 py-1 rounded-full">Agenda</span>
+          <span class="text-xs bg-white/80 text-blue-700 font-semibold px-3 py-1 rounded-full">NFS-e</span>
+          <span class="text-xs bg-white/80 text-blue-700 font-semibold px-3 py-1 rounded-full">Contratos</span>
+        </div>
+      </div>
+      <!-- Salão -->
+      <div class="card-hover bg-gradient-to-br from-pink-50 to-pink-100 rounded-3xl p-7 border border-pink-100 cursor-pointer">
+        <div class="text-5xl mb-5">✂️</div>
+        <h3 class="text-xl font-black text-gray-900 mb-2">Salão de Beleza</h3>
+        <p class="text-sm text-gray-600 mb-5 leading-relaxed">Agendamentos, serviços, comissões das profissionais e fidelização de clientes.</p>
+        <div class="flex flex-wrap gap-2">
+          <span class="text-xs bg-white/80 text-pink-700 font-semibold px-3 py-1 rounded-full">Agendamento</span>
+          <span class="text-xs bg-white/80 text-pink-700 font-semibold px-3 py-1 rounded-full">Comissões</span>
+          <span class="text-xs bg-white/80 text-pink-700 font-semibold px-3 py-1 rounded-full">Fidelidade</span>
+          <span class="text-xs bg-white/80 text-pink-700 font-semibold px-3 py-1 rounded-full">Estoque</span>
+        </div>
+      </div>
+      <!-- Padaria -->
+      <div class="card-hover bg-gradient-to-br from-amber-50 to-amber-100 rounded-3xl p-7 border border-amber-100 cursor-pointer">
+        <div class="text-5xl mb-5">🥖</div>
+        <h3 class="text-xl font-black text-gray-900 mb-2">Padarias</h3>
+        <p class="text-sm text-gray-600 mb-5 leading-relaxed">PDV integrado, estoque de insumos, cupom fiscal e controle de produção diária.</p>
+        <div class="flex flex-wrap gap-2">
+          <span class="text-xs bg-white/80 text-amber-700 font-semibold px-3 py-1 rounded-full">PDV</span>
+          <span class="text-xs bg-white/80 text-amber-700 font-semibold px-3 py-1 rounded-full">Cupom Fiscal</span>
+          <span class="text-xs bg-white/80 text-amber-700 font-semibold px-3 py-1 rounded-full">Estoque</span>
+          <span class="text-xs bg-white/80 text-amber-700 font-semibold px-3 py-1 rounded-full">NF-e</span>
+        </div>
+      </div>
+      <!-- Distribuidora -->
+      <div class="card-hover bg-gradient-to-br from-green-50 to-green-100 rounded-3xl p-7 border border-green-100 cursor-pointer">
+        <div class="text-5xl mb-5">🍺</div>
+        <h3 class="text-xl font-black text-gray-900 mb-2">Distribuidoras de Bebidas</h3>
+        <p class="text-sm text-gray-600 mb-5 leading-relaxed">Controle de rotas, pedidos, entregas e emissão de NF-e por produto.</p>
+        <div class="flex flex-wrap gap-2">
+          <span class="text-xs bg-white/80 text-green-700 font-semibold px-3 py-1 rounded-full">Rotas</span>
+          <span class="text-xs bg-white/80 text-green-700 font-semibold px-3 py-1 rounded-full">NF-e</span>
+          <span class="text-xs bg-white/80 text-green-700 font-semibold px-3 py-1 rounded-full">Pedidos</span>
+          <span class="text-xs bg-white/80 text-green-700 font-semibold px-3 py-1 rounded-full">Entregas</span>
+        </div>
+      </div>
+      <!-- Representante -->
+      <div class="card-hover bg-gradient-to-br from-indigo-50 to-indigo-100 rounded-3xl p-7 border border-indigo-100 cursor-pointer">
+        <div class="text-5xl mb-5">💼</div>
+        <h3 class="text-xl font-black text-gray-900 mb-2">Representantes Comerciais</h3>
+        <p class="text-sm text-gray-600 mb-5 leading-relaxed">Funil de vendas, comissões automáticas, catálogo digital e metas por período.</p>
+        <div class="flex flex-wrap gap-2">
+          <span class="text-xs bg-white/80 text-indigo-700 font-semibold px-3 py-1 rounded-full">Funil CRM</span>
+          <span class="text-xs bg-white/80 text-indigo-700 font-semibold px-3 py-1 rounded-full">Comissões</span>
+          <span class="text-xs bg-white/80 text-indigo-700 font-semibold px-3 py-1 rounded-full">Catálogo</span>
+          <span class="text-xs bg-white/80 text-indigo-700 font-semibold px-3 py-1 rounded-full">Metas</span>
+        </div>
+      </div>
+      <!-- Barbearia -->
+      <div class="card-hover bg-gradient-to-br from-purple-50 to-purple-100 rounded-3xl p-7 border border-purple-100 cursor-pointer">
+        <div class="text-5xl mb-5">💈</div>
+        <h3 class="text-xl font-black text-gray-900 mb-2">Barbearia</h3>
+        <p class="text-sm text-gray-600 mb-5 leading-relaxed">Agenda online, fila digital, comissões por barbeiro e programa de fidelidade.</p>
+        <div class="flex flex-wrap gap-2">
+          <span class="text-xs bg-white/80 text-purple-700 font-semibold px-3 py-1 rounded-full">Agenda</span>
+          <span class="text-xs bg-white/80 text-purple-700 font-semibold px-3 py-1 rounded-full">Fila Digital</span>
+          <span class="text-xs bg-white/80 text-purple-700 font-semibold px-3 py-1 rounded-full">Comissões</span>
+          <span class="text-xs bg-white/80 text-purple-700 font-semibold px-3 py-1 rounded-full">Fidelidade</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== COMO FUNCIONA ===================== -->
+<section class="py-20 bg-gray-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-14">
+      <span class="text-blue-600 font-bold text-sm uppercase tracking-wider">Simples assim</span>
+      <h2 class="text-3xl md:text-4xl font-black text-gray-900 mt-2 mb-4">Comece em 3 passos</h2>
+    </div>
+    <div class="grid md:grid-cols-3 gap-8 relative">
+      <div class="hidden md:block absolute top-10 left-1/3 right-1/3 h-0.5 bg-gradient-to-r from-blue-200 to-blue-200"></div>
+      <div class="text-center relative">
+        <div class="w-16 h-16 bg-blue-600 rounded-2xl flex items-center justify-center text-2xl mx-auto mb-5 shadow-lg shadow-blue-200">📝</div>
+        <div class="absolute -top-1 left-1/2 -translate-x-1/2 bg-blue-600 text-white text-xs font-black w-6 h-6 rounded-full flex items-center justify-center">1</div>
+        <h3 class="text-xl font-black text-gray-900 mb-3">Crie sua conta</h3>
+        <p class="text-gray-600 text-sm leading-relaxed">Escolha seu segmento, informe os dados da empresa e já começa a usar. Sem instalação.</p>
+      </div>
+      <div class="text-center relative">
+        <div class="w-16 h-16 bg-green-600 rounded-2xl flex items-center justify-center text-2xl mx-auto mb-5 shadow-lg shadow-green-200">⚙️</div>
+        <div class="absolute -top-1 left-1/2 -translate-x-1/2 bg-green-600 text-white text-xs font-black w-6 h-6 rounded-full flex items-center justify-center">2</div>
+        <h3 class="text-xl font-black text-gray-900 mb-3">Configure seu negócio</h3>
+        <p class="text-gray-600 text-sm leading-relaxed">Cadastre produtos, serviços, equipe e clientes. O sistema já vem pré-configurado para o seu segmento.</p>
+      </div>
+      <div class="text-center relative">
+        <div class="w-16 h-16 bg-orange-500 rounded-2xl flex items-center justify-center text-2xl mx-auto mb-5 shadow-lg shadow-orange-200">🚀</div>
+        <div class="absolute -top-1 left-1/2 -translate-x-1/2 bg-orange-500 text-white text-xs font-black w-6 h-6 rounded-full flex items-center justify-center">3</div>
+        <h3 class="text-xl font-black text-gray-900 mb-3">Comece a gerenciar</h3>
+        <p class="text-gray-600 text-sm leading-relaxed">Dashboard em tempo real, relatórios automáticos e agente IA trabalhando por você 24h por dia.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FUNCIONALIDADES ===================== -->
+<section id="funcionalidades" class="py-24 bg-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-16">
+      <span class="text-blue-600 font-bold text-sm uppercase tracking-wider">Recursos</span>
+      <h2 class="text-3xl md:text-4xl font-black text-gray-900 mt-2 mb-4">Tudo que você precisa</h2>
+      <p class="text-gray-600 max-w-2xl mx-auto text-lg">Uma plataforma completa com todas as ferramentas para gerenciar seu negócio de qualquer lugar, a qualquer hora.</p>
+    </div>
+    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+      <div class="group p-5 rounded-2xl border border-gray-100 hover:border-blue-200 hover:bg-blue-50 transition-all cursor-default">
+        <div class="text-3xl mb-3">📊</div>
+        <div class="font-bold text-gray-900 group-hover:text-blue-700 text-sm">Dashboard</div>
+        <div class="text-xs text-gray-500 mt-1">KPIs em tempo real</div>
+      </div>
+      <div class="group p-5 rounded-2xl border border-gray-100 hover:border-blue-200 hover:bg-blue-50 transition-all cursor-default">
+        <div class="text-3xl mb-3">💰</div>
+        <div class="font-bold text-gray-900 group-hover:text-blue-700 text-sm">Financeiro</div>
+        <div class="text-xs text-gray-500 mt-1">Contas, fluxo, DRE</div>
+      </div>
+      <div class="group p-5 rounded-2xl border border-gray-100 hover:border-blue-200 hover:bg-blue-50 transition-all cursor-default">
+        <div class="text-3xl mb-3">👥</div>
+        <div class="font-bold text-gray-900 group-hover:text-blue-700 text-sm">Clientes / CRM</div>
+        <div class="text-xs text-gray-500 mt-1">Histórico completo</div>
+      </div>
+      <div class="group p-5 rounded-2xl border border-gray-100 hover:border-blue-200 hover:bg-blue-50 transition-all cursor-default">
+        <div class="text-3xl mb-3">📦</div>
+        <div class="font-bold text-gray-900 group-hover:text-blue-700 text-sm">Estoque</div>
+        <div class="text-xs text-gray-500 mt-1">Entradas e saídas</div>
+      </div>
+      <div class="group p-5 rounded-2xl border border-gray-100 hover:border-blue-200 hover:bg-blue-50 transition-all cursor-default">
+        <div class="text-3xl mb-3">📅</div>
+        <div class="font-bold text-gray-900 group-hover:text-blue-700 text-sm">Agendamento</div>
+        <div class="text-xs text-gray-500 mt-1">Online e automático</div>
+      </div>
+      <div class="group p-5 rounded-2xl border border-gray-100 hover:border-blue-200 hover:bg-blue-50 transition-all cursor-default">
+        <div class="text-3xl mb-3">🎯</div>
+        <div class="font-bold text-gray-900 group-hover:text-blue-700 text-sm">Funil de Vendas</div>
+        <div class="text-xs text-gray-500 mt-1">Kanban e pipeline</div>
+      </div>
+      <div class="group p-5 rounded-2xl border border-gray-100 hover:border-blue-200 hover:bg-blue-50 transition-all cursor-default">
+        <div class="text-3xl mb-3">📄</div>
+        <div class="font-bold text-gray-900 group-hover:text-blue-700 text-sm">NF-e / NFS-e</div>
+        <div class="text-xs text-gray-500 mt-1">Emissão integrada</div>
+      </div>
+      <div class="group p-5 rounded-2xl border border-gray-100 hover:border-blue-200 hover:bg-blue-50 transition-all cursor-default">
+        <div class="text-3xl mb-3">🤖</div>
+        <div class="font-bold text-gray-900 group-hover:text-blue-700 text-sm">Agente IA</div>
+        <div class="text-xs text-gray-500 mt-1">WhatsApp 24h</div>
+      </div>
+      <div class="group p-5 rounded-2xl border border-gray-100 hover:border-blue-200 hover:bg-blue-50 transition-all cursor-default">
+        <div class="text-3xl mb-3">📋</div>
+        <div class="font-bold text-gray-900 group-hover:text-blue-700 text-sm">Relatórios</div>
+        <div class="text-xs text-gray-500 mt-1">PDF e exportação</div>
+      </div>
+      <div class="group p-5 rounded-2xl border border-gray-100 hover:border-blue-200 hover:bg-blue-50 transition-all cursor-default">
+        <div class="text-3xl mb-3">💳</div>
+        <div class="font-bold text-gray-900 group-hover:text-blue-700 text-sm">Fidelidade</div>
+        <div class="text-xs text-gray-500 mt-1">Pontos e carimbos</div>
+      </div>
+      <div class="group p-5 rounded-2xl border border-gray-100 hover:border-blue-200 hover:bg-blue-50 transition-all cursor-default">
+        <div class="text-3xl mb-3">👤</div>
+        <div class="font-bold text-gray-900 group-hover:text-blue-700 text-sm">Multi-usuário</div>
+        <div class="text-xs text-gray-500 mt-1">Permissões por cargo</div>
+      </div>
+      <div class="group p-5 rounded-2xl border border-gray-100 hover:border-blue-200 hover:bg-blue-50 transition-all cursor-default">
+        <div class="text-3xl mb-3">📱</div>
+        <div class="font-bold text-gray-900 group-hover:text-blue-700 text-sm">PWA / App</div>
+        <div class="text-xs text-gray-500 mt-1">Instala no celular</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PLANOS ===================== -->
+<section id="planos" class="py-24 bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-16">
+      <span class="text-blue-600 font-bold text-sm uppercase tracking-wider">Preços</span>
+      <h2 class="text-3xl md:text-4xl font-black text-gray-900 mt-2 mb-4">Planos e Preços</h2>
+      <p class="text-gray-600 text-lg">Transparente, sem surpresas. Cancele quando quiser.</p>
+    </div>
+    <div class="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+      <!-- Básico -->
+      <div class="bg-white rounded-3xl p-8 border border-gray-200 shadow-sm">
+        <div class="text-xs font-black text-gray-400 tracking-widest mb-3">BÁSICO</div>
+        <div class="text-5xl font-black text-gray-900 mb-1">R$79<span class="text-xl font-normal text-gray-400">/mês</span></div>
+        <p class="text-sm text-gray-500 mb-6">Para quem está começando</p>
+        <hr class="mb-6">
+        <ul class="space-y-3 mb-8 text-sm">
+          <li class="flex items-center text-gray-700"><span class="text-green-500 mr-2 text-base">✓</span>Dashboard completo</li>
+          <li class="flex items-center text-gray-700"><span class="text-green-500 mr-2 text-base">✓</span>Gestão de clientes</li>
+          <li class="flex items-center text-gray-700"><span class="text-green-500 mr-2 text-base">✓</span>Financeiro básico</li>
+          <li class="flex items-center text-gray-700"><span class="text-green-500 mr-2 text-base">✓</span>Relatórios</li>
+          <li class="flex items-center text-gray-700"><span class="text-green-500 mr-2 text-base">✓</span>2 usuários</li>
+          <li class="flex items-center text-gray-700"><span class="text-green-500 mr-2 text-base">✓</span>Suporte por email</li>
+          <li class="flex items-center text-gray-400"><span class="mr-2 text-base">✗</span>Estoque avançado</li>
+          <li class="flex items-center text-gray-400"><span class="mr-2 text-base">✗</span>NF-e / NFS-e</li>
+          <li class="flex items-center text-gray-400"><span class="mr-2 text-base">✗</span>Agente IA WhatsApp</li>
+        </ul>
+        <a href="#contato" class="block w-full py-3 border-2 border-blue-600 text-blue-600 rounded-xl font-bold text-center hover:bg-blue-50 transition-colors">Começar grátis</a>
+      </div>
+      <!-- Profissional -->
+      <div class="bg-blue-600 rounded-3xl p-8 shadow-2xl shadow-blue-200 relative">
+        <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-orange-500 text-white text-xs font-black px-5 py-1.5 rounded-full shadow-lg">⭐ MAIS POPULAR</div>
+        <div class="text-xs font-black text-blue-300 tracking-widest mb-3">PROFISSIONAL</div>
+        <div class="text-5xl font-black text-white mb-1">R$147<span class="text-xl font-normal text-blue-300">/mês</span></div>
+        <p class="text-sm text-blue-200 mb-6">Para negócios em crescimento</p>
+        <hr class="mb-6 border-blue-500">
+        <ul class="space-y-3 mb-8 text-sm">
+          <li class="flex items-center text-blue-100"><span class="text-green-400 mr-2 text-base">✓</span>Tudo do Básico</li>
+          <li class="flex items-center text-blue-100"><span class="text-green-400 mr-2 text-base">✓</span>Estoque completo</li>
+          <li class="flex items-center text-blue-100"><span class="text-green-400 mr-2 text-base">✓</span>Agendamento online</li>
+          <li class="flex items-center text-blue-100"><span class="text-green-400 mr-2 text-base">✓</span>Funil de vendas</li>
+          <li class="flex items-center text-blue-100"><span class="text-green-400 mr-2 text-base">✓</span>Comissões automáticas</li>
+          <li class="flex items-center text-blue-100"><span class="text-green-400 mr-2 text-base">✓</span>NFS-e (add-on R$0,30/nota)</li>
+          <li class="flex items-center text-blue-100"><span class="text-green-400 mr-2 text-base">✓</span>5 usuários</li>
+          <li class="flex items-center text-blue-100"><span class="text-green-400 mr-2 text-base">✓</span>Suporte via WhatsApp</li>
+          <li class="flex items-center text-blue-300"><span class="mr-2 text-base">✗</span>Agente IA WhatsApp</li>
+        </ul>
+        <a href="#contato" class="block w-full py-3 bg-white text-blue-600 rounded-xl font-bold text-center hover:bg-blue-50 transition-colors">Começar grátis</a>
+      </div>
+      <!-- Premium -->
+      <div class="bg-white rounded-3xl p-8 border border-gray-200 shadow-sm">
+        <div class="text-xs font-black text-gray-400 tracking-widest mb-3">PREMIUM</div>
+        <div class="text-5xl font-black text-gray-900 mb-1">R$247<span class="text-xl font-normal text-gray-400">/mês</span></div>
+        <p class="text-sm text-gray-500 mb-6">Para operação completa com IA</p>
+        <hr class="mb-6">
+        <ul class="space-y-3 mb-8 text-sm">
+          <li class="flex items-center text-gray-700"><span class="text-green-500 mr-2 text-base">✓</span>Tudo do Profissional</li>
+          <li class="flex items-center text-gray-700"><span class="text-green-500 mr-2 text-base">✓</span>Agente IA WhatsApp 24h</li>
+          <li class="flex items-center text-gray-700"><span class="text-green-500 mr-2 text-base">✓</span>NF-e / NFS-e incluso</li>
+          <li class="flex items-center text-gray-700"><span class="text-green-500 mr-2 text-base">✓</span>PDV completo</li>
+          <li class="flex items-center text-gray-700"><span class="text-green-500 mr-2 text-base">✓</span>Controle de rotas</li>
+          <li class="flex items-center text-gray-700"><span class="text-green-500 mr-2 text-base">✓</span>Usuários ilimitados</li>
+          <li class="flex items-center text-gray-700"><span class="text-green-500 mr-2 text-base">✓</span>Suporte prioritário</li>
+          <li class="flex items-center text-gray-700"><span class="text-green-500 mr-2 text-base">✓</span>Onboarding dedicado</li>
+          <li class="flex items-center text-gray-700"><span class="text-green-500 mr-2 text-base">✓</span>API de integração</li>
+        </ul>
+        <a href="#contato" class="block w-full py-3 border-2 border-blue-600 text-blue-600 rounded-xl font-bold text-center hover:bg-blue-50 transition-colors">Começar grátis</a>
+      </div>
+    </div>
+    <p class="text-center text-sm text-gray-500 mt-10 font-medium">14 dias grátis · Sem cartão de crédito · Cancele quando quiser</p>
+  </div>
+</section>
+
+<!-- ===================== SOBRE / MVV ===================== -->
+<section id="sobre" class="py-24 bg-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-16">
+      <span class="text-blue-600 font-bold text-sm uppercase tracking-wider">Quem somos</span>
+      <h2 class="text-3xl md:text-4xl font-black text-gray-900 mt-2 mb-4">NossaSoluções</h2>
+      <p class="text-gray-600 max-w-2xl mx-auto text-lg">Nascemos da necessidade real de quem tem um negócio e precisa de gestão simples, acessível e que funciona.</p>
+    </div>
+    <div class="grid md:grid-cols-3 gap-8 mb-16">
+      <div class="text-center p-10 rounded-3xl bg-blue-50 border border-blue-100">
+        <div class="text-5xl mb-5">🎯</div>
+        <h3 class="text-2xl font-black text-gray-900 mb-4">Missão</h3>
+        <p class="text-gray-600 leading-relaxed">Simplificar a gestão de pequenos e médios negócios brasileiros com tecnologia acessível, intuitiva e feita para quem trabalha com o mercado real.</p>
+      </div>
+      <div class="text-center p-10 rounded-3xl bg-green-50 border border-green-100">
+        <div class="text-5xl mb-5">🔭</div>
+        <h3 class="text-2xl font-black text-gray-900 mb-4">Visão</h3>
+        <p class="text-gray-600 leading-relaxed">Ser a plataforma de gestão mais utilizada pelos empreendedores brasileiros até 2030, presente em todos os estados e segmentos do país.</p>
+      </div>
+      <div class="text-center p-10 rounded-3xl bg-orange-50 border border-orange-100">
+        <div class="text-5xl mb-5">💎</div>
+        <h3 class="text-2xl font-black text-gray-900 mb-4">Valores</h3>
+        <ul class="text-gray-600 space-y-2 text-left">
+          <li class="flex items-center space-x-2"><span class="text-orange-500">✦</span><span>Simplicidade acima de tudo</span></li>
+          <li class="flex items-center space-x-2"><span class="text-orange-500">✦</span><span>Eficiência e praticidade</span></li>
+          <li class="flex items-center space-x-2"><span class="text-orange-500">✦</span><span>Transparência total</span></li>
+          <li class="flex items-center space-x-2"><span class="text-orange-500">✦</span><span>Suporte humanizado</span></li>
+          <li class="flex items-center space-x-2"><span class="text-orange-500">✦</span><span>Inovação contínua</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="bg-gradient-to-r from-blue-600 to-indigo-600 rounded-3xl p-10 text-white text-center">
+      <div class="text-5xl mb-5">🇧🇷</div>
+      <h3 class="text-3xl font-black mb-4">100% Brasileiro</h3>
+      <p class="text-blue-100 max-w-2xl mx-auto text-lg">Desenvolvido no Brasil, para o Brasil. Entendemos as necessidades reais do empreendedor brasileiro: NF-e, NFS-e, PIX, e a burocracia do dia a dia. Suporte em português, sempre.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FAQ ===================== -->
+<section class="py-24 bg-gray-50">
+  <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-14">
+      <span class="text-blue-600 font-bold text-sm uppercase tracking-wider">Dúvidas</span>
+      <h2 class="text-3xl md:text-4xl font-black text-gray-900 mt-2 mb-4">Perguntas Frequentes</h2>
+    </div>
+    <div class="space-y-3">
+      <div class="bg-white rounded-2xl border border-gray-100 overflow-hidden">
+        <button class="w-full flex items-center justify-between p-6 text-left hover:bg-gray-50 transition-colors" onclick="toggleFaq(this)">
+          <span class="font-bold text-gray-900">Preciso instalar algum programa?</span>
+          <span class="text-gray-400 faq-icon text-2xl font-light leading-none flex-shrink-0 ml-4">+</span>
+        </button>
+        <div class="faq-content px-6 pb-6 text-gray-600 text-sm leading-relaxed">
+          Não! A Minha Gestão funciona 100% no navegador. Você pode instalar como app no celular (PWA) sem precisar da Play Store ou App Store — basta acessar o site e clicar em "Adicionar à tela inicial".
+        </div>
+      </div>
+      <div class="bg-white rounded-2xl border border-gray-100 overflow-hidden">
+        <button class="w-full flex items-center justify-between p-6 text-left hover:bg-gray-50 transition-colors" onclick="toggleFaq(this)">
+          <span class="font-bold text-gray-900">Meus dados ficam salvos onde?</span>
+          <span class="text-gray-400 faq-icon text-2xl font-light leading-none flex-shrink-0 ml-4">+</span>
+        </button>
+        <div class="faq-content px-6 pb-6 text-gray-600 text-sm leading-relaxed">
+          Todos os dados ficam salvos de forma segura em nossos servidores próprios, acessíveis de qualquer dispositivo com internet. Realizamos backups automáticos diários para garantir a segurança das suas informações.
+        </div>
+      </div>
+      <div class="bg-white rounded-2xl border border-gray-100 overflow-hidden">
+        <button class="w-full flex items-center justify-between p-6 text-left hover:bg-gray-50 transition-colors" onclick="toggleFaq(this)">
+          <span class="font-bold text-gray-900">Como funciona a emissão de nota fiscal?</span>
+          <span class="text-gray-400 faq-icon text-2xl font-light leading-none flex-shrink-0 ml-4">+</span>
+        </button>
+        <div class="faq-content px-6 pb-6 text-gray-600 text-sm leading-relaxed">
+          A emissão de NF-e e NFS-e é um módulo add-on disponível nos planos Profissional (R$0,30/nota) e incluso no Premium. Você precisará de um certificado digital A1. A integração com a SEFAZ é feita automaticamente pelo sistema.
+        </div>
+      </div>
+      <div class="bg-white rounded-2xl border border-gray-100 overflow-hidden">
+        <button class="w-full flex items-center justify-between p-6 text-left hover:bg-gray-50 transition-colors" onclick="toggleFaq(this)">
+          <span class="font-bold text-gray-900">Posso ter vários usuários na minha conta?</span>
+          <span class="text-gray-400 faq-icon text-2xl font-light leading-none flex-shrink-0 ml-4">+</span>
+        </button>
+        <div class="faq-content px-6 pb-6 text-gray-600 text-sm leading-relaxed">
+          Sim! O plano Básico suporta 2 usuários, o Profissional até 5 e o Premium é ilimitado. Cada usuário tem suas próprias credenciais e você define as permissões de acesso por cargo.
+        </div>
+      </div>
+      <div class="bg-white rounded-2xl border border-gray-100 overflow-hidden">
+        <button class="w-full flex items-center justify-between p-6 text-left hover:bg-gray-50 transition-colors" onclick="toggleFaq(this)">
+          <span class="font-bold text-gray-900">Como funciona o agente IA no WhatsApp?</span>
+          <span class="text-gray-400 faq-icon text-2xl font-light leading-none flex-shrink-0 ml-4">+</span>
+        </button>
+        <div class="faq-content px-6 pb-6 text-gray-600 text-sm leading-relaxed">
+          O agente IA atende seus clientes no WhatsApp 24h por dia: responde dúvidas, agenda horários, envia orçamentos e faz prospecção automática. Disponível no plano Premium e configurado por nossa equipe.
+        </div>
+      </div>
+      <div class="bg-white rounded-2xl border border-gray-100 overflow-hidden">
+        <button class="w-full flex items-center justify-between p-6 text-left hover:bg-gray-50 transition-colors" onclick="toggleFaq(this)">
+          <span class="font-bold text-gray-900">Posso cancelar a qualquer momento?</span>
+          <span class="text-gray-400 faq-icon text-2xl font-light leading-none flex-shrink-0 ml-4">+</span>
+        </button>
+        <div class="faq-content px-6 pb-6 text-gray-600 text-sm leading-relaxed">
+          Sim, sem burocracia. Você pode cancelar a qualquer momento diretamente pelo painel. Seu acesso continua até o fim do período pago e você pode exportar todos os seus dados.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CONTATO ===================== -->
+<section id="contato" class="py-24 bg-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid lg:grid-cols-2 gap-16 items-center">
+      <div>
+        <span class="text-blue-600 font-bold text-sm uppercase tracking-wider">Contato</span>
+        <h2 class="text-3xl md:text-4xl font-black text-gray-900 mt-2 mb-5">Fale com a gente</h2>
+        <p class="text-gray-600 text-lg mb-10">Tem dúvidas ou quer uma demonstração personalizada? Nossa equipe está pronta para te atender.</p>
+        <div class="space-y-5">
+          <div class="flex items-center space-x-4">
+            <div class="w-12 h-12 bg-blue-100 rounded-2xl flex items-center justify-center text-xl flex-shrink-0">📧</div>
+            <div>
+              <div class="text-sm text-gray-500 font-medium">E-mail</div>
+              <div class="font-bold text-gray-900">contato@nossasolucoes.com.br</div>
+            </div>
+          </div>
+          <div class="flex items-center space-x-4">
+            <div class="w-12 h-12 bg-green-100 rounded-2xl flex items-center justify-center text-xl flex-shrink-0">💬</div>
+            <div>
+              <div class="text-sm text-gray-500 font-medium">WhatsApp</div>
+              <div class="font-bold text-gray-900">(00) 9 0000-0000</div>
+            </div>
+          </div>
+          <div class="flex items-center space-x-4">
+            <div class="w-12 h-12 bg-orange-100 rounded-2xl flex items-center justify-center text-xl flex-shrink-0">🌐</div>
+            <div>
+              <div class="text-sm text-gray-500 font-medium">Atendimento</div>
+              <div class="font-bold text-gray-900">Brasil — 100% online</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="bg-gray-50 rounded-3xl p-8 border border-gray-100">
+        <h3 class="text-xl font-black text-gray-900 mb-7">Solicitar demonstração gratuita</h3>
+        <form id="contactForm" class="space-y-4">
+          <div>
+            <label class="block text-sm font-semibold text-gray-700 mb-1.5">Nome completo</label>
+            <input type="text" required placeholder="Seu nome" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm bg-white">
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-gray-700 mb-1.5">WhatsApp</label>
+            <input type="tel" required placeholder="(00) 9 0000-0000" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm bg-white">
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-gray-700 mb-1.5">Segmento do negócio</label>
+            <select required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm bg-white">
+              <option value="">Selecione seu segmento...</option>
+              <option>Prestador de Serviços</option>
+              <option>Salão de Beleza</option>
+              <option>Padaria</option>
+              <option>Distribuidora de Bebidas</option>
+              <option>Representante Comercial</option>
+              <option>Barbearia</option>
+              <option>Outro</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-gray-700 mb-1.5">Mensagem (opcional)</label>
+            <textarea rows="3" placeholder="Alguma dúvida específica?" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm resize-none bg-white"></textarea>
+          </div>
+          <button type="submit" id="submitBtn" class="w-full py-3.5 bg-blue-600 text-white rounded-xl font-bold hover:bg-blue-700 transition-all hover:-translate-y-0.5 shadow-lg shadow-blue-200">
+            Solicitar demonstração gratuita
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CTA FINAL ===================== -->
+<section class="py-20 bg-gradient-to-r from-blue-600 to-indigo-600">
+  <div class="max-w-4xl mx-auto px-4 text-center">
+    <h2 class="text-3xl md:text-4xl font-black text-white mb-5">Pronto para transformar sua gestão?</h2>
+    <p class="text-blue-100 text-lg mb-10">Comece grátis por 14 dias. Sem cartão de crédito. Sem complicação.</p>
+    <a href="app.html" class="px-8 py-4 bg-white text-blue-600 rounded-2xl font-black text-lg hover:shadow-2xl hover:-translate-y-1 transition-all inline-block shadow-xl">
+      Começar agora — é grátis →
+    </a>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="bg-gray-900 text-gray-400 py-14">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid md:grid-cols-4 gap-10 mb-10">
+      <div>
+        <div class="flex items-center space-x-2 mb-5">
+          <div class="w-9 h-9 rounded-xl flex items-center justify-center" style="background:linear-gradient(135deg,#2563eb,#059669)">
+            <span class="text-white font-black text-sm">NS</span>
+          </div>
+          <div>
+            <div class="text-white font-black text-sm">NossaSoluções</div>
+            <div class="text-xs text-gray-500">Minha Gestão</div>
+          </div>
+        </div>
+        <p class="text-sm leading-relaxed">Plataforma de gestão para pequenos e médios negócios brasileiros.</p>
+      </div>
+      <div>
+        <h4 class="text-white font-bold mb-4 text-sm">Produto</h4>
+        <ul class="space-y-2.5 text-sm">
+          <li><a href="#funcionalidades" class="hover:text-white transition-colors">Funcionalidades</a></li>
+          <li><a href="#planos" class="hover:text-white transition-colors">Planos</a></li>
+          <li><a href="#segmentos" class="hover:text-white transition-colors">Segmentos</a></li>
+          <li><a href="app.html" class="hover:text-white transition-colors">Acessar sistema</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-white font-bold mb-4 text-sm">Empresa</h4>
+        <ul class="space-y-2.5 text-sm">
+          <li><a href="#sobre" class="hover:text-white transition-colors">Sobre nós</a></li>
+          <li><a href="#contato" class="hover:text-white transition-colors">Contato</a></li>
+          <li><a href="#" class="hover:text-white transition-colors">Blog</a></li>
+          <li><a href="#" class="hover:text-white transition-colors">Parceiros</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-white font-bold mb-4 text-sm">Legal</h4>
+        <ul class="space-y-2.5 text-sm">
+          <li><a href="#" class="hover:text-white transition-colors">Termos de uso</a></li>
+          <li><a href="#" class="hover:text-white transition-colors">Privacidade</a></li>
+          <li><a href="#" class="hover:text-white transition-colors">LGPD</a></li>
+          <li><a href="#" class="hover:text-white transition-colors">Cookies</a></li>
+        </ul>
+      </div>
+    </div>
+    <hr class="border-gray-800 mb-8">
+    <div class="flex flex-col md:flex-row justify-between items-center gap-4 text-sm">
+      <div>© 2026 NossaSoluções. Todos os direitos reservados. CNPJ: 00.000.000/0001-00</div>
+      <div>Feito com ❤️ no Brasil</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Mobile menu
+  const menuBtn = document.getElementById('menuBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+  menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+  mobileMenu.querySelectorAll('a').forEach(l => l.addEventListener('click', () => mobileMenu.classList.add('hidden')));
+
+  // Navbar shadow on scroll
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('shadow-md', window.scrollY > 20);
+  });
+
+  // FAQ accordion
+  function toggleFaq(btn) {
+    const content = btn.nextElementSibling;
+    const icon = btn.querySelector('.faq-icon');
+    const isOpen = content.classList.contains('open');
+    document.querySelectorAll('.faq-content').forEach(c => c.classList.remove('open'));
+    document.querySelectorAll('.faq-icon').forEach(i => i.textContent = '+');
+    if (!isOpen) { content.classList.add('open'); icon.textContent = '−'; }
+  }
+
+  // Contact form
+  document.getElementById('contactForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const btn = document.getElementById('submitBtn');
+    btn.textContent = '✅ Solicitação enviada! Entraremos em contato em breve.';
+    btn.classList.replace('bg-blue-600', 'bg-green-600');
+    btn.disabled = true;
+    setTimeout(() => {
+      btn.textContent = 'Solicitar demonstração gratuita';
+      btn.classList.replace('bg-green-600', 'bg-blue-600');
+      btn.disabled = false;
+      this.reset();
+    }, 4000);
+  });
+</script>
+</body>
+</html>

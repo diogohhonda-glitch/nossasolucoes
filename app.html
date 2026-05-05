@@ -1,0 +1,1885 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Minha Gestão — NossaSoluções</title>
+  <meta name="theme-color" content="#2563eb">
+  <link rel="manifest" href="manifest.json">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+    * { font-family: 'Inter', sans-serif; box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
+    .screen { display: none; }
+    .screen.active { display: flex; }
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+    .sidebar-link { transition: all 0.15s; }
+    .sidebar-link:hover, .sidebar-link.active { background: rgba(37,99,235,0.1); color: #2563eb; }
+    .sidebar-link.active { font-weight: 700; }
+    .kanban-col { min-height: 200px; }
+    .modal-overlay { background: rgba(0,0,0,0.5); }
+    .badge { font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 999px; }
+    input, select, textarea { outline: none; }
+    input:focus, select:focus, textarea:focus { ring: 2px solid #2563eb; }
+    .dark-mode { background-color: #111827 !important; color: #f9fafb !important; }
+    .dark-mode .bg-white { background-color: #1f2937 !important; }
+    .dark-mode .bg-gray-50 { background-color: #111827 !important; }
+    .dark-mode .border-gray-100, .dark-mode .border-gray-200 { border-color: #374151 !important; }
+    .dark-mode .text-gray-900 { color: #f9fafb !important; }
+    .dark-mode .text-gray-700 { color: #d1d5db !important; }
+    .dark-mode .text-gray-600 { color: #9ca3af !important; }
+    .dark-mode .text-gray-500 { color: #6b7280 !important; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+  </style>
+</head>
+<body class="bg-gray-50">
+
+<!-- =========================================== -->
+<!-- LOGIN SCREEN                                 -->
+<!-- =========================================== -->
+<div id="loginScreen" class="screen active min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 items-center justify-center p-4">
+  <div class="w-full max-w-md">
+    <!-- Logo -->
+    <div class="text-center mb-10">
+      <div class="w-16 h-16 rounded-2xl flex items-center justify-center shadow-xl mx-auto mb-4" style="background:linear-gradient(135deg,#2563eb,#059669)">
+        <span class="text-white font-black text-xl">NS</span>
+      </div>
+      <h1 class="text-2xl font-black text-gray-900">Minha Gestão</h1>
+      <p class="text-gray-500 text-sm mt-1">NossaSoluções — Acesso ao sistema</p>
+    </div>
+    <!-- Card -->
+    <div class="bg-white rounded-3xl shadow-2xl p-8 border border-gray-100">
+      <h2 class="text-xl font-black text-gray-900 mb-6">Entrar na plataforma</h2>
+      <div id="loginError" class="hidden mb-4 p-3 bg-red-50 border border-red-200 rounded-xl text-sm text-red-700 font-medium"></div>
+      <div class="space-y-4">
+        <div>
+          <label class="block text-sm font-semibold text-gray-700 mb-1.5">E-mail</label>
+          <input id="loginEmail" type="email" placeholder="seu@email.com" class="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all">
+        </div>
+        <div>
+          <label class="block text-sm font-semibold text-gray-700 mb-1.5">Senha</label>
+          <input id="loginPass" type="password" placeholder="••••••••" class="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all">
+        </div>
+        <button onclick="doLogin()" class="w-full py-3.5 bg-blue-600 text-white rounded-xl font-bold hover:bg-blue-700 transition-all shadow-lg shadow-blue-200 mt-2">
+          Entrar
+        </button>
+      </div>
+      <div class="mt-6 p-4 bg-blue-50 rounded-2xl text-xs text-gray-600 space-y-1">
+        <div class="font-bold text-gray-700 mb-2">Contas de demonstração:</div>
+        <div><span class="font-semibold">Admin:</span> admin@nossasolucoes.com.br / admin123</div>
+        <div><span class="font-semibold">Representante:</span> rep@demo.com / demo123</div>
+        <div><span class="font-semibold">Prestador:</span> prest@demo.com / demo123</div>
+      </div>
+    </div>
+    <p class="text-center text-xs text-gray-400 mt-6">
+      <a href="index.html" class="hover:text-blue-600 transition-colors">← Voltar ao site</a>
+    </p>
+  </div>
+</div>
+
+<!-- =========================================== -->
+<!-- ADMIN SCREEN                                 -->
+<!-- =========================================== -->
+<div id="adminScreen" class="screen min-h-screen flex-col">
+  <!-- Admin Topbar -->
+  <header class="bg-white border-b border-gray-100 px-6 py-4 flex items-center justify-between sticky top-0 z-40">
+    <div class="flex items-center space-x-3">
+      <div class="w-8 h-8 rounded-lg flex items-center justify-center" style="background:linear-gradient(135deg,#2563eb,#059669)">
+        <span class="text-white font-black text-xs">NS</span>
+      </div>
+      <div>
+        <span class="font-black text-gray-900 text-sm">Central Admin</span>
+        <span class="ml-2 badge bg-purple-100 text-purple-700">NossaSoluções</span>
+      </div>
+    </div>
+    <div class="flex items-center space-x-3">
+      <span class="text-sm text-gray-600 font-medium hidden sm:block">Olá, <strong>Admin</strong></span>
+      <button onclick="doLogout()" class="text-sm text-red-600 font-semibold hover:text-red-700 px-3 py-1.5 rounded-lg hover:bg-red-50 transition-all">Sair</button>
+    </div>
+  </header>
+
+  <div class="flex flex-1 overflow-hidden">
+    <!-- Admin Sidebar -->
+    <aside class="w-56 bg-white border-r border-gray-100 p-4 hidden md:flex flex-col">
+      <nav class="space-y-1 flex-1">
+        <button onclick="showAdminTab('adashboard')" class="sidebar-link active w-full flex items-center space-x-3 px-3 py-2.5 rounded-xl text-sm text-gray-700">
+          <span>📊</span><span>Dashboard</span>
+        </button>
+        <button onclick="showAdminTab('aempresas')" class="sidebar-link w-full flex items-center space-x-3 px-3 py-2.5 rounded-xl text-sm text-gray-700">
+          <span>🏢</span><span>Empresas</span>
+        </button>
+        <button onclick="showAdminTab('ausuarios')" class="sidebar-link w-full flex items-center space-x-3 px-3 py-2.5 rounded-xl text-sm text-gray-700">
+          <span>👤</span><span>Usuários</span>
+        </button>
+        <button onclick="showAdminTab('aplanos')" class="sidebar-link w-full flex items-center space-x-3 px-3 py-2.5 rounded-xl text-sm text-gray-700">
+          <span>💳</span><span>Planos</span>
+        </button>
+        <button onclick="showAdminTab('afinanceiro')" class="sidebar-link w-full flex items-center space-x-3 px-3 py-2.5 rounded-xl text-sm text-gray-700">
+          <span>💰</span><span>Financeiro</span>
+        </button>
+      </nav>
+      <div class="pt-4 border-t border-gray-100">
+        <a href="index.html" class="flex items-center space-x-2 text-xs text-gray-400 hover:text-blue-600 transition-colors px-3 py-2">
+          <span>🌐</span><span>Ver site</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Admin Content -->
+    <main class="flex-1 overflow-y-auto p-6">
+      <!-- Dashboard Admin -->
+      <div id="adashboard" class="tab-content active">
+        <h2 class="text-2xl font-black text-gray-900 mb-6">Dashboard — Visão Geral</h2>
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+          <div class="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm">
+            <div class="text-xs font-bold text-blue-500 mb-1">EMPRESAS ATIVAS</div>
+            <div class="text-3xl font-black text-gray-900" id="stat-empresas">0</div>
+            <div class="text-xs text-green-600 mt-1 font-medium">↑ 3 este mês</div>
+          </div>
+          <div class="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm">
+            <div class="text-xs font-bold text-green-500 mb-1">MRR</div>
+            <div class="text-3xl font-black text-gray-900" id="stat-mrr">R$0</div>
+            <div class="text-xs text-green-600 mt-1 font-medium">↑ 8% vs mês ant.</div>
+          </div>
+          <div class="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm">
+            <div class="text-xs font-bold text-purple-500 mb-1">USUÁRIOS</div>
+            <div class="text-3xl font-black text-gray-900" id="stat-users">0</div>
+            <div class="text-xs text-gray-400 mt-1 font-medium">em todas as empresas</div>
+          </div>
+          <div class="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm">
+            <div class="text-xs font-bold text-orange-500 mb-1">TRIAL ATIVO</div>
+            <div class="text-3xl font-black text-gray-900" id="stat-trial">0</div>
+            <div class="text-xs text-orange-500 mt-1 font-medium">converter em pago</div>
+          </div>
+        </div>
+        <!-- Empresas recentes -->
+        <div class="bg-white rounded-2xl border border-gray-100 shadow-sm">
+          <div class="p-5 border-b border-gray-100 flex items-center justify-between">
+            <h3 class="font-black text-gray-900">Empresas cadastradas</h3>
+            <button onclick="showAdminTab('aempresas')" class="text-xs text-blue-600 font-bold hover:underline">Ver todas →</button>
+          </div>
+          <div id="adminEmpresasList" class="divide-y divide-gray-50"></div>
+        </div>
+      </div>
+
+      <!-- Empresas Admin -->
+      <div id="aempresas" class="tab-content">
+        <div class="flex items-center justify-between mb-6">
+          <h2 class="text-2xl font-black text-gray-900">Empresas</h2>
+          <button onclick="openModal('modalNovaEmpresa')" class="px-4 py-2 bg-blue-600 text-white rounded-xl text-sm font-bold hover:bg-blue-700 transition-colors">+ Nova Empresa</button>
+        </div>
+        <div class="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
+          <table class="w-full text-sm">
+            <thead class="bg-gray-50 border-b border-gray-100">
+              <tr>
+                <th class="text-left px-5 py-3 font-bold text-gray-600">Empresa</th>
+                <th class="text-left px-5 py-3 font-bold text-gray-600">Segmento</th>
+                <th class="text-left px-5 py-3 font-bold text-gray-600">Plano</th>
+                <th class="text-left px-5 py-3 font-bold text-gray-600">Status</th>
+                <th class="text-left px-5 py-3 font-bold text-gray-600">Ações</th>
+              </tr>
+            </thead>
+            <tbody id="tabelaEmpresas" class="divide-y divide-gray-50"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Usuários Admin -->
+      <div id="ausuarios" class="tab-content">
+        <div class="flex items-center justify-between mb-6">
+          <h2 class="text-2xl font-black text-gray-900">Usuários da Plataforma</h2>
+          <button onclick="openModal('modalNovoUser')" class="px-4 py-2 bg-blue-600 text-white rounded-xl text-sm font-bold hover:bg-blue-700 transition-colors">+ Novo Usuário</button>
+        </div>
+        <div class="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
+          <table class="w-full text-sm">
+            <thead class="bg-gray-50 border-b border-gray-100">
+              <tr>
+                <th class="text-left px-5 py-3 font-bold text-gray-600">Nome</th>
+                <th class="text-left px-5 py-3 font-bold text-gray-600">E-mail</th>
+                <th class="text-left px-5 py-3 font-bold text-gray-600">Empresa</th>
+                <th class="text-left px-5 py-3 font-bold text-gray-600">Perfil</th>
+                <th class="text-left px-5 py-3 font-bold text-gray-600">Status</th>
+              </tr>
+            </thead>
+            <tbody id="tabelaUsers" class="divide-y divide-gray-50"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Planos Admin -->
+      <div id="aplanos" class="tab-content">
+        <h2 class="text-2xl font-black text-gray-900 mb-6">Gestão de Planos</h2>
+        <div class="grid md:grid-cols-3 gap-6">
+          <div class="bg-white rounded-2xl p-6 border border-gray-200">
+            <div class="text-sm font-black text-gray-400 mb-2">BÁSICO</div>
+            <div class="text-3xl font-black text-gray-900 mb-4">R$79<span class="text-base font-normal text-gray-400">/mês</span></div>
+            <div id="count-basico" class="text-sm text-gray-600 mb-3">0 empresas</div>
+            <div class="text-xs text-gray-500">Receita: <span id="receita-basico" class="font-bold text-gray-700">R$0</span></div>
+          </div>
+          <div class="bg-blue-600 rounded-2xl p-6">
+            <div class="text-sm font-black text-blue-300 mb-2">PROFISSIONAL</div>
+            <div class="text-3xl font-black text-white mb-4">R$147<span class="text-base font-normal text-blue-300">/mês</span></div>
+            <div id="count-prof" class="text-sm text-blue-200 mb-3">0 empresas</div>
+            <div class="text-xs text-blue-300">Receita: <span id="receita-prof" class="font-bold text-white">R$0</span></div>
+          </div>
+          <div class="bg-white rounded-2xl p-6 border border-gray-200">
+            <div class="text-sm font-black text-gray-400 mb-2">PREMIUM</div>
+            <div class="text-3xl font-black text-gray-900 mb-4">R$247<span class="text-base font-normal text-gray-400">/mês</span></div>
+            <div id="count-premium" class="text-sm text-gray-600 mb-3">0 empresas</div>
+            <div class="text-xs text-gray-500">Receita: <span id="receita-premium" class="font-bold text-gray-700">R$0</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Financeiro Admin -->
+      <div id="afinanceiro" class="tab-content">
+        <h2 class="text-2xl font-black text-gray-900 mb-6">Financeiro da Plataforma</h2>
+        <div class="grid md:grid-cols-3 gap-4 mb-6">
+          <div class="bg-white rounded-2xl p-5 border border-gray-100">
+            <div class="text-xs font-bold text-green-500 mb-1">MRR TOTAL</div>
+            <div class="text-2xl font-black text-gray-900" id="fin-mrr">R$0</div>
+          </div>
+          <div class="bg-white rounded-2xl p-5 border border-gray-100">
+            <div class="text-xs font-bold text-blue-500 mb-1">ARR (PROJEÇÃO)</div>
+            <div class="text-2xl font-black text-gray-900" id="fin-arr">R$0</div>
+          </div>
+          <div class="bg-white rounded-2xl p-5 border border-gray-100">
+            <div class="text-xs font-bold text-orange-500 mb-1">TICKET MÉDIO</div>
+            <div class="text-2xl font-black text-gray-900" id="fin-ticket">R$0</div>
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl border border-gray-100 p-5">
+          <canvas id="chartAdmin" height="80"></canvas>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- =========================================== -->
+<!-- APP SCREEN (Representante + Prestador)       -->
+<!-- =========================================== -->
+<div id="appScreen" class="screen min-h-screen flex-col">
+  <!-- App Topbar -->
+  <header class="bg-white border-b border-gray-100 px-4 py-3 flex items-center justify-between sticky top-0 z-40">
+    <div class="flex items-center space-x-3">
+      <button id="sidebarToggle" class="md:hidden p-2 text-gray-600 hover:text-blue-600 transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <div class="flex items-center space-x-2">
+        <div class="w-7 h-7 rounded-lg flex items-center justify-center" style="background:linear-gradient(135deg,#2563eb,#059669)">
+          <span class="text-white font-black text-xs">NS</span>
+        </div>
+        <div>
+          <span id="topbarEmpresa" class="font-black text-gray-900 text-sm">Minha Gestão</span>
+          <span id="topbarSegmento" class="ml-2 badge bg-blue-100 text-blue-700 hidden sm:inline-flex">–</span>
+        </div>
+      </div>
+    </div>
+    <div class="flex items-center space-x-2">
+      <button onclick="toggleDark()" class="p-2 text-gray-500 hover:text-blue-600 rounded-xl hover:bg-gray-100 transition-all" title="Modo escuro">🌙</button>
+      <div class="relative">
+        <div class="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center text-white text-xs font-black cursor-pointer" id="userAvatar">U</div>
+      </div>
+      <button onclick="doLogout()" class="text-xs text-red-500 font-bold hover:text-red-700 px-2 py-1.5 rounded-lg hover:bg-red-50 transition-all hidden sm:block">Sair</button>
+    </div>
+  </header>
+
+  <div class="flex flex-1 overflow-hidden">
+    <!-- App Sidebar -->
+    <aside id="appSidebar" class="w-60 bg-white border-r border-gray-100 flex flex-col fixed md:relative h-full z-30 -translate-x-full md:translate-x-0 transition-transform duration-300">
+      <div class="p-4 border-b border-gray-100">
+        <div class="text-xs font-bold text-gray-400 uppercase tracking-widest" id="sidebarModule">Módulo</div>
+      </div>
+      <nav id="sidebarNav" class="flex-1 p-3 space-y-1 overflow-y-auto"></nav>
+      <div class="p-4 border-t border-gray-100">
+        <button onclick="doLogout()" class="w-full text-xs text-red-500 font-bold hover:text-red-700 py-2 rounded-xl hover:bg-red-50 transition-all md:hidden">Sair</button>
+        <a href="index.html" class="flex items-center space-x-2 text-xs text-gray-400 hover:text-blue-600 transition-colors mt-1">
+          <span>🌐</span><span>Ver site público</span>
+        </a>
+      </div>
+    </aside>
+    <!-- Sidebar overlay mobile -->
+    <div id="sidebarOverlay" class="fixed inset-0 bg-black/40 z-20 hidden md:hidden" onclick="closeSidebar()"></div>
+
+    <!-- App Main Content -->
+    <main class="flex-1 overflow-y-auto bg-gray-50" id="appMain">
+      <!-- Conteúdo carregado dinamicamente -->
+    </main>
+  </div>
+</div>
+
+<!-- =========================================== -->
+<!-- MODALS                                       -->
+<!-- =========================================== -->
+<div id="modalNovaEmpresa" class="fixed inset-0 z-50 hidden items-center justify-center modal-overlay p-4">
+  <div class="bg-white rounded-3xl p-8 w-full max-w-md shadow-2xl">
+    <h3 class="text-xl font-black text-gray-900 mb-6">Nova Empresa</h3>
+    <div class="space-y-4">
+      <div><label class="block text-sm font-semibold text-gray-700 mb-1">Nome da empresa</label>
+        <input id="ne-nome" type="text" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm" placeholder="Ex: João Representações"></div>
+      <div><label class="block text-sm font-semibold text-gray-700 mb-1">Segmento</label>
+        <select id="ne-seg" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm">
+          <option value="representante">Representante Comercial</option>
+          <option value="prestador">Prestador de Serviços</option>
+          <option value="salao">Salão de Beleza</option>
+          <option value="padaria">Padaria</option>
+          <option value="distribuidora">Distribuidora</option>
+          <option value="barbearia">Barbearia</option>
+        </select></div>
+      <div><label class="block text-sm font-semibold text-gray-700 mb-1">Plano</label>
+        <select id="ne-plano" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm">
+          <option value="basico">Básico — R$79/mês</option>
+          <option value="profissional">Profissional — R$147/mês</option>
+          <option value="premium">Premium — R$247/mês</option>
+          <option value="trial">Trial (14 dias)</option>
+        </select></div>
+      <div><label class="block text-sm font-semibold text-gray-700 mb-1">E-mail de acesso</label>
+        <input id="ne-email" type="email" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm" placeholder="dono@empresa.com"></div>
+      <div><label class="block text-sm font-semibold text-gray-700 mb-1">Senha inicial</label>
+        <input id="ne-senha" type="text" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm" placeholder="Senha temporária"></div>
+    </div>
+    <div class="flex gap-3 mt-6">
+      <button onclick="closeModal('modalNovaEmpresa')" class="flex-1 py-3 border-2 border-gray-200 rounded-xl text-sm font-bold text-gray-600 hover:bg-gray-50">Cancelar</button>
+      <button onclick="salvarEmpresa()" class="flex-1 py-3 bg-blue-600 text-white rounded-xl text-sm font-bold hover:bg-blue-700">Criar empresa</button>
+    </div>
+  </div>
+</div>
+
+<div id="modalNovoUser" class="fixed inset-0 z-50 hidden items-center justify-center modal-overlay p-4">
+  <div class="bg-white rounded-3xl p-8 w-full max-w-md shadow-2xl">
+    <h3 class="text-xl font-black text-gray-900 mb-6">Novo Usuário</h3>
+    <div class="space-y-4">
+      <div><label class="block text-sm font-semibold text-gray-700 mb-1">Nome</label>
+        <input id="nu-nome" type="text" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm" placeholder="Nome completo"></div>
+      <div><label class="block text-sm font-semibold text-gray-700 mb-1">E-mail</label>
+        <input id="nu-email" type="email" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm" placeholder="email@empresa.com"></div>
+      <div><label class="block text-sm font-semibold text-gray-700 mb-1">Senha</label>
+        <input id="nu-senha" type="text" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm" placeholder="Senha de acesso"></div>
+      <div><label class="block text-sm font-semibold text-gray-700 mb-1">Empresa</label>
+        <select id="nu-empresa" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm"></select></div>
+      <div><label class="block text-sm font-semibold text-gray-700 mb-1">Perfil</label>
+        <select id="nu-perfil" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm">
+          <option value="admin">Administrador</option>
+          <option value="operador">Operador</option>
+          <option value="vendedor">Vendedor</option>
+          <option value="financeiro">Financeiro</option>
+        </select></div>
+    </div>
+    <div class="flex gap-3 mt-6">
+      <button onclick="closeModal('modalNovoUser')" class="flex-1 py-3 border-2 border-gray-200 rounded-xl text-sm font-bold text-gray-600 hover:bg-gray-50">Cancelar</button>
+      <button onclick="salvarUser()" class="flex-1 py-3 bg-blue-600 text-white rounded-xl text-sm font-bold hover:bg-blue-700">Criar usuário</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal genérico para formulários -->
+<div id="modalGenerico" class="fixed inset-0 z-50 hidden items-center justify-center modal-overlay p-4">
+  <div class="bg-white rounded-3xl p-8 w-full max-w-lg shadow-2xl max-h-[90vh] overflow-y-auto">
+    <h3 id="modalGenTitle" class="text-xl font-black text-gray-900 mb-6"></h3>
+    <div id="modalGenBody"></div>
+    <div class="flex gap-3 mt-6">
+      <button onclick="closeModal('modalGenerico')" class="flex-1 py-3 border-2 border-gray-200 rounded-xl text-sm font-bold text-gray-600 hover:bg-gray-50">Cancelar</button>
+      <button id="modalGenSave" class="flex-1 py-3 bg-blue-600 text-white rounded-xl text-sm font-bold hover:bg-blue-700">Salvar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ============================================================
+// DATA — localStorage
+// ============================================================
+const DB_KEY = 'mg_data';
+
+function getDB() {
+  const raw = localStorage.getItem(DB_KEY);
+  if (raw) return JSON.parse(raw);
+  return initDB();
+}
+
+function saveDB(db) {
+  localStorage.setItem(DB_KEY, JSON.stringify(db));
+}
+
+function initDB() {
+  const db = {
+    users: [
+      { id: 1, nome: 'Administrador', email: 'admin@nossasolucoes.com.br', senha: 'admin123', role: 'admin', empresaId: null, perfil: 'superadmin', status: 'ativo' },
+      { id: 2, nome: 'João Representações', email: 'rep@demo.com', senha: 'demo123', role: 'user', empresaId: 1, perfil: 'admin', status: 'ativo' },
+      { id: 3, nome: 'Pedro Manutenções', email: 'prest@demo.com', senha: 'demo123', role: 'user', empresaId: 2, perfil: 'admin', status: 'ativo' }
+    ],
+    empresas: [
+      { id: 1, nome: 'João Representações Ltda', segmento: 'representante', plano: 'profissional', status: 'ativo', email: 'rep@demo.com', criado: '2026-04-01' },
+      { id: 2, nome: 'Pedro Manutenções', segmento: 'prestador', plano: 'basico', status: 'ativo', email: 'prest@demo.com', criado: '2026-04-10' }
+    ],
+    // Dados por empresa
+    empresaData: {
+      1: initRepData(),
+      2: initPrestData()
+    }
+  };
+  saveDB(db);
+  return db;
+}
+
+function initRepData() {
+  return {
+    config: { nomeEmpresa: 'João Representações Ltda', meta: 80000, comissaoPadrao: 5 },
+    clientes: [
+      { id: 1, nome: 'Supermercado Silva', empresa: 'Silva & Cia', telefone: '(11) 98765-4321', email: 'compras@silva.com', cidade: 'São Paulo', etapa: 'proposta', valorEstimado: 15000, origem: 'Indicação', notas: 'Interessado na linha premium' },
+      { id: 2, nome: 'Farmácia Bem Estar', empresa: 'Bem Estar LTDA', telefone: '(11) 97654-3210', email: 'compras@bemstar.com', cidade: 'Guarulhos', etapa: 'contato', valorEstimado: 8000, origem: 'Prospecção', notas: '' },
+      { id: 3, nome: 'Padaria Central', empresa: 'Padaria Central', telefone: '(11) 96543-2109', email: '', cidade: 'São Paulo', etapa: 'ganho', valorEstimado: 12000, origem: 'Indicação', notas: 'Cliente fidelizado' }
+    ],
+    funil: [
+      { id: 1, titulo: 'Proposta Supermercado Silva', clienteId: 1, valor: 15000, etapa: 'proposta', probabilidade: 60, data: '2026-04-15' },
+      { id: 2, titulo: 'Contato Farmácia Bem Estar', clienteId: 2, valor: 8000, etapa: 'contato', probabilidade: 30, data: '2026-04-20' },
+      { id: 3, titulo: 'Padaria Central — Renovação', clienteId: 3, valor: 12000, etapa: 'ganho', probabilidade: 100, data: '2026-03-10' }
+    ],
+    catalogo: [
+      { id: 1, nome: 'Produto A — Linha Premium', descricao: 'Produto premium qualidade superior', preco: 120, comissaoPct: 5, categoria: 'Premium', ativo: true },
+      { id: 2, nome: 'Produto B — Linha Básica', descricao: 'Produto básico excelente custo-benefício', preco: 45, comissaoPct: 7, categoria: 'Básica', ativo: true },
+      { id: 3, nome: 'Produto C — Industrial', descricao: 'Uso industrial e comercial', preco: 280, comissaoPct: 4, categoria: 'Industrial', ativo: true }
+    ],
+    pedidos: [
+      { id: 1, clienteId: 3, produtos: [{nome:'Produto A',qtd:50,preco:120,comissao:5}], valorTotal: 6000, comissaoTotal: 300, status: 'entregue', data: '2026-03-15' },
+      { id: 2, clienteId: 1, produtos: [{nome:'Produto B',qtd:100,preco:45,comissao:7}], valorTotal: 4500, comissaoTotal: 315, status: 'pendente', data: '2026-04-18' }
+    ],
+    financeiro: [
+      { id: 1, tipo: 'receita', descricao: 'Comissão Pedido #1 — Padaria Central', valor: 300, data: '2026-03-20', status: 'recebido' },
+      { id: 2, tipo: 'receita', descricao: 'Comissão Pedido #2 — Supermercado Silva', valor: 315, data: '2026-04-25', status: 'pendente' },
+      { id: 3, tipo: 'despesa', descricao: 'Combustível — visitas', valor: 180, data: '2026-04-10', status: 'pago' }
+    ]
+  };
+}
+
+function initPrestData() {
+  return {
+    config: { nomeEmpresa: 'Pedro Manutenções', especialidade: 'Manutenção elétrica e hidráulica', valorHora: 80 },
+    clientes: [
+      { id: 1, nome: 'Maria Rodrigues', telefone: '(11) 99876-5432', email: 'maria@email.com', endereco: 'Rua das Flores, 123 — SP', cpfCnpj: '123.456.789-00', notas: 'Residência' },
+      { id: 2, nome: 'Empresa ABC', telefone: '(11) 98765-4321', email: 'admin@abc.com', endereco: 'Av. Industrial, 500 — SP', cpfCnpj: '12.345.678/0001-00', notas: 'Contrato mensal' }
+    ],
+    ordens: [
+      { id: 1, clienteId: 1, descricao: 'Reparo elétrico — quadro geral', tipo: 'Elétrica', valor: 480, status: 'concluida', dataAbertura: '2026-04-10', dataPrevisao: '2026-04-11', tecnico: 'Pedro', observacoes: 'Substituído disjuntor' },
+      { id: 2, clienteId: 2, descricao: 'Manutenção preventiva mensal', tipo: 'Preventiva', valor: 800, status: 'em_andamento', dataAbertura: '2026-04-28', dataPrevisao: '2026-04-30', tecnico: 'Pedro', observacoes: '' },
+      { id: 3, clienteId: 1, descricao: 'Conserto torneira cozinha', tipo: 'Hidráulica', valor: 150, status: 'aberta', dataAbertura: '2026-05-03', dataPrevisao: '2026-05-04', tecnico: 'Pedro', observacoes: '' }
+    ],
+    agenda: [
+      { id: 1, clienteId: 1, data: '2026-05-04', hora: '09:00', tipo: 'OS', descricao: 'Conserto torneira', status: 'confirmado' },
+      { id: 2, clienteId: 2, data: '2026-05-05', hora: '14:00', tipo: 'Visita', descricao: 'Vistoria manutenção', status: 'pendente' }
+    ],
+    financeiro: [
+      { id: 1, tipo: 'receita', descricao: 'OS #1 — Maria Rodrigues', valor: 480, data: '2026-04-11', status: 'recebido' },
+      { id: 2, tipo: 'receita', descricao: 'OS #2 — Empresa ABC', valor: 800, data: '2026-04-30', status: 'pendente' },
+      { id: 3, tipo: 'despesa', descricao: 'Materiais elétricos', valor: 120, data: '2026-04-10', status: 'pago' }
+    ],
+    estoque: [
+      { id: 1, nome: 'Disjuntor 20A', quantidade: 8, unidade: 'un', precoUnitario: 25, minimo: 3 },
+      { id: 2, nome: 'Fio elétrico 2,5mm (m)', quantidade: 45, unidade: 'm', precoUnitario: 4.5, minimo: 20 },
+      { id: 3, nome: 'Cano PVC 25mm (m)', quantidade: 12, unidade: 'm', precoUnitario: 8, minimo: 5 }
+    ]
+  };
+}
+
+// ============================================================
+// AUTH
+// ============================================================
+let currentUser = null;
+let currentEmpresa = null;
+let currentEmpresaData = null;
+let darkMode = false;
+
+function doLogin() {
+  const email = document.getElementById('loginEmail').value.trim();
+  const pass = document.getElementById('loginPass').value.trim();
+  const db = getDB();
+  const user = db.users.find(u => u.email === email && u.senha === pass && u.status === 'ativo');
+  if (!user) {
+    const err = document.getElementById('loginError');
+    err.textContent = 'E-mail ou senha incorretos. Verifique e tente novamente.';
+    err.classList.remove('hidden');
+    return;
+  }
+  currentUser = user;
+  document.getElementById('loginError').classList.add('hidden');
+  if (user.role === 'admin') {
+    showScreen('adminScreen');
+    initAdmin();
+  } else {
+    const empresa = db.empresas.find(e => e.id === user.empresaId);
+    currentEmpresa = empresa;
+    currentEmpresaData = db.empresaData[empresa.id] || {};
+    showScreen('appScreen');
+    initApp();
+  }
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && document.getElementById('loginScreen').classList.contains('active')) doLogin();
+});
+
+function doLogout() {
+  currentUser = null; currentEmpresa = null; currentEmpresaData = null;
+  showScreen('loginScreen');
+}
+
+// ============================================================
+// UTILS
+// ============================================================
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function openModal(id) {
+  const m = document.getElementById(id);
+  m.classList.remove('hidden');
+  m.classList.add('flex');
+}
+
+function closeModal(id) {
+  const m = document.getElementById(id);
+  m.classList.add('hidden');
+  m.classList.remove('flex');
+}
+
+function toggleDark() {
+  darkMode = !darkMode;
+  document.body.classList.toggle('dark-mode', darkMode);
+}
+
+function fmtMoney(v) {
+  return 'R$' + Number(v).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
+function fmtDate(d) {
+  if (!d) return '—';
+  const parts = d.split('-');
+  if (parts.length === 3) return `${parts[2]}/${parts[1]}/${parts[0]}`;
+  return d;
+}
+
+function badgeStatus(s) {
+  const map = {
+    ativo: 'bg-green-100 text-green-700', inativo: 'bg-gray-100 text-gray-600',
+    trial: 'bg-yellow-100 text-yellow-700', cancelado: 'bg-red-100 text-red-600',
+    aberta: 'bg-blue-100 text-blue-700', em_andamento: 'bg-yellow-100 text-yellow-700',
+    concluida: 'bg-green-100 text-green-700', faturada: 'bg-purple-100 text-purple-700',
+    pendente: 'bg-yellow-100 text-yellow-700', recebido: 'bg-green-100 text-green-700',
+    pago: 'bg-green-100 text-green-700', entregue: 'bg-green-100 text-green-700',
+    ganho: 'bg-green-100 text-green-700', perdido: 'bg-red-100 text-red-600',
+    prospecto: 'bg-gray-100 text-gray-600', contato: 'bg-blue-100 text-blue-700',
+    proposta: 'bg-indigo-100 text-indigo-700', negociacao: 'bg-orange-100 text-orange-700'
+  };
+  return map[s] || 'bg-gray-100 text-gray-600';
+}
+
+function labelStatus(s) {
+  const map = {
+    ativo:'Ativo', inativo:'Inativo', trial:'Trial', cancelado:'Cancelado',
+    aberta:'Aberta', em_andamento:'Em andamento', concluida:'Concluída', faturada:'Faturada',
+    pendente:'Pendente', recebido:'Recebido', pago:'Pago', entregue:'Entregue',
+    ganho:'Ganho', perdido:'Perdido', prospecto:'Prospecto', contato:'Em Contato',
+    proposta:'Proposta Enviada', negociacao:'Em Negociação'
+  };
+  return map[s] || s;
+}
+
+function saveEmpresaData() {
+  const db = getDB();
+  db.empresaData[currentEmpresa.id] = currentEmpresaData;
+  saveDB(db);
+}
+
+// ============================================================
+// SIDEBAR MOBILE
+// ============================================================
+document.getElementById('sidebarToggle').addEventListener('click', () => {
+  document.getElementById('appSidebar').classList.toggle('-translate-x-full');
+  document.getElementById('sidebarOverlay').classList.toggle('hidden');
+});
+function closeSidebar() {
+  document.getElementById('appSidebar').classList.add('-translate-x-full');
+  document.getElementById('sidebarOverlay').classList.add('hidden');
+}
+
+// ============================================================
+// ADMIN INIT
+// ============================================================
+function initAdmin() {
+  renderAdminStats();
+  renderAdminEmpresas();
+  renderAdminUsers();
+  renderAdminPlanos();
+  renderAdminFin();
+}
+
+function showAdminTab(id) {
+  document.querySelectorAll('#adminScreen .tab-content').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('#adminScreen .sidebar-link').forEach(l => {
+    l.classList.toggle('active', l.getAttribute('onclick')?.includes(id));
+  });
+}
+
+function renderAdminStats() {
+  const db = getDB();
+  const ativas = db.empresas.filter(e => e.status === 'ativo').length;
+  const trial = db.empresas.filter(e => e.plano === 'trial').length;
+  const priceMap = { basico: 79, profissional: 147, premium: 247, trial: 0 };
+  const mrr = db.empresas.filter(e=>e.status==='ativo').reduce((s,e) => s + (priceMap[e.plano]||0), 0);
+  const totalUsers = db.users.filter(u => u.role === 'user').length;
+  document.getElementById('stat-empresas').textContent = ativas;
+  document.getElementById('stat-mrr').textContent = fmtMoney(mrr);
+  document.getElementById('stat-users').textContent = totalUsers;
+  document.getElementById('stat-trial').textContent = trial;
+  renderAdminEmpresasList(db.empresas.slice(0,5));
+}
+
+function renderAdminEmpresasList(list) {
+  const db = getDB();
+  document.getElementById('adminEmpresasList').innerHTML = list.map(e => `
+    <div class="flex items-center justify-between px-5 py-4">
+      <div>
+        <div class="font-bold text-sm text-gray-900">${e.nome}</div>
+        <div class="text-xs text-gray-400">${e.segmento} · Criado: ${fmtDate(e.criado)}</div>
+      </div>
+      <div class="flex items-center space-x-3">
+        <span class="badge ${badgeStatus(e.plano)} capitalize">${e.plano}</span>
+        <span class="badge ${badgeStatus(e.status)}">${labelStatus(e.status)}</span>
+      </div>
+    </div>
+  `).join('') || '<div class="p-5 text-sm text-gray-400">Nenhuma empresa cadastrada.</div>';
+}
+
+function renderAdminEmpresas() {
+  const db = getDB();
+  document.getElementById('tabelaEmpresas').innerHTML = db.empresas.map(e => `
+    <tr class="hover:bg-gray-50">
+      <td class="px-5 py-3 font-semibold text-sm text-gray-900">${e.nome}</td>
+      <td class="px-5 py-3 text-sm text-gray-600 capitalize">${e.segmento}</td>
+      <td class="px-5 py-3"><span class="badge ${badgeStatus(e.plano)} capitalize">${e.plano}</span></td>
+      <td class="px-5 py-3"><span class="badge ${badgeStatus(e.status)}">${labelStatus(e.status)}</span></td>
+      <td class="px-5 py-3">
+        <button onclick="toggleEmpresaStatus(${e.id})" class="text-xs text-blue-600 hover:underline font-semibold">${e.status==='ativo'?'Desativar':'Ativar'}</button>
+      </td>
+    </tr>
+  `).join('') || '<tr><td colspan="5" class="px-5 py-4 text-sm text-gray-400">Nenhuma empresa.</td></tr>';
+}
+
+function renderAdminUsers() {
+  const db = getDB();
+  const empSelect = document.getElementById('nu-empresa');
+  if (empSelect) empSelect.innerHTML = db.empresas.map(e => `<option value="${e.id}">${e.nome}</option>`).join('');
+  document.getElementById('tabelaUsers').innerHTML = db.users.filter(u=>u.role!=='admin').map(u => {
+    const emp = db.empresas.find(e => e.id === u.empresaId);
+    return `<tr class="hover:bg-gray-50">
+      <td class="px-5 py-3 font-semibold text-sm text-gray-900">${u.nome}</td>
+      <td class="px-5 py-3 text-sm text-gray-600">${u.email}</td>
+      <td class="px-5 py-3 text-sm text-gray-600">${emp?.nome || '—'}</td>
+      <td class="px-5 py-3 text-sm text-gray-600 capitalize">${u.perfil}</td>
+      <td class="px-5 py-3"><span class="badge ${badgeStatus(u.status)}">${labelStatus(u.status)}</span></td>
+    </tr>`;
+  }).join('') || '<tr><td colspan="5" class="px-5 py-4 text-sm text-gray-400">Nenhum usuário.</td></tr>';
+}
+
+function renderAdminPlanos() {
+  const db = getDB();
+  const priceMap = { basico: 79, profissional: 147, premium: 247, trial: 0 };
+  ['basico','profissional','premium'].forEach(p => {
+    const count = db.empresas.filter(e => e.plano === p && e.status === 'ativo').length;
+    const receita = count * (priceMap[p] || 0);
+    document.getElementById(`count-${p}`)?.textContent && (document.getElementById(`count-${p}`).textContent = `${count} empresa${count!==1?'s':''}`);
+    const key = p === 'profissional' ? 'prof' : p;
+    document.getElementById(`count-${key}`) && (document.getElementById(`count-${key}`).textContent = `${count} empresa${count!==1?'s':''}`);
+    document.getElementById(`receita-${key}`) && (document.getElementById(`receita-${key}`).textContent = fmtMoney(receita));
+  });
+}
+
+function renderAdminFin() {
+  const db = getDB();
+  const priceMap = { basico: 79, profissional: 147, premium: 247, trial: 0 };
+  const ativas = db.empresas.filter(e=>e.status==='ativo');
+  const mrr = ativas.reduce((s,e)=>s+(priceMap[e.plano]||0),0);
+  document.getElementById('fin-mrr').textContent = fmtMoney(mrr);
+  document.getElementById('fin-arr').textContent = fmtMoney(mrr * 12);
+  document.getElementById('fin-ticket').textContent = ativas.length ? fmtMoney(mrr/ativas.length) : 'R$0';
+  const ctx = document.getElementById('chartAdmin');
+  if (ctx) {
+    new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: ['Jan','Fev','Mar','Abr','Mai','Jun'],
+        datasets: [{ label: 'MRR', data: [0,0,mrr*0.6,mrr*0.75,mrr*0.9,mrr], backgroundColor: '#3b82f6', borderRadius: 6 }]
+      },
+      options: { plugins: { legend: { display: false } }, scales: { y: { ticks: { callback: v=>'R$'+v } } } }
+    });
+  }
+}
+
+function toggleEmpresaStatus(id) {
+  const db = getDB();
+  const emp = db.empresas.find(e => e.id === id);
+  if (emp) { emp.status = emp.status === 'ativo' ? 'inativo' : 'ativo'; saveDB(db); renderAdminEmpresas(); renderAdminStats(); }
+}
+
+function salvarEmpresa() {
+  const db = getDB();
+  const nome = document.getElementById('ne-nome').value.trim();
+  const seg = document.getElementById('ne-seg').value;
+  const plano = document.getElementById('ne-plano').value;
+  const email = document.getElementById('ne-email').value.trim();
+  const senha = document.getElementById('ne-senha').value.trim();
+  if (!nome || !email || !senha) { alert('Preencha todos os campos obrigatórios.'); return; }
+  const newId = Math.max(0, ...db.empresas.map(e=>e.id)) + 1;
+  db.empresas.push({ id: newId, nome, segmento: seg, plano, status: 'ativo', email, criado: new Date().toISOString().slice(0,10) });
+  db.users.push({ id: Math.max(0,...db.users.map(u=>u.id))+1, nome, email, senha, role: 'user', empresaId: newId, perfil: 'admin', status: 'ativo' });
+  db.empresaData[newId] = seg === 'representante' ? initRepData() : initPrestData();
+  saveDB(db);
+  closeModal('modalNovaEmpresa');
+  renderAdminStats(); renderAdminEmpresas(); renderAdminUsers(); renderAdminPlanos(); renderAdminFin();
+  ['ne-nome','ne-email','ne-senha'].forEach(id => document.getElementById(id).value = '');
+}
+
+function salvarUser() {
+  const db = getDB();
+  const nome = document.getElementById('nu-nome').value.trim();
+  const email = document.getElementById('nu-email').value.trim();
+  const senha = document.getElementById('nu-senha').value.trim();
+  const empresaId = parseInt(document.getElementById('nu-empresa').value);
+  const perfil = document.getElementById('nu-perfil').value;
+  if (!nome || !email || !senha) { alert('Preencha todos os campos.'); return; }
+  db.users.push({ id: Math.max(0,...db.users.map(u=>u.id))+1, nome, email, senha, role: 'user', empresaId, perfil, status: 'ativo' });
+  saveDB(db);
+  closeModal('modalNovoUser');
+  renderAdminUsers();
+}
+
+// ============================================================
+// APP INIT
+// ============================================================
+const MENUS = {
+  representante: [
+    { id: 'rdash', icon: '📊', label: 'Dashboard' },
+    { id: 'rclientes', icon: '👥', label: 'Clientes' },
+    { id: 'rfunil', icon: '🎯', label: 'Funil de Vendas' },
+    { id: 'rpedidos', icon: '📋', label: 'Pedidos' },
+    { id: 'rcatalogo', icon: '📦', label: 'Catálogo' },
+    { id: 'rcomissoes', icon: '💰', label: 'Comissões' },
+    { id: 'rfinanceiro', icon: '💳', label: 'Financeiro' },
+    { id: 'rrelatorios', icon: '📈', label: 'Relatórios' },
+    { id: 'rconfig', icon: '⚙️', label: 'Configurações' }
+  ],
+  prestador: [
+    { id: 'pdash', icon: '📊', label: 'Dashboard' },
+    { id: 'pclientes', icon: '👥', label: 'Clientes' },
+    { id: 'pordens', icon: '🔧', label: 'Ordens de Serviço' },
+    { id: 'pagenda', icon: '📅', label: 'Agenda' },
+    { id: 'pfinanceiro', icon: '💳', label: 'Financeiro' },
+    { id: 'pestoque', icon: '📦', label: 'Estoque' },
+    { id: 'prelatorios', icon: '📈', label: 'Relatórios' },
+    { id: 'pconfig', icon: '⚙️', label: 'Configurações' }
+  ]
+};
+
+function initApp() {
+  const seg = currentEmpresa.segmento;
+  document.getElementById('topbarEmpresa').textContent = currentEmpresa.nome;
+  document.getElementById('topbarSegmento').textContent = seg === 'representante' ? 'Representante Comercial' : seg === 'prestador' ? 'Prestador de Serviços' : seg;
+  document.getElementById('topbarSegmento').classList.remove('hidden');
+  document.getElementById('userAvatar').textContent = currentUser.nome.charAt(0).toUpperCase();
+  document.getElementById('sidebarModule').textContent = seg === 'representante' ? 'Representante Comercial' : 'Prestador de Serviços';
+  const menu = MENUS[seg] || [];
+  document.getElementById('sidebarNav').innerHTML = menu.map(m => `
+    <button onclick="showAppTab('${m.id}')" id="nav_${m.id}" class="sidebar-link w-full flex items-center space-x-3 px-3 py-2.5 rounded-xl text-sm text-gray-700">
+      <span>${m.icon}</span><span>${m.label}</span>
+    </button>
+  `).join('');
+  if (seg === 'representante') showAppTab('rdash');
+  else showAppTab('pdash');
+}
+
+function showAppTab(id) {
+  document.querySelectorAll('#sidebarNav button').forEach(b => b.classList.remove('active'));
+  const btn = document.getElementById(`nav_${id}`);
+  if (btn) btn.classList.add('active');
+  closeSidebar();
+  const main = document.getElementById('appMain');
+  const seg = currentEmpresa.segmento;
+  if (seg === 'representante') renderRepTab(id, main);
+  else renderPrestTab(id, main);
+}
+
+// ============================================================
+// REPRESENTANTE TABS
+// ============================================================
+function renderRepTab(id, main) {
+  const d = currentEmpresaData;
+  if (id === 'rdash') main.innerHTML = renderRepDash(d);
+  else if (id === 'rclientes') main.innerHTML = renderRepClientes(d);
+  else if (id === 'rfunil') main.innerHTML = renderRepFunil(d);
+  else if (id === 'rpedidos') main.innerHTML = renderRepPedidos(d);
+  else if (id === 'rcatalogo') main.innerHTML = renderRepCatalogo(d);
+  else if (id === 'rcomissoes') main.innerHTML = renderRepComissoes(d);
+  else if (id === 'rfinanceiro') main.innerHTML = renderFinanceiro(d, 'rep');
+  else if (id === 'rrelatorios') main.innerHTML = renderRelatorios(d, 'rep');
+  else if (id === 'rconfig') main.innerHTML = renderConfig(d, 'rep');
+  if (id === 'rdash') initRepCharts(d);
+}
+
+function renderRepDash(d) {
+  const metaAtingida = d.pedidos.filter(p=>p.status!=='cancelado').reduce((s,p)=>s+p.valorTotal,0);
+  const pct = Math.min(100, Math.round(metaAtingida/d.config.meta*100));
+  const pipeline = d.funil.filter(f=>!['ganho','perdido'].includes(f.etapa)).reduce((s,f)=>s+f.valor,0);
+  const comissao = d.financeiro.filter(f=>f.tipo==='receita'&&f.status==='recebido').reduce((s,f)=>s+f.valor,0);
+  const clAtivos = d.clientes.length;
+  return `<div class="p-6">
+    <div class="flex items-center justify-between mb-6">
+      <div>
+        <h2 class="text-2xl font-black text-gray-900">Dashboard</h2>
+        <p class="text-sm text-gray-500">Bem-vindo, ${currentUser.nome.split(' ')[0]}!</p>
+      </div>
+      <div class="text-sm text-gray-400">${new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'})}</div>
+    </div>
+    <!-- KPIs -->
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+      <div class="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm">
+        <div class="text-xs font-bold text-blue-500 mb-1">FATURAMENTO MÊS</div>
+        <div class="text-2xl font-black text-gray-900">${fmtMoney(metaAtingida)}</div>
+        <div class="text-xs text-gray-400 mt-1">Meta: ${fmtMoney(d.config.meta)}</div>
+      </div>
+      <div class="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm">
+        <div class="text-xs font-bold text-green-500 mb-1">PIPELINE ATIVO</div>
+        <div class="text-2xl font-black text-gray-900">${fmtMoney(pipeline)}</div>
+        <div class="text-xs text-gray-400 mt-1">${d.funil.filter(f=>!['ganho','perdido'].includes(f.etapa)).length} oportunidades</div>
+      </div>
+      <div class="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm">
+        <div class="text-xs font-bold text-orange-500 mb-1">COMISSÃO RECEBIDA</div>
+        <div class="text-2xl font-black text-gray-900">${fmtMoney(comissao)}</div>
+        <div class="text-xs text-gray-400 mt-1">neste mês</div>
+      </div>
+      <div class="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm">
+        <div class="text-xs font-bold text-purple-500 mb-1">CLIENTES</div>
+        <div class="text-2xl font-black text-gray-900">${clAtivos}</div>
+        <div class="text-xs text-gray-400 mt-1">carteira ativa</div>
+      </div>
+    </div>
+    <!-- Meta progress -->
+    <div class="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm mb-6">
+      <div class="flex justify-between items-center mb-3">
+        <span class="font-bold text-gray-900 text-sm">Meta do mês</span>
+        <span class="text-sm font-black ${pct>=100?'text-green-600':pct>=60?'text-yellow-600':'text-red-500'}">${pct}% atingida</span>
+      </div>
+      <div class="w-full bg-gray-100 rounded-full h-3 mb-1">
+        <div class="h-3 rounded-full transition-all ${pct>=100?'bg-green-500':pct>=60?'bg-yellow-500':'bg-blue-500'}" style="width:${pct}%"></div>
+      </div>
+      <div class="flex justify-between text-xs text-gray-400 mt-1">
+        <span>${fmtMoney(metaAtingida)} realizado</span>
+        <span>${fmtMoney(d.config.meta - metaAtingida > 0 ? d.config.meta - metaAtingida : 0)} restante</span>
+      </div>
+    </div>
+    <!-- Charts -->
+    <div class="grid md:grid-cols-2 gap-6">
+      <div class="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm">
+        <div class="font-bold text-gray-900 text-sm mb-4">Funil de Vendas</div>
+        <canvas id="chartFunil" height="180"></canvas>
+      </div>
+      <div class="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm">
+        <div class="font-bold text-gray-900 text-sm mb-4">Top Clientes (Pipeline)</div>
+        <div class="space-y-3">
+          ${d.funil.slice(0,5).map(f => {
+            const cl = d.clientes.find(c=>c.id===f.clienteId);
+            return `<div class="flex items-center justify-between text-sm">
+              <div class="flex items-center space-x-2">
+                <div class="w-7 h-7 bg-blue-100 rounded-lg flex items-center justify-center text-xs font-bold text-blue-600">${(cl?.nome||'?').charAt(0)}</div>
+                <span class="text-gray-700 font-medium">${cl?.nome||'–'}</span>
+              </div>
+              <div class="text-right">
+                <div class="font-bold text-gray-900">${fmtMoney(f.valor)}</div>
+                <span class="badge ${badgeStatus(f.etapa)}">${labelStatus(f.etapa)}</span>
+              </div>
+            </div>`;
+          }).join('')}
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function initRepCharts(d) {
+  const etapas = ['prospecto','contato','proposta','negociacao','ganho','perdido'];
+  const labels = ['Prospecto','Contato','Proposta','Negociação','Ganho','Perdido'];
+  const counts = etapas.map(e => d.funil.filter(f=>f.etapa===e).length);
+  const ctx = document.getElementById('chartFunil');
+  if (ctx) new Chart(ctx, {
+    type: 'bar',
+    data: { labels, datasets: [{ data: counts, backgroundColor: ['#6b7280','#3b82f6','#6366f1','#f97316','#22c55e','#ef4444'], borderRadius: 6 }] },
+    options: { plugins: { legend: { display: false } }, scales: { y: { ticks: { stepSize: 1 } } } }
+  });
+}
+
+function renderRepClientes(d) {
+  return `<div class="p-6">
+    <div class="flex items-center justify-between mb-6">
+      <h2 class="text-2xl font-black text-gray-900">Clientes</h2>
+      <button onclick="openNovoCliente('rep')" class="px-4 py-2 bg-blue-600 text-white rounded-xl text-sm font-bold hover:bg-blue-700">+ Novo Cliente</button>
+    </div>
+    <div class="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
+      <table class="w-full text-sm">
+        <thead class="bg-gray-50 border-b border-gray-100">
+          <tr>
+            <th class="text-left px-5 py-3 font-bold text-gray-600">Nome</th>
+            <th class="text-left px-5 py-3 font-bold text-gray-600 hidden md:table-cell">Empresa</th>
+            <th class="text-left px-5 py-3 font-bold text-gray-600 hidden md:table-cell">Telefone</th>
+            <th class="text-left px-5 py-3 font-bold text-gray-600">Etapa</th>
+            <th class="text-left px-5 py-3 font-bold text-gray-600 hidden lg:table-cell">Valor Est.</th>
+            <th class="text-left px-5 py-3 font-bold text-gray-600">Ações</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-50">
+          ${d.clientes.map(c => `
+            <tr class="hover:bg-gray-50">
+              <td class="px-5 py-3">
+                <div class="font-semibold text-gray-900">${c.nome}</div>
+                <div class="text-xs text-gray-400">${c.cidade||''}</div>
+              </td>
+              <td class="px-5 py-3 text-gray-600 hidden md:table-cell">${c.empresa||'—'}</td>
+              <td class="px-5 py-3 text-gray-600 hidden md:table-cell">${c.telefone||'—'}</td>
+              <td class="px-5 py-3"><span class="badge ${badgeStatus(c.etapa)}">${labelStatus(c.etapa)}</span></td>
+              <td class="px-5 py-3 font-semibold text-gray-900 hidden lg:table-cell">${fmtMoney(c.valorEstimado||0)}</td>
+              <td class="px-5 py-3">
+                <button onclick="excluirCliente('rep', ${c.id})" class="text-xs text-red-500 hover:underline">Excluir</button>
+              </td>
+            </tr>
+          `).join('') || '<tr><td colspan="6" class="px-5 py-5 text-center text-gray-400">Nenhum cliente cadastrado.</td></tr>'}
+        </tbody>
+      </table>
+    </div>
+  </div>`;
+}
+
+function renderRepFunil(d) {
+  const etapas = [
+    { key: 'prospecto', label: '🔍 Prospecto', cor: 'border-gray-300' },
+    { key: 'contato', label: '📞 Contato', cor: 'border-blue-300' },
+    { key: 'proposta', label: '📄 Proposta', cor: 'border-indigo-300' },
+    { key: 'negociacao', label: '🤝 Negociação', cor: 'border-orange-300' },
+    { key: 'ganho', label: '✅ Ganho', cor: 'border-green-300' },
+    { key: 'perdido', label: '❌ Perdido', cor: 'border-red-300' }
+  ];
+  return `<div class="p-6">
+    <div class="flex items-center justify-between mb-6">
+      <h2 class="text-2xl font-black text-gray-900">Funil de Vendas</h2>
+      <button onclick="openNovoFunil()" class="px-4 py-2 bg-blue-600 text-white rounded-xl text-sm font-bold hover:bg-blue-700">+ Nova Oportunidade</button>
+    </div>
+    <div class="flex gap-4 overflow-x-auto pb-4">
+      ${etapas.map(e => {
+        const cards = d.funil.filter(f => f.etapa === e.key);
+        const total = cards.reduce((s,f)=>s+f.valor,0);
+        return `<div class="flex-shrink-0 w-56">
+          <div class="bg-gray-50 rounded-2xl border-t-4 ${e.cor} p-3 mb-2">
+            <div class="font-bold text-sm text-gray-700">${e.label}</div>
+            <div class="text-xs text-gray-400">${cards.length} · ${fmtMoney(total)}</div>
+          </div>
+          <div class="space-y-2 kanban-col">
+            ${cards.map(f => {
+              const cl = d.clientes.find(c=>c.id===f.clienteId);
+              return `<div class="bg-white rounded-xl p-3 border border-gray-100 shadow-sm">
+                <div class="font-semibold text-sm text-gray-900 mb-1">${f.titulo}</div>
+                <div class="text-xs text-gray-500 mb-2">${cl?.nome||'–'}</div>
+                <div class="flex items-center justify-between">
+                  <span class="font-bold text-blue-600 text-sm">${fmtMoney(f.valor)}</span>
+                  <span class="text-xs text-gray-400">${f.probabilidade}%</span>
+                </div>
+                <div class="flex gap-1 mt-2">
+                  ${e.key !== 'ganho' && e.key !== 'perdido' ? `<button onclick="avancarFunil(${f.id})" class="text-xs text-green-600 font-bold hover:underline">Avançar</button>` : ''}
+                  <button onclick="excluirFunil(${f.id})" class="text-xs text-red-500 hover:underline ml-auto">×</button>
+                </div>
+              </div>`;
+            }).join('') || '<div class="text-xs text-gray-300 text-center py-4">Vazio</div>'}
+          </div>
+        </div>`;
+      }).join('')}
+    </div>
+  </div>`;
+}
+
+function renderRepPedidos(d) {
+  return `<div class="p-6">
+    <div class="flex items-center justify-between mb-6">
+      <h2 class="text-2xl font-black text-gray-900">Pedidos</h2>
+      <button onclick="openNovoPedido()" class="px-4 py-2 bg-blue-600 text-white rounded-xl text-sm font-bold hover:bg-blue-700">+ Novo Pedido</button>
+    </div>
+    <div class="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
+      <table class="w-full text-sm">
+        <thead class="bg-gray-50 border-b border-gray-100">
+          <tr>
+            <th class="text-left px-5 py-3 font-bold text-gray-600">#</th>
+            <th class="text-left px-5 py-3 font-bold text-gray-600">Cliente</th>
+            <th class="text-left px-5 py-3 font-bold text-gray-600">Valor Total</th>
+            <th class="text-left px-5 py-3 font-bold text-gray-600">Comissão</th>
+            <th class="text-left px-5 py-3 font-bold text-gray-600">Status</th>
+            <th class="text-left px-5 py-3 font-bold text-gray-600">Data</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-50">
+          ${d.pedidos.map(p => {
+            const cl = d.clientes.find(c=>c.id===p.clienteId);
+            return `<tr class="hover:bg-gray-50">
+              <td class="px-5 py-3 font-bold text-gray-400">#${p.id}</td>
+              <td class="px-5 py-3 font-semibold text-gray-900">${cl?.nome||'—'}</td>
+              <td class="px-5 py-3 font-bold text-gray-900">${fmtMoney(p.valorTotal)}</td>
+              <td class="px-5 py-3 font-bold text-green-600">${fmtMoney(p.comissaoTotal)}</td>
+              <td class="px-5 py-3"><span class="badge ${badgeStatus(p.status)}">${labelStatus(p.status)}</span></td>
+              <td class="px-5 py-3 text-gray-500">${fmtDate(p.data)}</td>
+            </tr>`;
+          }).join('') || '<tr><td colspan="6" class="px-5 py-5 text-center text-gray-400">Nenhum pedido cadastrado.</td></tr>'}
+        </tbody>
+      </table>
+    </div>
+  </div>`;
+}
+
+function renderRepCatalogo(d) {
+  return `<div class="p-6">
+    <div class="flex items-center justify-between mb-6">
+      <h2 class="text-2xl font-black text-gray-900">Catálogo de Produtos</h2>
+      <button onclick="openNovoProduto()" class="px-4 py-2 bg-blue-600 text-white rounded-xl text-sm font-bold hover:bg-blue-700">+ Novo Produto</button>
+    </div>
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+      ${d.catalogo.map(p => `
+        <div class="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm">
+          <div class="flex items-start justify-between mb-3">
+            <div>
+              <div class="font-bold text-gray-900 text-sm">${p.nome}</div>
+              <div class="text-xs text-gray-400 mt-0.5">${p.categoria}</div>
+            </div>
+            <span class="badge ${p.ativo?'bg-green-100 text-green-700':'bg-gray-100 text-gray-500'}">${p.ativo?'Ativo':'Inativo'}</span>
+          </div>
+          <p class="text-xs text-gray-500 mb-3">${p.descricao}</p>
+          <div class="flex items-center justify-between">
+            <div>
+              <div class="text-lg font-black text-gray-900">${fmtMoney(p.preco)}</div>
+              <div class="text-xs text-green-600 font-semibold">Comissão: ${p.comissaoPct}%</div>
+            </div>
+            <button onclick="excluirProduto(${p.id})" class="text-xs text-red-500 hover:underline">Excluir</button>
+          </div>
+        </div>
+      `).join('') || '<div class="col-span-3 text-center text-gray-400 py-10">Nenhum produto cadastrado.</div>'}
+    </div>
+  </div>`;
+}
+
+function renderRepComissoes(d) {
+  const comissaoRecebida = d.pedidos.filter(p=>p.status==='entregue').reduce((s,p)=>s+p.comissaoTotal,0);
+  const comissaoPendente = d.pedidos.filter(p=>p.status==='pendente').reduce((s,p)=>s+p.comissaoTotal,0);
+  return `<div class="p-6">
+    <h2 class="text-2xl font-black text-gray-900 mb-6">Comissões</h2>
+    <div class="grid md:grid-cols-3 gap-4 mb-6">
+      <div class="bg-green-50 rounded-2xl p-5 border border-green-100">
+        <div class="text-xs font-bold text-green-500 mb-1">RECEBIDAS</div>
+        <div class="text-3xl font-black text-green-700">${fmtMoney(comissaoRecebida)}</div>
+      </div>
+      <div class="bg-yellow-50 rounded-2xl p-5 border border-yellow-100">
+        <div class="text-xs font-bold text-yellow-500 mb-1">PENDENTES</div>
+        <div class="text-3xl font-black text-yellow-700">${fmtMoney(comissaoPendente)}</div>
+      </div>
+      <div class="bg-blue-50 rounded-2xl p-5 border border-blue-100">
+        <div class="text-xs font-bold text-blue-500 mb-1">TOTAL GERAL</div>
+        <div class="text-3xl font-black text-blue-700">${fmtMoney(comissaoRecebida + comissaoPendente)}</div>
+      </div>
+    </div>
+    <div class="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
+      <div class="p-4 border-b border-gray-100 font-bold text-gray-900 text-sm">Detalhe por pedido</div>
+      <table class="w-full text-sm">
+        <thead class="bg-gray-50">
+          <tr>
+            <th class="text-left px-5 py-3 font-bold text-gray-600">Pedido</th>
+            <th class="text-left px-5 py-3 font-bold text-gray-600">Cliente</th>
+            <th class="text-left px-5 py-3 font-bold text-gray-600">Valor Pedido</th>
+            <th class="text-left px-5 py-3 font-bold text-gray-600">Comissão</th>
+            <th class="text-left px-5 py-3 font-bold text-gray-600">Status</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-50">
+          ${d.pedidos.map(p => {
+            const cl = d.clientes.find(c=>c.id===p.clienteId);
+            return `<tr class="hover:bg-gray-50">
+              <td class="px-5 py-3 font-bold text-gray-400">#${p.id}</td>
+              <td class="px-5 py-3 font-semibold text-gray-900">${cl?.nome||'—'}</td>
+              <td class="px-5 py-3 text-gray-700">${fmtMoney(p.valorTotal)}</td>
+              <td class="px-5 py-3 font-bold text-green-600">${fmtMoney(p.comissaoTotal)}</td>
+              <td class="px-5 py-3"><span class="badge ${badgeStatus(p.status)}">${labelStatus(p.status)}</span></td>
+            </tr>`;
+          }).join('')}
+        </tbody>
+      </table>
+    </div>
+  </div>`;
+}
+
+// ============================================================
+// PRESTADOR TABS
+// ============================================================
+function renderPrestTab(id, main) {
+  const d = currentEmpresaData;
+  if (id === 'pdash') main.innerHTML = renderPrestDash(d);
+  else if (id === 'pclientes') main.innerHTML = renderPrestClientes(d);
+  else if (id === 'pordens') main.innerHTML = renderPrestOrdens(d);
+  else if (id === 'pagenda') main.innerHTML = renderPrestAgenda(d);
+  else if (id === 'pfinanceiro') main.innerHTML = renderFinanceiro(d, 'prest');
+  else if (id === 'pestoque') main.innerHTML = renderPrestEstoque(d);
+  else if (id === 'prelatorios') main.innerHTML = renderRelatorios(d, 'prest');
+  else if (id === 'pconfig') main.innerHTML = renderConfig(d, 'prest');
+}
+
+function renderPrestDash(d) {
+  const osAbertas = d.ordens.filter(o=>o.status==='aberta').length;
+  const osAndamento = d.ordens.filter(o=>o.status==='em_andamento').length;
+  const receitaMes = d.financeiro.filter(f=>f.tipo==='receita'&&f.status==='recebido').reduce((s,f)=>s+f.valor,0);
+  const pendente = d.financeiro.filter(f=>f.tipo==='receita'&&f.status==='pendente').reduce((s,f)=>s+f.valor,0);
+  const hoje = new Date().toISOString().slice(0,10);
+  const agendaHoje = d.agenda.filter(a=>a.data===hoje);
+  return `<div class="p-6">
+    <div class="flex items-center justify-between mb-6">
+      <div>
+        <h2 class="text-2xl font-black text-gray-900">Dashboard</h2>
+        <p class="text-sm text-gray-500">Bem-vindo, ${currentUser.nome.split(' ')[0]}!</p>
+      </div>
+      <div class="text-sm text-gray-400">${new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'})}</div>
+    </div>
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+      <div class="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm">
+        <div class="text-xs font-bold text-blue-500 mb-1">OS ABERTAS</div>
+        <div class="text-3xl font-black text-blue-700">${osAbertas}</div>
+        <div class="text-xs text-gray-400 mt-1">aguardando</div>
+      </div>
+      <div class="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm">
+        <div class="text-xs font-bold text-yellow-500 mb-1">EM ANDAMENTO</div>
+        <div class="text-3xl font-black text-yellow-700">${osAndamento}</div>
+        <div class="text-xs text-gray-400 mt-1">em execução</div>
+      </div>
+      <div class="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm">
+        <div class="text-xs font-bold text-green-500 mb-1">RECEITA RECEBIDA</div>
+        <div class="text-2xl font-black text-green-700">${fmtMoney(receitaMes)}</div>
+        <div class="text-xs text-gray-400 mt-1">este mês</div>
+      </div>
+      <div class="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm">
+        <div class="text-xs font-bold text-orange-500 mb-1">A RECEBER</div>
+        <div class="text-2xl font-black text-orange-700">${fmtMoney(pendente)}</div>
+        <div class="text-xs text-gray-400 mt-1">pendente</div>
+      </div>
+    </div>
+    <!-- Agenda de hoje + OS abertas -->
+    <div class="grid md:grid-cols-2 gap-6">
+      <div class="bg-white rounded-2xl border border-gray-100 shadow-sm">
+        <div class="p-5 border-b border-gray-100">
+          <div class="font-bold text-gray-900">📅 Agenda de hoje</div>
+        </div>
+        <div class="p-5">
+          ${agendaHoje.length ? agendaHoje.map(a => {
+            const cl = d.clientes.find(c=>c.id===a.clienteId);
+            return `<div class="flex items-center space-x-3 py-2">
+              <div class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center text-xs font-black text-blue-600">${a.hora}</div>
+              <div>
+                <div class="font-semibold text-sm text-gray-900">${a.descricao}</div>
+                <div class="text-xs text-gray-400">${cl?.nome||'—'} · ${a.tipo}</div>
+              </div>
+            </div>`;
+          }).join('') : '<div class="text-sm text-gray-400 py-4 text-center">Nenhum agendamento hoje.</div>'}
+        </div>
+      </div>
+      <div class="bg-white rounded-2xl border border-gray-100 shadow-sm">
+        <div class="p-5 border-b border-gray-100">
+          <div class="font-bold text-gray-900">🔧 Ordens de Serviço</div>
+        </div>
+        <div class="divide-y divide-gray-50">
+          ${d.ordens.slice(0,4).map(o => {
+            const cl = d.clientes.find(c=>c.id===o.clienteId);
+            return `<div class="px-5 py-3 flex items-center justify-between">
+              <div>
+                <div class="text-sm font-semibold text-gray-900">#${o.id} ${o.descricao.slice(0,30)}${o.descricao.length>30?'...':''}</div>
+                <div class="text-xs text-gray-400">${cl?.nome||'—'}</div>
+              </div>
+              <span class="badge ${badgeStatus(o.status)}">${labelStatus(o.status)}</span>
+            </div>`;
+          }).join('') || '<div class="p-5 text-sm text-gray-400">Nenhuma OS.</div>'}
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderPrestClientes(d) {
+  return `<div class="p-6">
+    <div class="flex items-center justify-between mb-6">
+      <h2 class="text-2xl font-black text-gray-900">Clientes</h2>
+      <button onclick="openNovoCliente('prest')" class="px-4 py-2 bg-blue-600 text-white rounded-xl text-sm font-bold hover:bg-blue-700">+ Novo Cliente</button>
+    </div>
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+      ${d.clientes.map(c => `
+        <div class="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm">
+          <div class="flex items-start justify-between mb-3">
+            <div class="w-10 h-10 bg-blue-100 rounded-xl flex items-center justify-center text-sm font-black text-blue-600">${c.nome.charAt(0)}</div>
+            <button onclick="excluirCliente('prest', ${c.id})" class="text-xs text-red-400 hover:text-red-600">×</button>
+          </div>
+          <div class="font-bold text-gray-900">${c.nome}</div>
+          <div class="text-xs text-gray-500 mt-1">${c.telefone||''}</div>
+          <div class="text-xs text-gray-400 mt-0.5">${c.endereco||''}</div>
+          ${c.notas ? `<div class="mt-2 text-xs text-blue-600 bg-blue-50 rounded-lg px-2 py-1">${c.notas}</div>` : ''}
+        </div>
+      `).join('') || '<div class="col-span-3 text-center text-gray-400 py-10">Nenhum cliente cadastrado.</div>'}
+    </div>
+  </div>`;
+}
+
+function renderPrestOrdens(d) {
+  const statusOptions = ['aberta','em_andamento','concluida','faturada'];
+  return `<div class="p-6">
+    <div class="flex items-center justify-between mb-6">
+      <h2 class="text-2xl font-black text-gray-900">Ordens de Serviço</h2>
+      <button onclick="openNovaOS()" class="px-4 py-2 bg-blue-600 text-white rounded-xl text-sm font-bold hover:bg-blue-700">+ Nova OS</button>
+    </div>
+    <div class="space-y-3">
+      ${d.ordens.map(o => {
+        const cl = d.clientes.find(c=>c.id===o.clienteId);
+        return `<div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-5">
+          <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+            <div class="flex items-start space-x-4">
+              <div class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center text-sm font-black text-blue-600 flex-shrink-0">OS<br><span class="text-xs">${o.id}</span></div>
+              <div>
+                <div class="font-bold text-gray-900">${o.descricao}</div>
+                <div class="text-sm text-gray-500 mt-0.5">${cl?.nome||'—'} · ${o.tipo}</div>
+                <div class="text-xs text-gray-400 mt-0.5">Previsão: ${fmtDate(o.dataPrevisao)} · Técnico: ${o.tecnico}</div>
+                ${o.observacoes ? `<div class="text-xs text-gray-500 mt-1 italic">${o.observacoes}</div>` : ''}
+              </div>
+            </div>
+            <div class="flex items-center gap-3 flex-shrink-0">
+              <div class="text-right">
+                <div class="font-black text-gray-900">${fmtMoney(o.valor)}</div>
+                <div class="text-xs text-gray-400">Aberta: ${fmtDate(o.dataAbertura)}</div>
+              </div>
+              <select onchange="mudarStatusOS(${o.id}, this.value)" class="text-xs border border-gray-200 rounded-xl px-2 py-1.5 font-semibold">
+                ${statusOptions.map(s => `<option value="${s}" ${o.status===s?'selected':''}>${labelStatus(s)}</option>`).join('')}
+              </select>
+              <button onclick="excluirOS(${o.id})" class="text-red-400 hover:text-red-600 text-lg leading-none">×</button>
+            </div>
+          </div>
+        </div>`;
+      }).join('') || '<div class="text-center text-gray-400 py-10">Nenhuma OS cadastrada.</div>'}
+    </div>
+  </div>`;
+}
+
+function renderPrestAgenda(d) {
+  return `<div class="p-6">
+    <div class="flex items-center justify-between mb-6">
+      <h2 class="text-2xl font-black text-gray-900">Agenda</h2>
+      <button onclick="openNovoAgend()" class="px-4 py-2 bg-blue-600 text-white rounded-xl text-sm font-bold hover:bg-blue-700">+ Novo Agendamento</button>
+    </div>
+    <div class="space-y-3">
+      ${d.agenda.sort((a,b)=>a.data.localeCompare(b.data)||a.hora.localeCompare(b.hora)).map(a => {
+        const cl = d.clientes.find(c=>c.id===a.clienteId);
+        const isHoje = a.data === new Date().toISOString().slice(0,10);
+        return `<div class="bg-white rounded-2xl border ${isHoje?'border-blue-200 bg-blue-50/30':'border-gray-100'} shadow-sm p-5 flex items-center space-x-4">
+          <div class="text-center flex-shrink-0">
+            <div class="w-14 h-14 ${isHoje?'bg-blue-600':'bg-gray-100'} rounded-xl flex flex-col items-center justify-center">
+              <div class="text-xs font-bold ${isHoje?'text-blue-200':'text-gray-500'}">${fmtDate(a.data).slice(3,10)}</div>
+              <div class="text-sm font-black ${isHoje?'text-white':'text-gray-900'}">${a.hora}</div>
+            </div>
+            ${isHoje ? '<div class="text-xs text-blue-600 font-bold mt-1">HOJE</div>' : ''}
+          </div>
+          <div class="flex-1">
+            <div class="font-bold text-gray-900">${a.descricao}</div>
+            <div class="text-sm text-gray-500">${cl?.nome||'—'} · ${a.tipo}</div>
+          </div>
+          <div class="flex items-center space-x-2">
+            <span class="badge ${badgeStatus(a.status)}">${labelStatus(a.status)}</span>
+            <button onclick="excluirAgend(${a.id})" class="text-red-400 hover:text-red-600 text-lg">×</button>
+          </div>
+        </div>`;
+      }).join('') || '<div class="text-center text-gray-400 py-10">Nenhum agendamento cadastrado.</div>'}
+    </div>
+  </div>`;
+}
+
+function renderPrestEstoque(d) {
+  return `<div class="p-6">
+    <div class="flex items-center justify-between mb-6">
+      <h2 class="text-2xl font-black text-gray-900">Estoque de Materiais</h2>
+      <button onclick="openNovoMaterial()" class="px-4 py-2 bg-blue-600 text-white rounded-xl text-sm font-bold hover:bg-blue-700">+ Novo Material</button>
+    </div>
+    <div class="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
+      <table class="w-full text-sm">
+        <thead class="bg-gray-50 border-b border-gray-100">
+          <tr>
+            <th class="text-left px-5 py-3 font-bold text-gray-600">Material</th>
+            <th class="text-left px-5 py-3 font-bold text-gray-600">Quantidade</th>
+            <th class="text-left px-5 py-3 font-bold text-gray-600">Mínimo</th>
+            <th class="text-left px-5 py-3 font-bold text-gray-600">Valor Unit.</th>
+            <th class="text-left px-5 py-3 font-bold text-gray-600">Valor Total</th>
+            <th class="text-left px-5 py-3 font-bold text-gray-600">Status</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-50">
+          ${d.estoque.map(e => {
+            const critico = e.quantidade <= e.minimo;
+            return `<tr class="hover:bg-gray-50 ${critico?'bg-red-50/30':''}">
+              <td class="px-5 py-3 font-semibold text-gray-900">${e.nome}</td>
+              <td class="px-5 py-3 font-bold ${critico?'text-red-600':'text-gray-900'}">${e.quantidade} ${e.unidade}</td>
+              <td class="px-5 py-3 text-gray-500">${e.minimo} ${e.unidade}</td>
+              <td class="px-5 py-3 text-gray-700">${fmtMoney(e.precoUnitario)}</td>
+              <td class="px-5 py-3 font-bold text-gray-900">${fmtMoney(e.quantidade * e.precoUnitario)}</td>
+              <td class="px-5 py-3">
+                ${critico ? '<span class="badge bg-red-100 text-red-700">⚠️ Crítico</span>' : '<span class="badge bg-green-100 text-green-700">OK</span>'}
+              </td>
+            </tr>`;
+          }).join('') || '<tr><td colspan="6" class="px-5 py-5 text-center text-gray-400">Nenhum material cadastrado.</td></tr>'}
+        </tbody>
+      </table>
+    </div>
+    <div class="mt-4 p-4 bg-blue-50 rounded-2xl border border-blue-100">
+      <span class="text-sm font-bold text-blue-700">Total em estoque: </span>
+      <span class="text-sm font-black text-blue-900">${fmtMoney(d.estoque.reduce((s,e)=>s+e.quantidade*e.precoUnitario,0))}</span>
+    </div>
+  </div>`;
+}
+
+// ============================================================
+// FINANCEIRO (compartilhado)
+// ============================================================
+function renderFinanceiro(d, tipo) {
+  const receitas = d.financeiro.filter(f=>f.tipo==='receita').reduce((s,f)=>s+f.valor,0);
+  const despesas = d.financeiro.filter(f=>f.tipo==='despesa').reduce((s,f)=>s+f.valor,0);
+  const prefix = tipo === 'rep' ? 'r' : 'p';
+  return `<div class="p-6">
+    <div class="flex items-center justify-between mb-6">
+      <h2 class="text-2xl font-black text-gray-900">Financeiro</h2>
+      <button onclick="openNovoLancamento('${tipo}')" class="px-4 py-2 bg-blue-600 text-white rounded-xl text-sm font-bold hover:bg-blue-700">+ Lançamento</button>
+    </div>
+    <div class="grid md:grid-cols-3 gap-4 mb-6">
+      <div class="bg-green-50 rounded-2xl p-5 border border-green-100">
+        <div class="text-xs font-bold text-green-500 mb-1">RECEITAS</div>
+        <div class="text-3xl font-black text-green-700">${fmtMoney(receitas)}</div>
+      </div>
+      <div class="bg-red-50 rounded-2xl p-5 border border-red-100">
+        <div class="text-xs font-bold text-red-500 mb-1">DESPESAS</div>
+        <div class="text-3xl font-black text-red-700">${fmtMoney(despesas)}</div>
+      </div>
+      <div class="bg-blue-50 rounded-2xl p-5 border border-blue-100">
+        <div class="text-xs font-bold text-blue-500 mb-1">RESULTADO</div>
+        <div class="text-3xl font-black ${receitas-despesas>=0?'text-blue-700':'text-red-700'}">${fmtMoney(receitas-despesas)}</div>
+      </div>
+    </div>
+    <div class="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
+      <table class="w-full text-sm">
+        <thead class="bg-gray-50 border-b border-gray-100">
+          <tr>
+            <th class="text-left px-5 py-3 font-bold text-gray-600">Tipo</th>
+            <th class="text-left px-5 py-3 font-bold text-gray-600">Descrição</th>
+            <th class="text-left px-5 py-3 font-bold text-gray-600">Valor</th>
+            <th class="text-left px-5 py-3 font-bold text-gray-600">Data</th>
+            <th class="text-left px-5 py-3 font-bold text-gray-600">Status</th>
+            <th class="text-left px-5 py-3 font-bold text-gray-600">Ações</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-50">
+          ${d.financeiro.sort((a,b)=>b.data.localeCompare(a.data)).map(f => `
+            <tr class="hover:bg-gray-50">
+              <td class="px-5 py-3"><span class="badge ${f.tipo==='receita'?'bg-green-100 text-green-700':'bg-red-100 text-red-700'}">${f.tipo==='receita'?'↑ Receita':'↓ Despesa'}</span></td>
+              <td class="px-5 py-3 text-gray-700">${f.descricao}</td>
+              <td class="px-5 py-3 font-bold ${f.tipo==='receita'?'text-green-700':'text-red-700'}">${fmtMoney(f.valor)}</td>
+              <td class="px-5 py-3 text-gray-500">${fmtDate(f.data)}</td>
+              <td class="px-5 py-3"><span class="badge ${badgeStatus(f.status)}">${labelStatus(f.status)}</span></td>
+              <td class="px-5 py-3"><button onclick="excluirLancamento(${f.id},'${tipo}')" class="text-xs text-red-500 hover:underline">Excluir</button></td>
+            </tr>
+          `).join('') || '<tr><td colspan="6" class="px-5 py-5 text-center text-gray-400">Nenhum lançamento.</td></tr>'}
+        </tbody>
+      </table>
+    </div>
+  </div>`;
+}
+
+// ============================================================
+// RELATÓRIOS (compartilhado)
+// ============================================================
+function renderRelatorios(d, tipo) {
+  const receitas = d.financeiro.filter(f=>f.tipo==='receita').reduce((s,f)=>s+f.valor,0);
+  const despesas = d.financeiro.filter(f=>f.tipo==='despesa').reduce((s,f)=>s+f.valor,0);
+  return `<div class="p-6">
+    <h2 class="text-2xl font-black text-gray-900 mb-6">Relatórios</h2>
+    <div class="grid md:grid-cols-2 gap-6">
+      <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-6">
+        <h3 class="font-black text-gray-900 mb-4">Resumo Financeiro</h3>
+        <div class="space-y-3">
+          <div class="flex justify-between items-center py-2 border-b border-gray-50">
+            <span class="text-sm text-gray-600">Total de receitas</span>
+            <span class="font-bold text-green-600">${fmtMoney(receitas)}</span>
+          </div>
+          <div class="flex justify-between items-center py-2 border-b border-gray-50">
+            <span class="text-sm text-gray-600">Total de despesas</span>
+            <span class="font-bold text-red-500">${fmtMoney(despesas)}</span>
+          </div>
+          <div class="flex justify-between items-center py-2">
+            <span class="text-sm font-bold text-gray-900">Resultado líquido</span>
+            <span class="font-black text-xl ${receitas-despesas>=0?'text-blue-600':'text-red-600'}">${fmtMoney(receitas-despesas)}</span>
+          </div>
+        </div>
+      </div>
+      <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-6">
+        <h3 class="font-black text-gray-900 mb-4">${tipo==='rep'?'Clientes por Etapa':'OS por Status'}</h3>
+        <div class="space-y-2">
+          ${tipo==='rep' ?
+            ['prospecto','contato','proposta','negociacao','ganho','perdido'].map(e => {
+              const count = d.clientes.filter(c=>c.etapa===e).length;
+              return `<div class="flex items-center justify-between py-1.5">
+                <span class="text-sm text-gray-600">${labelStatus(e)}</span>
+                <div class="flex items-center space-x-2">
+                  <div class="w-24 bg-gray-100 rounded-full h-2"><div class="h-2 rounded-full bg-blue-500" style="width:${count?100:0}%"></div></div>
+                  <span class="font-bold text-sm w-4">${count}</span>
+                </div>
+              </div>`;
+            }).join('') :
+            ['aberta','em_andamento','concluida','faturada'].map(s => {
+              const count = d.ordens.filter(o=>o.status===s).length;
+              return `<div class="flex items-center justify-between py-1.5">
+                <span class="text-sm text-gray-600">${labelStatus(s)}</span>
+                <div class="flex items-center space-x-2">
+                  <div class="w-24 bg-gray-100 rounded-full h-2"><div class="h-2 rounded-full bg-blue-500" style="width:${count*25}%"></div></div>
+                  <span class="font-bold text-sm w-4">${count}</span>
+                </div>
+              </div>`;
+            }).join('')
+          }
+        </div>
+      </div>
+    </div>
+    <div class="mt-6 bg-blue-50 rounded-2xl border border-blue-100 p-6 text-center">
+      <div class="text-4xl mb-3">📊</div>
+      <h3 class="font-bold text-gray-900 mb-2">Exportação de relatórios</h3>
+      <p class="text-sm text-gray-600 mb-4">Exporte seus dados para análise em outros sistemas</p>
+      <button onclick="exportCSV('${tipo}')" class="px-5 py-2.5 bg-blue-600 text-white rounded-xl text-sm font-bold hover:bg-blue-700 transition-colors">📥 Exportar CSV</button>
+    </div>
+  </div>`;
+}
+
+// ============================================================
+// CONFIG (compartilhado)
+// ============================================================
+function renderConfig(d, tipo) {
+  const isRep = tipo === 'rep';
+  return `<div class="p-6 max-w-2xl">
+    <h2 class="text-2xl font-black text-gray-900 mb-6">Configurações</h2>
+    <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-6 space-y-4">
+      <div>
+        <label class="block text-sm font-semibold text-gray-700 mb-1.5">Nome da empresa</label>
+        <input id="cfg-nome" type="text" value="${d.config.nomeEmpresa||''}" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm">
+      </div>
+      ${isRep ? `
+        <div>
+          <label class="block text-sm font-semibold text-gray-700 mb-1.5">Meta mensal (R$)</label>
+          <input id="cfg-meta" type="number" value="${d.config.meta||0}" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm">
+        </div>
+        <div>
+          <label class="block text-sm font-semibold text-gray-700 mb-1.5">Comissão padrão (%)</label>
+          <input id="cfg-comissao" type="number" value="${d.config.comissaoPadrao||5}" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm">
+        </div>
+      ` : `
+        <div>
+          <label class="block text-sm font-semibold text-gray-700 mb-1.5">Especialidade</label>
+          <input id="cfg-espec" type="text" value="${d.config.especialidade||''}" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm">
+        </div>
+        <div>
+          <label class="block text-sm font-semibold text-gray-700 mb-1.5">Valor hora (R$)</label>
+          <input id="cfg-hora" type="number" value="${d.config.valorHora||0}" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm">
+        </div>
+      `}
+      <button onclick="salvarConfig('${tipo}')" class="w-full py-3 bg-blue-600 text-white rounded-xl font-bold hover:bg-blue-700 transition-colors">Salvar configurações</button>
+    </div>
+    <div class="mt-6 bg-white rounded-2xl border border-gray-100 shadow-sm p-6">
+      <h3 class="font-black text-gray-900 mb-4">Informações do plano</h3>
+      <div class="space-y-2 text-sm">
+        <div class="flex justify-between"><span class="text-gray-600">Plano atual</span><span class="font-bold capitalize text-gray-900">${currentEmpresa?.plano||'—'}</span></div>
+        <div class="flex justify-between"><span class="text-gray-600">Status</span><span class="badge ${badgeStatus(currentEmpresa?.status)}">${labelStatus(currentEmpresa?.status||'')}</span></div>
+        <div class="flex justify-between"><span class="text-gray-600">Usuário</span><span class="font-bold text-gray-900">${currentUser?.nome||'—'}</span></div>
+      </div>
+      <a href="index.html#planos" class="block mt-4 text-center text-sm text-blue-600 font-bold hover:underline">Fazer upgrade de plano →</a>
+    </div>
+  </div>`;
+}
+
+// ============================================================
+// ACTIONS / CRUD
+// ============================================================
+function openNovoCliente(tipo) {
+  const d = currentEmpresaData;
+  const isRep = tipo === 'rep';
+  document.getElementById('modalGenTitle').textContent = 'Novo Cliente';
+  document.getElementById('modalGenBody').innerHTML = `
+    <div class="space-y-3">
+      <div><label class="block text-sm font-semibold text-gray-700 mb-1">Nome</label>
+        <input id="g-nome" type="text" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm" placeholder="Nome completo"></div>
+      ${isRep ? `<div><label class="block text-sm font-semibold text-gray-700 mb-1">Empresa</label>
+        <input id="g-empresa" type="text" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm" placeholder="Empresa do cliente"></div>` : ''}
+      <div><label class="block text-sm font-semibold text-gray-700 mb-1">Telefone</label>
+        <input id="g-telefone" type="text" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm" placeholder="(00) 9 0000-0000"></div>
+      <div><label class="block text-sm font-semibold text-gray-700 mb-1">E-mail</label>
+        <input id="g-email" type="email" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm" placeholder="email@email.com"></div>
+      ${isRep ? `
+        <div><label class="block text-sm font-semibold text-gray-700 mb-1">Cidade</label>
+          <input id="g-cidade" type="text" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm" placeholder="Cidade"></div>
+        <div><label class="block text-sm font-semibold text-gray-700 mb-1">Etapa no funil</label>
+          <select id="g-etapa" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm">
+            <option value="prospecto">Prospecto</option><option value="contato">Em Contato</option>
+            <option value="proposta">Proposta Enviada</option><option value="negociacao">Em Negociação</option>
+          </select></div>
+        <div><label class="block text-sm font-semibold text-gray-700 mb-1">Valor Estimado (R$)</label>
+          <input id="g-valor" type="number" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm" placeholder="0"></div>
+      ` : `
+        <div><label class="block text-sm font-semibold text-gray-700 mb-1">Endereço</label>
+          <input id="g-end" type="text" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm" placeholder="Rua, número — cidade"></div>
+      `}
+      <div><label class="block text-sm font-semibold text-gray-700 mb-1">Observações</label>
+        <textarea id="g-notas" rows="2" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm resize-none" placeholder="Notas sobre o cliente"></textarea></div>
+    </div>`;
+  document.getElementById('modalGenSave').onclick = () => {
+    const nome = document.getElementById('g-nome').value.trim();
+    if (!nome) { alert('Informe o nome.'); return; }
+    const newId = Math.max(0, ...d.clientes.map(c=>c.id)) + 1;
+    const obj = { id: newId, nome, telefone: document.getElementById('g-telefone').value, email: document.getElementById('g-email').value, notas: document.getElementById('g-notas').value };
+    if (isRep) {
+      obj.empresa = document.getElementById('g-empresa').value;
+      obj.cidade = document.getElementById('g-cidade').value;
+      obj.etapa = document.getElementById('g-etapa').value;
+      obj.valorEstimado = parseFloat(document.getElementById('g-valor').value)||0;
+      obj.origem = 'Manual';
+    } else {
+      obj.endereco = document.getElementById('g-end').value;
+    }
+    d.clientes.push(obj);
+    saveEmpresaData();
+    closeModal('modalGenerico');
+    showAppTab(isRep ? 'rclientes' : 'pclientes');
+  };
+  openModal('modalGenerico');
+}
+
+function excluirCliente(tipo, id) {
+  if (!confirm('Excluir este cliente?')) return;
+  currentEmpresaData.clientes = currentEmpresaData.clientes.filter(c=>c.id!==id);
+  saveEmpresaData();
+  showAppTab(tipo === 'rep' ? 'rclientes' : 'pclientes');
+}
+
+function openNovoFunil() {
+  const d = currentEmpresaData;
+  document.getElementById('modalGenTitle').textContent = 'Nova Oportunidade';
+  document.getElementById('modalGenBody').innerHTML = `
+    <div class="space-y-3">
+      <div><label class="block text-sm font-semibold text-gray-700 mb-1">Título</label>
+        <input id="g-titulo" type="text" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm" placeholder="Ex: Proposta Supermercado X"></div>
+      <div><label class="block text-sm font-semibold text-gray-700 mb-1">Cliente</label>
+        <select id="g-cliente" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm">
+          ${d.clientes.map(c=>`<option value="${c.id}">${c.nome}</option>`).join('')}
+        </select></div>
+      <div><label class="block text-sm font-semibold text-gray-700 mb-1">Valor (R$)</label>
+        <input id="g-valor" type="number" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm" placeholder="0"></div>
+      <div><label class="block text-sm font-semibold text-gray-700 mb-1">Etapa</label>
+        <select id="g-etapa" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm">
+          <option value="prospecto">Prospecto</option><option value="contato">Em Contato</option>
+          <option value="proposta">Proposta Enviada</option><option value="negociacao">Em Negociação</option>
+        </select></div>
+      <div><label class="block text-sm font-semibold text-gray-700 mb-1">Probabilidade (%)</label>
+        <input id="g-prob" type="number" min="0" max="100" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm" placeholder="50"></div>
+    </div>`;
+  document.getElementById('modalGenSave').onclick = () => {
+    const titulo = document.getElementById('g-titulo').value.trim();
+    if (!titulo) { alert('Informe o título.'); return; }
+    const newId = Math.max(0, ...d.funil.map(f=>f.id)) + 1;
+    d.funil.push({ id: newId, titulo, clienteId: parseInt(document.getElementById('g-cliente').value), valor: parseFloat(document.getElementById('g-valor').value)||0, etapa: document.getElementById('g-etapa').value, probabilidade: parseInt(document.getElementById('g-prob').value)||50, data: new Date().toISOString().slice(0,10) });
+    saveEmpresaData();
+    closeModal('modalGenerico');
+    showAppTab('rfunil');
+  };
+  openModal('modalGenerico');
+}
+
+function avancarFunil(id) {
+  const etapas = ['prospecto','contato','proposta','negociacao','ganho'];
+  const f = currentEmpresaData.funil.find(f=>f.id===id);
+  if (!f) return;
+  const idx = etapas.indexOf(f.etapa);
+  if (idx < etapas.length - 1) { f.etapa = etapas[idx+1]; f.probabilidade = Math.min(100, f.probabilidade + 20); }
+  saveEmpresaData(); showAppTab('rfunil');
+}
+
+function excluirFunil(id) {
+  if (!confirm('Excluir oportunidade?')) return;
+  currentEmpresaData.funil = currentEmpresaData.funil.filter(f=>f.id!==id);
+  saveEmpresaData(); showAppTab('rfunil');
+}
+
+function openNovoPedido() {
+  const d = currentEmpresaData;
+  document.getElementById('modalGenTitle').textContent = 'Novo Pedido';
+  document.getElementById('modalGenBody').innerHTML = `
+    <div class="space-y-3">
+      <div><label class="block text-sm font-semibold text-gray-700 mb-1">Cliente</label>
+        <select id="g-cliente" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm">
+          ${d.clientes.map(c=>`<option value="${c.id}">${c.nome}</option>`).join('')}
+        </select></div>
+      <div><label class="block text-sm font-semibold text-gray-700 mb-1">Produto</label>
+        <select id="g-produto" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm">
+          ${d.catalogo.filter(p=>p.ativo).map(p=>`<option value="${p.id}" data-preco="${p.preco}" data-com="${p.comissaoPct}">${p.nome} — ${fmtMoney(p.preco)}</option>`).join('')}
+        </select></div>
+      <div><label class="block text-sm font-semibold text-gray-700 mb-1">Quantidade</label>
+        <input id="g-qtd" type="number" min="1" value="1" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm"></div>
+      <div><label class="block text-sm font-semibold text-gray-700 mb-1">Status</label>
+        <select id="g-status" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm">
+          <option value="pendente">Pendente</option><option value="entregue">Entregue</option><option value="cancelado">Cancelado</option>
+        </select></div>
+    </div>`;
+  document.getElementById('modalGenSave').onclick = () => {
+    const clienteId = parseInt(document.getElementById('g-cliente').value);
+    const prodSel = document.getElementById('g-produto');
+    const opt = prodSel.options[prodSel.selectedIndex];
+    const qtd = parseInt(document.getElementById('g-qtd').value)||1;
+    const preco = parseFloat(opt.dataset.preco)||0;
+    const comPct = parseFloat(opt.dataset.com)||0;
+    const total = preco * qtd;
+    const comissao = total * comPct / 100;
+    const newId = Math.max(0, ...d.pedidos.map(p=>p.id)) + 1;
+    d.pedidos.push({ id: newId, clienteId, produtos:[{nome:opt.text.split(' — ')[0], qtd, preco, comissao:comPct}], valorTotal: total, comissaoTotal: comissao, status: document.getElementById('g-status').value, data: new Date().toISOString().slice(0,10) });
+    saveEmpresaData();
+    closeModal('modalGenerico');
+    showAppTab('rpedidos');
+  };
+  openModal('modalGenerico');
+}
+
+function openNovoProduto() {
+  const d = currentEmpresaData;
+  document.getElementById('modalGenTitle').textContent = 'Novo Produto';
+  document.getElementById('modalGenBody').innerHTML = `
+    <div class="space-y-3">
+      <div><label class="block text-sm font-semibold text-gray-700 mb-1">Nome do produto</label>
+        <input id="g-nome" type="text" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm" placeholder="Nome do produto"></div>
+      <div><label class="block text-sm font-semibold text-gray-700 mb-1">Categoria</label>
+        <input id="g-cat" type="text" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm" placeholder="Ex: Premium, Básica..."></div>
+      <div><label class="block text-sm font-semibold text-gray-700 mb-1">Preço (R$)</label>
+        <input id="g-preco" type="number" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm" placeholder="0,00"></div>
+      <div><label class="block text-sm font-semibold text-gray-700 mb-1">Comissão (%)</label>
+        <input id="g-com" type="number" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm" placeholder="5"></div>
+      <div><label class="block text-sm font-semibold text-gray-700 mb-1">Descrição</label>
+        <textarea id="g-desc" rows="2" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm resize-none" placeholder="Descrição do produto"></textarea></div>
+    </div>`;
+  document.getElementById('modalGenSave').onclick = () => {
+    const nome = document.getElementById('g-nome').value.trim();
+    if (!nome) { alert('Informe o nome.'); return; }
+    const newId = Math.max(0,...d.catalogo.map(p=>p.id))+1;
+    d.catalogo.push({ id: newId, nome, categoria: document.getElementById('g-cat').value, preco: parseFloat(document.getElementById('g-preco').value)||0, comissaoPct: parseFloat(document.getElementById('g-com').value)||0, descricao: document.getElementById('g-desc').value, ativo: true });
+    saveEmpresaData(); closeModal('modalGenerico'); showAppTab('rcatalogo');
+  };
+  openModal('modalGenerico');
+}
+
+function excluirProduto(id) {
+  if (!confirm('Excluir produto?')) return;
+  currentEmpresaData.catalogo = currentEmpresaData.catalogo.filter(p=>p.id!==id);
+  saveEmpresaData(); showAppTab('rcatalogo');
+}
+
+function openNovaOS() {
+  const d = currentEmpresaData;
+  document.getElementById('modalGenTitle').textContent = 'Nova Ordem de Serviço';
+  document.getElementById('modalGenBody').innerHTML = `
+    <div class="space-y-3">
+      <div><label class="block text-sm font-semibold text-gray-700 mb-1">Cliente</label>
+        <select id="g-cliente" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm">
+          ${d.clientes.map(c=>`<option value="${c.id}">${c.nome}</option>`).join('')}
+        </select></div>
+      <div><label class="block text-sm font-semibold text-gray-700 mb-1">Descrição do serviço</label>
+        <input id="g-desc" type="text" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm" placeholder="Descreva o serviço"></div>
+      <div><label class="block text-sm font-semibold text-gray-700 mb-1">Tipo de serviço</label>
+        <input id="g-tipo" type="text" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm" placeholder="Ex: Elétrica, Hidráulica..."></div>
+      <div><label class="block text-sm font-semibold text-gray-700 mb-1">Valor (R$)</label>
+        <input id="g-valor" type="number" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm" placeholder="0,00"></div>
+      <div><label class="block text-sm font-semibold text-gray-700 mb-1">Data prevista</label>
+        <input id="g-data" type="date" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm" value="${new Date().toISOString().slice(0,10)}"></div>
+      <div><label class="block text-sm font-semibold text-gray-700 mb-1">Técnico responsável</label>
+        <input id="g-tec" type="text" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm" placeholder="Nome do técnico"></div>
+    </div>`;
+  document.getElementById('modalGenSave').onclick = () => {
+    const desc = document.getElementById('g-desc').value.trim();
+    if (!desc) { alert('Informe a descrição.'); return; }
+    const newId = Math.max(0,...d.ordens.map(o=>o.id))+1;
+    d.ordens.push({ id: newId, clienteId: parseInt(document.getElementById('g-cliente').value), descricao: desc, tipo: document.getElementById('g-tipo').value, valor: parseFloat(document.getElementById('g-valor').value)||0, status: 'aberta', dataAbertura: new Date().toISOString().slice(0,10), dataPrevisao: document.getElementById('g-data').value, tecnico: document.getElementById('g-tec').value, observacoes: '' });
+    saveEmpresaData(); closeModal('modalGenerico'); showAppTab('pordens');
+  };
+  openModal('modalGenerico');
+}
+
+function mudarStatusOS(id, status) {
+  const os = currentEmpresaData.ordens.find(o=>o.id===id);
+  if (os) { os.status = status; saveEmpresaData(); }
+}
+
+function excluirOS(id) {
+  if (!confirm('Excluir OS?')) return;
+  currentEmpresaData.ordens = currentEmpresaData.ordens.filter(o=>o.id!==id);
+  saveEmpresaData(); showAppTab('pordens');
+}
+
+function openNovoAgend() {
+  const d = currentEmpresaData;
+  document.getElementById('modalGenTitle').textContent = 'Novo Agendamento';
+  document.getElementById('modalGenBody').innerHTML = `
+    <div class="space-y-3">
+      <div><label class="block text-sm font-semibold text-gray-700 mb-1">Cliente</label>
+        <select id="g-cliente" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm">
+          ${d.clientes.map(c=>`<option value="${c.id}">${c.nome}</option>`).join('')}
+        </select></div>
+      <div><label class="block text-sm font-semibold text-gray-700 mb-1">Data</label>
+        <input id="g-data" type="date" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm" value="${new Date().toISOString().slice(0,10)}"></div>
+      <div><label class="block text-sm font-semibold text-gray-700 mb-1">Hora</label>
+        <input id="g-hora" type="time" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm" value="09:00"></div>
+      <div><label class="block text-sm font-semibold text-gray-700 mb-1">Tipo</label>
+        <select id="g-tipo" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm">
+          <option>OS</option><option>Visita</option><option>Orçamento</option><option>Reunião</option>
+        </select></div>
+      <div><label class="block text-sm font-semibold text-gray-700 mb-1">Descrição</label>
+        <input id="g-desc" type="text" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm" placeholder="Descrição do agendamento"></div>
+    </div>`;
+  document.getElementById('modalGenSave').onclick = () => {
+    const desc = document.getElementById('g-desc').value.trim();
+    if (!desc) { alert('Informe a descrição.'); return; }
+    const newId = Math.max(0,...d.agenda.map(a=>a.id))+1;
+    d.agenda.push({ id: newId, clienteId: parseInt(document.getElementById('g-cliente').value), data: document.getElementById('g-data').value, hora: document.getElementById('g-hora').value, tipo: document.getElementById('g-tipo').value, descricao: desc, status: 'pendente' });
+    saveEmpresaData(); closeModal('modalGenerico'); showAppTab('pagenda');
+  };
+  openModal('modalGenerico');
+}
+
+function excluirAgend(id) {
+  if (!confirm('Excluir agendamento?')) return;
+  currentEmpresaData.agenda = currentEmpresaData.agenda.filter(a=>a.id!==id);
+  saveEmpresaData(); showAppTab('pagenda');
+}
+
+function openNovoMaterial() {
+  const d = currentEmpresaData;
+  document.getElementById('modalGenTitle').textContent = 'Novo Material';
+  document.getElementById('modalGenBody').innerHTML = `
+    <div class="space-y-3">
+      <div><label class="block text-sm font-semibold text-gray-700 mb-1">Nome do material</label>
+        <input id="g-nome" type="text" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm" placeholder="Ex: Disjuntor 20A"></div>
+      <div class="grid grid-cols-2 gap-3">
+        <div><label class="block text-sm font-semibold text-gray-700 mb-1">Quantidade</label>
+          <input id="g-qtd" type="number" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm" placeholder="0"></div>
+        <div><label class="block text-sm font-semibold text-gray-700 mb-1">Unidade</label>
+          <select id="g-und" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm">
+            <option>un</option><option>m</option><option>kg</option><option>l</option><option>cx</option>
+          </select></div>
+      </div>
+      <div><label class="block text-sm font-semibold text-gray-700 mb-1">Preço unitário (R$)</label>
+        <input id="g-preco" type="number" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm" placeholder="0,00"></div>
+      <div><label class="block text-sm font-semibold text-gray-700 mb-1">Estoque mínimo</label>
+        <input id="g-min" type="number" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm" placeholder="0"></div>
+    </div>`;
+  document.getElementById('modalGenSave').onclick = () => {
+    const nome = document.getElementById('g-nome').value.trim();
+    if (!nome) { alert('Informe o nome.'); return; }
+    const newId = Math.max(0,...d.estoque.map(e=>e.id))+1;
+    d.estoque.push({ id: newId, nome, quantidade: parseInt(document.getElementById('g-qtd').value)||0, unidade: document.getElementById('g-und').value, precoUnitario: parseFloat(document.getElementById('g-preco').value)||0, minimo: parseInt(document.getElementById('g-min').value)||0 });
+    saveEmpresaData(); closeModal('modalGenerico'); showAppTab('pestoque');
+  };
+  openModal('modalGenerico');
+}
+
+function openNovoLancamento(tipo) {
+  const d = currentEmpresaData;
+  document.getElementById('modalGenTitle').textContent = 'Novo Lançamento';
+  document.getElementById('modalGenBody').innerHTML = `
+    <div class="space-y-3">
+      <div><label class="block text-sm font-semibold text-gray-700 mb-1">Tipo</label>
+        <select id="g-tipo" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm">
+          <option value="receita">Receita (entrada)</option><option value="despesa">Despesa (saída)</option>
+        </select></div>
+      <div><label class="block text-sm font-semibold text-gray-700 mb-1">Descrição</label>
+        <input id="g-desc" type="text" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm" placeholder="Descrição do lançamento"></div>
+      <div><label class="block text-sm font-semibold text-gray-700 mb-1">Valor (R$)</label>
+        <input id="g-valor" type="number" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm" placeholder="0,00"></div>
+      <div><label class="block text-sm font-semibold text-gray-700 mb-1">Data</label>
+        <input id="g-data" type="date" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm" value="${new Date().toISOString().slice(0,10)}"></div>
+      <div><label class="block text-sm font-semibold text-gray-700 mb-1">Status</label>
+        <select id="g-status" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm">
+          <option value="pendente">Pendente</option><option value="recebido">Recebido</option><option value="pago">Pago</option>
+        </select></div>
+    </div>`;
+  document.getElementById('modalGenSave').onclick = () => {
+    const desc = document.getElementById('g-desc').value.trim();
+    if (!desc) { alert('Informe a descrição.'); return; }
+    const newId = Math.max(0,...d.financeiro.map(f=>f.id))+1;
+    d.financeiro.push({ id: newId, tipo: document.getElementById('g-tipo').value, descricao: desc, valor: parseFloat(document.getElementById('g-valor').value)||0, data: document.getElementById('g-data').value, status: document.getElementById('g-status').value });
+    saveEmpresaData(); closeModal('modalGenerico');
+    showAppTab(tipo==='rep' ? 'rfinanceiro' : 'pfinanceiro');
+  };
+  openModal('modalGenerico');
+}
+
+function excluirLancamento(id, tipo) {
+  if (!confirm('Excluir lançamento?')) return;
+  currentEmpresaData.financeiro = currentEmpresaData.financeiro.filter(f=>f.id!==id);
+  saveEmpresaData();
+  showAppTab(tipo==='rep' ? 'rfinanceiro' : 'pfinanceiro');
+}
+
+function salvarConfig(tipo) {
+  const d = currentEmpresaData;
+  d.config.nomeEmpresa = document.getElementById('cfg-nome').value;
+  if (tipo === 'rep') {
+    d.config.meta = parseFloat(document.getElementById('cfg-meta').value)||0;
+    d.config.comissaoPadrao = parseFloat(document.getElementById('cfg-comissao').value)||5;
+  } else {
+    d.config.especialidade = document.getElementById('cfg-espec').value;
+    d.config.valorHora = parseFloat(document.getElementById('cfg-hora').value)||0;
+  }
+  saveEmpresaData();
+  document.getElementById('topbarEmpresa').textContent = d.config.nomeEmpresa;
+  alert('Configurações salvas!');
+}
+
+function exportCSV(tipo) {
+  const d = currentEmpresaData;
+  let csv = '';
+  if (tipo === 'rep') {
+    csv = 'Tipo,Descrição,Valor,Data,Status\n' + d.financeiro.map(f=>`${f.tipo},${f.descricao},${f.valor},${f.data},${f.status}`).join('\n');
+  } else {
+    csv = 'OS,Cliente,Valor,Status,Data\n' + d.ordens.map(o=>{const cl=d.clientes.find(c=>c.id===o.clienteId); return `${o.id},${cl?.nome||''},${o.valor},${o.status},${o.dataAbertura}`;}).join('\n');
+  }
+  const blob = new Blob([csv], {type:'text/csv'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `relatorio-${new Date().toISOString().slice(0,10)}.csv`;
+  a.click();
+}
+
+// Fechar modal clicando fora
+['modalNovaEmpresa','modalNovoUser','modalGenerico'].forEach(id => {
+  document.getElementById(id).addEventListener('click', function(e) {
+    if (e.target === this) closeModal(id);
+  });
+});
+
+// PWA Service Worker
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('/sw.js').catch(() => {});
+}
+</script>
+</body>
+</html>
