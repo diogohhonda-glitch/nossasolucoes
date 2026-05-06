@@ -2,7 +2,7 @@
   "redirects": [
     {
       "source": "/",
-      "has": [{ "type": "host", "value": "app.nossasolucoes.com.br" }],
+      "has": [{ "type": "host", "value": "crm.nossasolucoes.com.br" }],
       "destination": "/app.html",
       "permanent": false
     }
