@@ -631,6 +631,15 @@ function fmtDate(d) {
   return d;
 }
 
+function googleCalLink(titulo, data, hora, duracaoMin, descricao) {
+  try {
+    const dt = new Date(data + 'T' + hora + ':00');
+    const end = new Date(dt.getTime() + (duracaoMin || 60) * 60000);
+    const fmt = d => d.toISOString().replace(/[-:.]/g,'').slice(0,15);
+    return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(titulo)}&dates=${fmt(dt)}/${fmt(end)}&details=${encodeURIComponent(descricao||'')}`;
+  } catch(e) { return '#'; }
+}
+
 function badgeStatus(s) {
   const map = {
     ativo: 'bg-green-100 text-green-700', inativo: 'bg-gray-100 text-gray-600',
@@ -1394,6 +1403,7 @@ function renderPrestAgenda(d) {
           </div>
           <div class="flex items-center space-x-2">
             <span class="badge ${badgeStatus(a.status)}">${labelStatus(a.status)}</span>
+            <a href="${googleCalLink(a.descricao, a.data, a.hora, 60, cl?.nome||'')}" target="_blank" class="text-xs text-blue-500 hover:text-blue-700 font-bold" title="Adicionar ao Google Agenda">📅</a>
             <button onclick="excluirAgend(${a.id})" class="text-red-400 hover:text-red-600 text-lg">×</button>
           </div>
         </div>`;
@@ -1465,6 +1475,8 @@ function renderSalaoDash(d) {
   const hoje = new Date().toISOString().slice(0,10);
   const agendHoje = d.agenda.filter(a => a.data === hoje);
   const receitaMes = d.financeiro.filter(f => f.tipo === 'receita' && f.status === 'recebido').reduce((s,f) => s+f.valor, 0);
+  const despesasMes = d.financeiro.filter(f => f.tipo === 'despesa' && f.status === 'pago').reduce((s,f) => s+f.valor, 0);
+  const lucroMes = receitaMes - despesasMes;
   const totalClientes = d.clientes.length;
   const agendMes = d.agenda.length;
   const ticketMedio = agendMes ? (d.agenda.reduce((s,a) => s+a.valor, 0) / agendMes).toFixed(0) : 0;
@@ -1474,7 +1486,7 @@ function renderSalaoDash(d) {
         <p class="text-sm text-gray-500">Bem-vinda, ${currentUser.nome.split(' ')[0]}! ✂️</p></div>
       <div class="text-sm text-gray-400">${new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'})}</div>
     </div>
-    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
       <div class="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm">
         <div class="text-xs font-bold text-pink-500 mb-1">AGENDAMENTOS HOJE</div>
         <div class="text-3xl font-black text-pink-700">${agendHoje.length}</div>
@@ -1494,6 +1506,20 @@ function renderSalaoDash(d) {
         <div class="text-xs font-bold text-purple-500 mb-1">TICKET MÉDIO</div>
         <div class="text-2xl font-black text-purple-700">${fmtMoney(ticketMedio)}</div>
         <div class="text-xs text-gray-400 mt-1">por atendimento</div>
+      </div>
+    </div>
+    <div class="grid grid-cols-3 gap-4 mb-6">
+      <div class="bg-green-50 rounded-2xl p-4 border border-green-100 flex items-center gap-3">
+        <div class="w-10 h-10 bg-green-100 rounded-xl flex items-center justify-center text-lg">💰</div>
+        <div><div class="text-xs font-bold text-green-600">RECEITA TOTAL</div><div class="text-xl font-black text-green-700">${fmtMoney(receitaMes)}</div></div>
+      </div>
+      <div class="bg-red-50 rounded-2xl p-4 border border-red-100 flex items-center gap-3">
+        <div class="w-10 h-10 bg-red-100 rounded-xl flex items-center justify-center text-lg">💸</div>
+        <div><div class="text-xs font-bold text-red-600">DESPESAS</div><div class="text-xl font-black text-red-700">${fmtMoney(despesasMes)}</div></div>
+      </div>
+      <div class="${lucroMes >= 0 ? 'bg-emerald-50 border-emerald-100' : 'bg-orange-50 border-orange-100'} rounded-2xl p-4 border flex items-center gap-3">
+        <div class="w-10 h-10 ${lucroMes >= 0 ? 'bg-emerald-100' : 'bg-orange-100'} rounded-xl flex items-center justify-center text-lg">${lucroMes >= 0 ? '📈' : '📉'}</div>
+        <div><div class="text-xs font-bold ${lucroMes >= 0 ? 'text-emerald-600' : 'text-orange-600'}">LUCRO LÍQUIDO</div><div class="text-xl font-black ${lucroMes >= 0 ? 'text-emerald-700' : 'text-orange-700'}">${fmtMoney(lucroMes)}</div></div>
       </div>
     </div>
     <div class="grid md:grid-cols-2 gap-6">
@@ -1576,6 +1602,7 @@ function renderSalaoAgenda(d) {
             <select onchange="mudarStatusAgendSalao(${a.id}, this.value)" class="text-xs border border-gray-200 rounded-xl px-2 py-1.5 font-semibold">
               ${['pendente','confirmado','concluido','cancelado'].map(s=>`<option value="${s}" ${a.status===s?'selected':''}>${labelStatus(s)||s}</option>`).join('')}
             </select>
+            <a href="${googleCalLink((sv?.nome||'Serviço')+' — '+(cl?.nome||''), a.data, a.hora, sv?.duracao||60, 'Profissional: '+a.profissional)}" target="_blank" class="text-xs text-blue-500 hover:text-blue-700 font-bold" title="Google Agenda">📅</a>
             <button onclick="excluirAgendSalao(${a.id})" class="text-red-400 hover:text-red-600 text-xl leading-none">×</button>
           </div>
         </div>`;
@@ -1798,6 +1825,8 @@ function renderBarbDash(d) {
   const agendHoje = d.agenda.filter(a => a.data === hoje);
   const naFila = (d.fila||[]).filter(f => f.status === 'aguardando').length;
   const receitaMes = d.financeiro.filter(f => f.tipo === 'receita' && f.status === 'recebido').reduce((s,f) => s+f.valor, 0);
+  const despesasMes = d.financeiro.filter(f => f.tipo === 'despesa' && f.status === 'pago').reduce((s,f) => s+f.valor, 0);
+  const lucroMes = receitaMes - despesasMes;
   const ticketMedio = d.agenda.length ? (d.agenda.reduce((s,a)=>s+a.valor,0)/d.agenda.length).toFixed(0) : 0;
   return `<div class="p-6">
     <div class="flex items-center justify-between mb-6">
@@ -1805,7 +1834,7 @@ function renderBarbDash(d) {
         <p class="text-sm text-gray-500">Bom dia, ${currentUser.nome.split(' ')[0]}! 💈</p></div>
       <div class="text-sm text-gray-400">${new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'})}</div>
     </div>
-    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
       <div class="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm">
         <div class="text-xs font-bold text-purple-500 mb-1">AGENDA HOJE</div>
         <div class="text-3xl font-black text-purple-700">${agendHoje.length}</div>
@@ -1825,6 +1854,20 @@ function renderBarbDash(d) {
         <div class="text-xs font-bold text-blue-500 mb-1">TICKET MÉDIO</div>
         <div class="text-2xl font-black text-blue-700">${fmtMoney(ticketMedio)}</div>
         <div class="text-xs text-gray-400 mt-1">por atendimento</div>
+      </div>
+    </div>
+    <div class="grid grid-cols-3 gap-4 mb-6">
+      <div class="bg-green-50 rounded-2xl p-4 border border-green-100 flex items-center gap-3">
+        <div class="w-10 h-10 bg-green-100 rounded-xl flex items-center justify-center text-lg">💰</div>
+        <div><div class="text-xs font-bold text-green-600">RECEITA TOTAL</div><div class="text-xl font-black text-green-700">${fmtMoney(receitaMes)}</div></div>
+      </div>
+      <div class="bg-red-50 rounded-2xl p-4 border border-red-100 flex items-center gap-3">
+        <div class="w-10 h-10 bg-red-100 rounded-xl flex items-center justify-center text-lg">💸</div>
+        <div><div class="text-xs font-bold text-red-600">DESPESAS</div><div class="text-xl font-black text-red-700">${fmtMoney(despesasMes)}</div></div>
+      </div>
+      <div class="${lucroMes >= 0 ? 'bg-emerald-50 border-emerald-100' : 'bg-orange-50 border-orange-100'} rounded-2xl p-4 border flex items-center gap-3">
+        <div class="w-10 h-10 ${lucroMes >= 0 ? 'bg-emerald-100' : 'bg-orange-100'} rounded-xl flex items-center justify-center text-lg">${lucroMes >= 0 ? '📈' : '📉'}</div>
+        <div><div class="text-xs font-bold ${lucroMes >= 0 ? 'text-emerald-600' : 'text-orange-600'}">LUCRO LÍQUIDO</div><div class="text-xl font-black ${lucroMes >= 0 ? 'text-emerald-700' : 'text-orange-700'}">${fmtMoney(lucroMes)}</div></div>
       </div>
     </div>
     <div class="grid md:grid-cols-2 gap-6">
@@ -1946,6 +1989,7 @@ function renderBarbAgenda(d) {
             <select onchange="mudarStatusAgendBarb(${a.id}, this.value)" class="text-xs border border-gray-200 rounded-xl px-2 py-1.5 font-semibold">
               ${['pendente','confirmado','concluido','cancelado'].map(s=>`<option value="${s}" ${a.status===s?'selected':''}>${s}</option>`).join('')}
             </select>
+            <a href="${googleCalLink((sv?.nome||'Serviço')+' — '+(cl?.nome||''), a.data, a.hora, sv?.duracao||60, 'Barbeiro: '+a.profissional)}" target="_blank" class="text-xs text-blue-500 hover:text-blue-700 font-bold" title="Google Agenda">📅</a>
             <button onclick="excluirAgendBarb(${a.id})" class="text-red-400 hover:text-red-600 text-xl">×</button>
           </div>
         </div>`;
