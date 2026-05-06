@@ -24,14 +24,24 @@
     .badge { font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 999px; }
     input, select, textarea { outline: none; }
     input:focus, select:focus, textarea:focus { ring: 2px solid #2563eb; }
-    .dark-mode { background-color: #111827 !important; color: #f9fafb !important; }
-    .dark-mode .bg-white { background-color: #1f2937 !important; }
-    .dark-mode .bg-gray-50 { background-color: #111827 !important; }
-    .dark-mode .border-gray-100, .dark-mode .border-gray-200 { border-color: #374151 !important; }
-    .dark-mode .text-gray-900 { color: #f9fafb !important; }
-    .dark-mode .text-gray-700 { color: #d1d5db !important; }
-    .dark-mode .text-gray-600 { color: #9ca3af !important; }
-    .dark-mode .text-gray-500 { color: #6b7280 !important; }
+    .dark-mode { background-color: #0f172a !important; color: #f1f5f9 !important; }
+    .dark-mode .bg-white { background-color: #1e293b !important; }
+    .dark-mode .bg-gray-50 { background-color: #0f172a !important; }
+    .dark-mode .bg-blue-50 { background-color: #1e3a5f !important; }
+    .dark-mode .bg-green-50 { background-color: #14532d !important; }
+    .dark-mode .bg-red-50 { background-color: #450a0a !important; }
+    .dark-mode .border-gray-100, .dark-mode .border-gray-200 { border-color: #334155 !important; }
+    .dark-mode .text-gray-900 { color: #f1f5f9 !important; }
+    .dark-mode .text-gray-700 { color: #cbd5e1 !important; }
+    .dark-mode .text-gray-600 { color: #94a3b8 !important; }
+    .dark-mode .text-gray-500 { color: #64748b !important; }
+    .dark-mode .text-gray-400 { color: #475569 !important; }
+    .dark-mode header { background-color: #1e293b !important; border-color: #334155 !important; }
+    .dark-mode aside { background-color: #1e293b !important; border-color: #334155 !important; }
+    .dark-mode .sidebar-link:hover, .dark-mode .sidebar-link.active { background: rgba(59,130,246,0.15) !important; }
+    .dark-mode input, .dark-mode select, .dark-mode textarea { background-color: #0f172a !important; border-color: #334155 !important; color: #f1f5f9 !important; }
+    .dark-mode table thead { background-color: #0f172a !important; }
+    .dark-mode .divide-y > * { border-color: #334155 !important; }
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: #f1f5f9; }
     ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
@@ -52,30 +62,89 @@
       <h1 class="text-2xl font-black text-gray-900">Minha Gestão</h1>
       <p class="text-gray-500 text-sm mt-1">NossaSoluções — Acesso ao sistema</p>
     </div>
-    <!-- Card -->
-    <div class="bg-white rounded-3xl shadow-2xl p-8 border border-gray-100">
-      <h2 class="text-xl font-black text-gray-900 mb-6">Entrar na plataforma</h2>
+    <!-- Abas Login / Cadastro -->
+    <div class="flex bg-gray-100 rounded-2xl p-1 mb-6">
+      <button id="tabLoginBtn" onclick="switchAuthTab('login')" class="flex-1 py-2.5 rounded-xl text-sm font-bold transition-all bg-white shadow text-gray-900">Entrar</button>
+      <button id="tabCadastroBtn" onclick="switchAuthTab('cadastro')" class="flex-1 py-2.5 rounded-xl text-sm font-bold transition-all text-gray-500">Criar conta</button>
+    </div>
+
+    <!-- Card Login -->
+    <div id="cardLogin" class="bg-white rounded-3xl shadow-2xl p-8 border border-gray-100">
       <div id="loginError" class="hidden mb-4 p-3 bg-red-50 border border-red-200 rounded-xl text-sm text-red-700 font-medium"></div>
       <div class="space-y-4">
         <div>
           <label class="block text-sm font-semibold text-gray-700 mb-1.5">E-mail</label>
-          <input id="loginEmail" type="email" placeholder="seu@email.com" class="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all">
+          <input id="loginEmail" type="email" placeholder="seu@email.com" class="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm transition-all">
         </div>
         <div>
           <label class="block text-sm font-semibold text-gray-700 mb-1.5">Senha</label>
-          <input id="loginPass" type="password" placeholder="••••••••" class="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all">
+          <input id="loginPass" type="password" placeholder="••••••••" class="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm transition-all" onkeydown="if(event.key==='Enter')doLogin()">
         </div>
-        <button onclick="doLogin()" class="w-full py-3.5 bg-blue-600 text-white rounded-xl font-bold hover:bg-blue-700 transition-all shadow-lg shadow-blue-200 mt-2">
-          Entrar
+        <button onclick="doLogin()" class="w-full py-3.5 bg-blue-600 text-white rounded-xl font-bold hover:bg-blue-700 transition-all shadow-lg shadow-blue-200">
+          Entrar na plataforma
         </button>
       </div>
-      <div class="mt-6 p-4 bg-blue-50 rounded-2xl text-xs text-gray-600 space-y-1">
-        <div class="font-bold text-gray-700 mb-2">Contas de demonstração:</div>
-        <div><span class="font-semibold">Admin:</span> admin@nossasolucoes.com.br / admin123</div>
-        <div><span class="font-semibold">Representante:</span> rep@demo.com / demo123</div>
-        <div><span class="font-semibold">Prestador:</span> prest@demo.com / demo123</div>
-      </div>
+      <p class="text-center text-xs text-gray-400 mt-5">Não tem conta? <button onclick="switchAuthTab('cadastro')" class="text-blue-600 font-semibold hover:underline">Crie agora grátis por 7 dias</button></p>
     </div>
+
+    <!-- Card Cadastro -->
+    <div id="cardCadastro" class="hidden bg-white rounded-3xl shadow-2xl p-8 border border-gray-100">
+      <div id="cadastroSuccess" class="hidden mb-4 p-4 bg-green-50 border border-green-200 rounded-xl text-sm text-green-800 font-medium text-center"></div>
+      <div id="cadastroError" class="hidden mb-4 p-3 bg-red-50 border border-red-200 rounded-xl text-sm text-red-700 font-medium"></div>
+      <div class="space-y-3">
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-gray-700 mb-1">Nome completo</label>
+            <input id="cadNome" type="text" placeholder="João Silva" class="w-full px-3 py-2.5 rounded-xl border border-gray-200 text-sm transition-all">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-gray-700 mb-1">E-mail</label>
+            <input id="cadEmail" type="email" placeholder="seu@email.com" class="w-full px-3 py-2.5 rounded-xl border border-gray-200 text-sm transition-all">
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-gray-700 mb-1">Nome da empresa</label>
+          <input id="cadEmpresa" type="text" placeholder="Minha Empresa Ltda" class="w-full px-3 py-2.5 rounded-xl border border-gray-200 text-sm transition-all">
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-gray-700 mb-1">Segmento</label>
+            <select id="cadSegmento" class="w-full px-3 py-2.5 rounded-xl border border-gray-200 text-sm transition-all">
+              <option value="">Selecione...</option>
+              <option value="representante">Representante Comercial</option>
+              <option value="prestador">Prestador de Serviços</option>
+              <option value="salao">Salão de Beleza</option>
+              <option value="barbearia">Barbearia</option>
+              <option value="padaria">Padaria</option>
+              <option value="distribuidora">Distribuidora</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-gray-700 mb-1">Plano</label>
+            <select id="cadPlano" class="w-full px-3 py-2.5 rounded-xl border border-gray-200 text-sm transition-all">
+              <option value="basico">Básico — R$79/mês</option>
+              <option value="profissional" selected>Profissional — R$147/mês</option>
+              <option value="premium">Premium — R$247/mês</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-gray-700 mb-1">Senha</label>
+            <input id="cadSenha" type="password" placeholder="mín. 6 caracteres" class="w-full px-3 py-2.5 rounded-xl border border-gray-200 text-sm transition-all">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-gray-700 mb-1">Confirmar senha</label>
+            <input id="cadSenha2" type="password" placeholder="repita a senha" class="w-full px-3 py-2.5 rounded-xl border border-gray-200 text-sm transition-all">
+          </div>
+        </div>
+        <button onclick="doCadastro()" class="w-full py-3.5 bg-green-600 text-white rounded-xl font-bold hover:bg-green-700 transition-all shadow-lg shadow-green-200 mt-1">
+          Criar conta — 7 dias grátis
+        </button>
+      </div>
+      <p class="text-center text-xs text-gray-400 mt-4">Já tem conta? <button onclick="switchAuthTab('login')" class="text-blue-600 font-semibold hover:underline">Faça login</button></p>
+    </div>
+
     <p class="text-center text-xs text-gray-400 mt-6">
       <a href="index.html" class="hover:text-blue-600 transition-colors">← Voltar ao site</a>
     </p>
@@ -97,7 +166,11 @@
         <span class="ml-2 badge bg-purple-100 text-purple-700">NossaSoluções</span>
       </div>
     </div>
-    <div class="flex items-center space-x-3">
+    <div class="flex items-center space-x-2">
+      <button onclick="toggleDark()" id="darkToggleAdmin" class="p-2 text-gray-500 hover:text-blue-600 rounded-xl hover:bg-gray-100 transition-all" title="Alternar modo escuro">
+        <svg id="iconMoonAdmin" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+        <svg id="iconSunAdmin" class="w-4 h-4 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+      </button>
       <span class="text-sm text-gray-600 font-medium hidden sm:block">Olá, <strong>Admin</strong></span>
       <button onclick="doLogout()" class="text-sm text-red-600 font-semibold hover:text-red-700 px-3 py-1.5 rounded-lg hover:bg-red-50 transition-all">Sair</button>
     </div>
@@ -108,24 +181,30 @@
     <aside class="w-56 bg-white border-r border-gray-100 p-4 hidden md:flex flex-col">
       <nav class="space-y-1 flex-1">
         <button onclick="showAdminTab('adashboard')" class="sidebar-link active w-full flex items-center space-x-3 px-3 py-2.5 rounded-xl text-sm text-gray-700">
-          <span>📊</span><span>Dashboard</span>
+          <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 5a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1H5a1 1 0 01-1-1V5zm10 0a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1h-4a1 1 0 01-1-1V5zM4 15a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1H5a1 1 0 01-1-1v-4zm10 0a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1h-4a1 1 0 01-1-1v-4z"/></svg>
+          <span>Dashboard</span>
         </button>
         <button onclick="showAdminTab('aempresas')" class="sidebar-link w-full flex items-center space-x-3 px-3 py-2.5 rounded-xl text-sm text-gray-700">
-          <span>🏢</span><span>Empresas</span>
+          <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+          <span>Empresas</span>
         </button>
         <button onclick="showAdminTab('ausuarios')" class="sidebar-link w-full flex items-center space-x-3 px-3 py-2.5 rounded-xl text-sm text-gray-700">
-          <span>👤</span><span>Usuários</span>
+          <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+          <span>Usuários</span>
         </button>
         <button onclick="showAdminTab('aplanos')" class="sidebar-link w-full flex items-center space-x-3 px-3 py-2.5 rounded-xl text-sm text-gray-700">
-          <span>💳</span><span>Planos</span>
+          <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/></svg>
+          <span>Planos</span>
         </button>
         <button onclick="showAdminTab('afinanceiro')" class="sidebar-link w-full flex items-center space-x-3 px-3 py-2.5 rounded-xl text-sm text-gray-700">
-          <span>💰</span><span>Financeiro</span>
+          <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <span>Financeiro</span>
         </button>
       </nav>
       <div class="pt-4 border-t border-gray-100">
         <a href="index.html" class="flex items-center space-x-2 text-xs text-gray-400 hover:text-blue-600 transition-colors px-3 py-2">
-          <span>🌐</span><span>Ver site</span>
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+          <span>Ver site público</span>
         </a>
       </div>
     </aside>
@@ -282,7 +361,10 @@
       </div>
     </div>
     <div class="flex items-center space-x-2">
-      <button onclick="toggleDark()" class="p-2 text-gray-500 hover:text-blue-600 rounded-xl hover:bg-gray-100 transition-all" title="Modo escuro">🌙</button>
+      <button onclick="toggleDark()" id="darkToggleApp" class="p-2 text-gray-500 hover:text-blue-600 rounded-xl hover:bg-gray-100 transition-all" title="Alternar modo escuro">
+        <svg id="iconMoonApp" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+        <svg id="iconSunApp" class="w-4 h-4 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+      </button>
       <div class="relative">
         <div class="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center text-white text-xs font-black cursor-pointer" id="userAvatar">U</div>
       </div>
@@ -300,7 +382,8 @@
       <div class="p-4 border-t border-gray-100">
         <button onclick="doLogout()" class="w-full text-xs text-red-500 font-bold hover:text-red-700 py-2 rounded-xl hover:bg-red-50 transition-all md:hidden">Sair</button>
         <a href="index.html" class="flex items-center space-x-2 text-xs text-gray-400 hover:text-blue-600 transition-colors mt-1">
-          <span>🌐</span><span>Ver site público</span>
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+          <span>Ver site público</span>
         </a>
       </div>
     </aside>
@@ -559,7 +642,8 @@ function initBarbData() {
 let currentUser = null;
 let currentEmpresa = null;
 let currentEmpresaData = null;
-let darkMode = false;
+let darkMode = localStorage.getItem('mg_darkmode') === '1';
+if (darkMode) { document.body.classList.add('dark-mode'); }
 
 function doLogin() {
   const email = document.getElementById('loginEmail').value.trim();
@@ -618,6 +702,67 @@ function closeModal(id) {
 function toggleDark() {
   darkMode = !darkMode;
   document.body.classList.toggle('dark-mode', darkMode);
+  ['iconMoonAdmin','iconMoonApp'].forEach(id => { const el = document.getElementById(id); if(el) el.classList.toggle('hidden', darkMode); });
+  ['iconSunAdmin','iconSunApp'].forEach(id => { const el = document.getElementById(id); if(el) el.classList.toggle('hidden', !darkMode); });
+  localStorage.setItem('mg_darkmode', darkMode ? '1' : '0');
+}
+
+function switchAuthTab(tab) {
+  const isLogin = tab === 'login';
+  document.getElementById('cardLogin').classList.toggle('hidden', !isLogin);
+  document.getElementById('cardCadastro').classList.toggle('hidden', isLogin);
+  document.getElementById('tabLoginBtn').className = isLogin
+    ? 'flex-1 py-2.5 rounded-xl text-sm font-bold transition-all bg-white shadow text-gray-900'
+    : 'flex-1 py-2.5 rounded-xl text-sm font-bold transition-all text-gray-500';
+  document.getElementById('tabCadastroBtn').className = !isLogin
+    ? 'flex-1 py-2.5 rounded-xl text-sm font-bold transition-all bg-white shadow text-gray-900'
+    : 'flex-1 py-2.5 rounded-xl text-sm font-bold transition-all text-gray-500';
+}
+
+function doCadastro() {
+  const nome = document.getElementById('cadNome').value.trim();
+  const email = document.getElementById('cadEmail').value.trim();
+  const empresa = document.getElementById('cadEmpresa').value.trim();
+  const segmento = document.getElementById('cadSegmento').value;
+  const plano = document.getElementById('cadPlano').value;
+  const senha = document.getElementById('cadSenha').value;
+  const senha2 = document.getElementById('cadSenha2').value;
+  const errEl = document.getElementById('cadastroError');
+  const okEl = document.getElementById('cadastroSuccess');
+  errEl.classList.add('hidden'); okEl.classList.add('hidden');
+
+  if (!nome || !email || !empresa || !segmento || !senha) {
+    errEl.textContent = 'Preencha todos os campos obrigatórios.';
+    errEl.classList.remove('hidden'); return;
+  }
+  if (senha.length < 6) {
+    errEl.textContent = 'A senha precisa ter pelo menos 6 caracteres.';
+    errEl.classList.remove('hidden'); return;
+  }
+  if (senha !== senha2) {
+    errEl.textContent = 'As senhas não coincidem.';
+    errEl.classList.remove('hidden'); return;
+  }
+  const db = getDB();
+  if (db.users.find(u => u.email === email)) {
+    errEl.textContent = 'Este e-mail já está cadastrado. Faça login.';
+    errEl.classList.remove('hidden'); return;
+  }
+  const newEmpId = Math.max(0, ...db.empresas.map(e=>e.id)) + 1;
+  const newUserId = Math.max(0, ...db.users.map(u=>u.id)) + 1;
+  const dataInits = { representante: initRepData, prestador: initPrestData, salao: initSalaoData, barbearia: initBarbData };
+  db.empresas.push({ id: newEmpId, nome: empresa, segmento, plano, status: 'ativo', email, criado: new Date().toISOString().slice(0,10) });
+  db.users.push({ id: newUserId, nome, email, senha, role: 'user', empresaId: newEmpId, perfil: 'admin', status: 'ativo' });
+  db.empresaData[newEmpId] = (dataInits[segmento] || initPrestData)();
+  saveDB(db);
+  okEl.innerHTML = `✅ Conta criada com sucesso!<br><span class="text-xs font-normal">Seu período de teste de 7 dias começou agora.<br>Use o e-mail <strong>${email}</strong> para entrar.</span>`;
+  okEl.classList.remove('hidden');
+  setTimeout(() => {
+    document.getElementById('loginEmail').value = email;
+    document.getElementById('loginPass').value = senha;
+    switchAuthTab('login');
+    doLogin();
+  }, 2000);
 }
 
 function fmtMoney(v) {
@@ -839,51 +984,69 @@ function salvarUser() {
 // ============================================================
 // APP INIT
 // ============================================================
+const SVG = {
+  dashboard: `<svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 5a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1H5a1 1 0 01-1-1V5zm10 0a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1h-4a1 1 0 01-1-1V5zM4 15a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1H5a1 1 0 01-1-1v-4zm10 0a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1h-4a1 1 0 01-1-1v-4z"/></svg>`,
+  clientes: `<svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg>`,
+  funil: `<svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2a1 1 0 01-.293.707L13 13.414V19a1 1 0 01-.553.894l-4 2A1 1 0 017 21v-7.586L3.293 6.707A1 1 0 013 6V4z"/></svg>`,
+  pedidos: `<svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/></svg>`,
+  catalogo: `<svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>`,
+  comissoes: `<svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`,
+  financeiro: `<svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/></svg>`,
+  relatorios: `<svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>`,
+  config: `<svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>`,
+  ordens: `<svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>`,
+  agenda: `<svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>`,
+  estoque: `<svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"/></svg>`,
+  servicos: `<svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>`,
+  fidelidade: `<svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/></svg>`,
+  fila: `<svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h16"/></svg>`
+};
+
 const MENUS = {
   representante: [
-    { id: 'rdash', icon: '📊', label: 'Dashboard' },
-    { id: 'rclientes', icon: '👥', label: 'Clientes' },
-    { id: 'rfunil', icon: '🎯', label: 'Funil de Vendas' },
-    { id: 'rpedidos', icon: '📋', label: 'Pedidos' },
-    { id: 'rcatalogo', icon: '📦', label: 'Catálogo' },
-    { id: 'rcomissoes', icon: '💰', label: 'Comissões' },
-    { id: 'rfinanceiro', icon: '💳', label: 'Financeiro' },
-    { id: 'rrelatorios', icon: '📈', label: 'Relatórios' },
-    { id: 'rconfig', icon: '⚙️', label: 'Configurações' }
+    { id: 'rdash', icon: SVG.dashboard, label: 'Dashboard' },
+    { id: 'rclientes', icon: SVG.clientes, label: 'Clientes' },
+    { id: 'rfunil', icon: SVG.funil, label: 'Funil de Vendas' },
+    { id: 'rpedidos', icon: SVG.pedidos, label: 'Pedidos' },
+    { id: 'rcatalogo', icon: SVG.catalogo, label: 'Catálogo' },
+    { id: 'rcomissoes', icon: SVG.comissoes, label: 'Comissões' },
+    { id: 'rfinanceiro', icon: SVG.financeiro, label: 'Financeiro' },
+    { id: 'rrelatorios', icon: SVG.relatorios, label: 'Relatórios' },
+    { id: 'rconfig', icon: SVG.config, label: 'Configurações' }
   ],
   prestador: [
-    { id: 'pdash', icon: '📊', label: 'Dashboard' },
-    { id: 'pclientes', icon: '👥', label: 'Clientes' },
-    { id: 'pordens', icon: '🔧', label: 'Ordens de Serviço' },
-    { id: 'pagenda', icon: '📅', label: 'Agenda' },
-    { id: 'pfinanceiro', icon: '💳', label: 'Financeiro' },
-    { id: 'pestoque', icon: '📦', label: 'Estoque' },
-    { id: 'prelatorios', icon: '📈', label: 'Relatórios' },
-    { id: 'pconfig', icon: '⚙️', label: 'Configurações' }
+    { id: 'pdash', icon: SVG.dashboard, label: 'Dashboard' },
+    { id: 'pclientes', icon: SVG.clientes, label: 'Clientes' },
+    { id: 'pordens', icon: SVG.ordens, label: 'Ordens de Serviço' },
+    { id: 'pagenda', icon: SVG.agenda, label: 'Agenda' },
+    { id: 'pfinanceiro', icon: SVG.financeiro, label: 'Financeiro' },
+    { id: 'pestoque', icon: SVG.estoque, label: 'Estoque' },
+    { id: 'prelatorios', icon: SVG.relatorios, label: 'Relatórios' },
+    { id: 'pconfig', icon: SVG.config, label: 'Configurações' }
   ],
   salao: [
-    { id: 'saldash', icon: '📊', label: 'Dashboard' },
-    { id: 'salagenda', icon: '📅', label: 'Agenda' },
-    { id: 'salclientes', icon: '👥', label: 'Clientes' },
-    { id: 'salservicos', icon: '✂️', label: 'Serviços' },
-    { id: 'salcomissoes', icon: '💰', label: 'Comissões' },
-    { id: 'salfidelidade', icon: '⭐', label: 'Fidelidade' },
-    { id: 'salestoque', icon: '📦', label: 'Estoque' },
-    { id: 'salfinanceiro', icon: '💳', label: 'Financeiro' },
-    { id: 'salrelatorios', icon: '📈', label: 'Relatórios' },
-    { id: 'salconfig', icon: '⚙️', label: 'Configurações' }
+    { id: 'saldash', icon: SVG.dashboard, label: 'Dashboard' },
+    { id: 'salagenda', icon: SVG.agenda, label: 'Agenda' },
+    { id: 'salclientes', icon: SVG.clientes, label: 'Clientes' },
+    { id: 'salservicos', icon: SVG.servicos, label: 'Serviços' },
+    { id: 'salcomissoes', icon: SVG.comissoes, label: 'Comissões' },
+    { id: 'salfidelidade', icon: SVG.fidelidade, label: 'Fidelidade' },
+    { id: 'salestoque', icon: SVG.estoque, label: 'Estoque' },
+    { id: 'salfinanceiro', icon: SVG.financeiro, label: 'Financeiro' },
+    { id: 'salrelatorios', icon: SVG.relatorios, label: 'Relatórios' },
+    { id: 'salconfig', icon: SVG.config, label: 'Configurações' }
   ],
   barbearia: [
-    { id: 'barbdash', icon: '📊', label: 'Dashboard' },
-    { id: 'barbfila', icon: '🪑', label: 'Fila Digital' },
-    { id: 'barbagenda', icon: '📅', label: 'Agenda' },
-    { id: 'barbclientes', icon: '👥', label: 'Clientes' },
-    { id: 'barbservicos', icon: '💈', label: 'Serviços' },
-    { id: 'barbcomissoes', icon: '💰', label: 'Comissões' },
-    { id: 'barbfidelidade', icon: '⭐', label: 'Fidelidade' },
-    { id: 'barbfinanceiro', icon: '💳', label: 'Financeiro' },
-    { id: 'barbrelatorios', icon: '📈', label: 'Relatórios' },
-    { id: 'barbconfig', icon: '⚙️', label: 'Configurações' }
+    { id: 'barbdash', icon: SVG.dashboard, label: 'Dashboard' },
+    { id: 'barbfila', icon: SVG.fila, label: 'Fila Digital' },
+    { id: 'barbagenda', icon: SVG.agenda, label: 'Agenda' },
+    { id: 'barbclientes', icon: SVG.clientes, label: 'Clientes' },
+    { id: 'barbservicos', icon: SVG.servicos, label: 'Serviços' },
+    { id: 'barbcomissoes', icon: SVG.comissoes, label: 'Comissões' },
+    { id: 'barbfidelidade', icon: SVG.fidelidade, label: 'Fidelidade' },
+    { id: 'barbfinanceiro', icon: SVG.financeiro, label: 'Financeiro' },
+    { id: 'barbrelatorios', icon: SVG.relatorios, label: 'Relatórios' },
+    { id: 'barbconfig', icon: SVG.config, label: 'Configurações' }
   ]
 };
 
